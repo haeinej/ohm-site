@@ -13,17 +13,12 @@ ohm (organisation)                          sidebar, top of the left column — 
 │   the green dot (assets/favicon.svg), alt "ohm", links home
 │
 ├── Home   /                                landing: one statement on a WebGL field (landing.js); Open ohm (app.ohmmmm.com)
-│                                           and AI in ohm. /join and its two pages stay for links already sent
+│                                           and AI in ohm (/docs/ai). /join and its two pages stay for links already sent
 ├── About  /about                           in the sidebar: the full ohm explanation
 │     Layout: the blog's, so the page sits in the same centred column: docs.css, then blog.css
 │     (body.blog.reader), with its four sections in "On this page" on wide screens (reader.js)
 │     Why ohm · Your card · Spaces and blocks · Home · Find it again · Sync to your desktop ·
 │     AI in ohm · Private, and yours to take · What comes next
-├── AI     /ai                              in the sidebar: how AI apps and AI in your browser use ohm; the
-│     │                                     choices (See, Add, Organize, Ask first, which spaces); never delete or publish
-│     │     Layout: About's (docs.css, blog.css, reader.js)
-│     └── Add ohm to your AI app  /ai/connect   setup for Claude, Claude Code, Codex, ChatGPT, Gemini, others,
-│                                           AI in your browser; the docs URL for the AI directories
 ├── Blog   /blog                            in the sidebar: essays, newest first
 │     Layout: the docs' column and reader (public/docs.css, an exact copy of
 │     ../docs/styles.css, kept equal by a test, then public/blog.css), beside this site's
@@ -39,8 +34,12 @@ ohm (organisation)                          sidebar, top of the left column — 
 │                                          post:/toc: marks, and the links to the posts before
 │                                          and after it (the docs' pager) between the pager: marks.
 │                                          Edit the text there, not in the HTML
-├── Docs   https://docs.ohmmmm.com/         its own site, in the sidebar on every page.
-│     Source: `../docs` (Worker ohm-docs). /docs here redirects to it
+├── Docs   /docs                            in the sidebar: the docs index (About's layout: docs.css, blog.css, reader.js)
+│     ├── AI in ohm  /docs/ai               how AI apps and AI in your browser use ohm; the choices
+│     │                                     (See, Add, Organize, Ask first, which spaces); never delete or publish
+│     └── Add ohm to your AI app  /docs/ai/connect   setup for Claude, Claude Code, Codex, ChatGPT, Gemini,
+│                                           others, AI in your browser; the docs URL for the AI directories
+│     /ai and /ai/connect redirect here. docs.ohmmmm.com redirects here too (../docs, Worker ohm-docs)
 │
 └── Company footer                          the landing page (/) only: ohm · Legal · Contact columns
       Contact  mailto:support@collisions.co no page; opens a mail to support
@@ -53,7 +52,7 @@ ohm (organisation)                          sidebar, top of the left column — 
 | Information | Home | Not here |
 | --- | --- | --- |
 | Mission, product description, story | `/about` sections; one statement on `/` | legal pages |
-| How AI apps use ohm, and how to add ohm to each | `/ai`, `/ai/connect` | `/about` (a short section linking there), `/privacy` (what is kept) |
+| How AI apps use ohm, and how to add ohm to each | `/docs/ai`, `/docs/ai/connect` | `/about` (a short section linking there), `/privacy` (what is kept) |
 | Essays | `/blog/<slug>`, one page each, listed on `/blog` newest first; the cover is the share card | `/about` |
 | Contact address | `support@collisions.co`, linked as Contact in the directory | do not add a contact page or other addresses without updating this table |
 | How-to and troubleshooting for the app | `/support` (one `<section>` per question) | `/terms`, `/privacy` |
