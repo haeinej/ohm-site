@@ -68,18 +68,11 @@ test('the page still serves, and lets its own form post to it and nothing else',
   // There is nothing at /join to look at, and the two small pages have one address each.
   assert.deepEqual(went(await worker.fetch(new Request(site + '/join'), env)), [303, `${site}/#intro`]);
   assert.deepEqual(went(await worker.fetch(new Request(site + '/joined.html'), env)), [308, `${site}/joined`]);
-  // The form on the homepage is the one this test posts: its address, its field names, its button.
+  // Sign-up is open, so the homepage's button opens ohm instead of the popup. /join and its two
+  // small pages stay for links already sent out; the homepage no longer carries the form.
   const page = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
-  assert.match(page, /<form class="join" method="post" action="\/join">/);
-  assert.match(page, /name="email" type="email" required/);
-  assert.match(page, /name="website"/);
-  // The hero has one button, which opens the popup the form is in. No script does it.
-  assert.match(page, /<button class="button" type="button" popovertarget="join">Join our plan<\/button>/);
-  assert.match(page, /<div class="join-popup" id="join" popover /);
-  assert.equal(page.indexOf('<form class="join"') > page.indexOf('id="join" popover'), true);
-  // After joining, the popup says thank you and nothing about a list. So does the page a plain form lands on.
-  assert.match(page, /<div class="join-thanks" role="status" hidden>\s*<p class="join-thanks-title">Thank you for your interest\.<\/p>\s*<p class="join-thanks-more">We’ll let you know as soon as early access opens\.<\/p>/);
-  assert.match(page, /<script src="\/join\.js" defer><\/script>/);
+  assert.match(page, /<a class="button" href="https:\/\/app\.ohmmmm\.com">Open ohm<\/a>/);
+  assert.doesNotMatch(page, /<form class="join"/);
   const thanks = await readFile(new URL('../public/joined.html', import.meta.url), 'utf8');
   assert.match(thanks, /<h1 id="title">Thank you for your interest<\/h1>/);
   assert.match(thanks, /We’ll let you know as soon as early access opens\./);

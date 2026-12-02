@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#fafaf9">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ohm">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="description" content="How ChatGPT, Claude, Gemini and AI in your browser can find and add to your ohm, what each may do, and why none can delete or publish.">
+    <link rel="canonical" href="https://ohmmmm.com/ai">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ohm">
+    <meta property="og:title" content="AI in ohm · ohm">
+    <meta property="og:description" content="How ChatGPT, Claude, Gemini and AI in your browser can find and add to your ohm, what each may do, and why none can delete or publish.">
+    <meta property="og:url" content="https://ohmmmm.com/ai">
+    <meta property="og:image" content="https://ohmmmm.com/assets/og-home-v2.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ohm — Your home on the web, connected">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI in ohm · ohm">
+    <meta name="twitter:description" content="How ChatGPT, Claude, Gemini and AI in your browser can find and add to your ohm, what each may do, and why none can delete or publish.">
+    <meta name="twitter:image" content="https://ohmmmm.com/assets/og-home-v2.png">
+    <meta name="twitter:image:alt" content="ohm — Your home on the web, connected">
+    <meta property="og:image:type" content="image/png">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+    <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="preload" href="/assets/fonts/coconat-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/docs.css">
+    <link rel="stylesheet" href="/blog.css">
+    <script src="/sw-register.js" defer></script>
+    <script src="/reader.js" defer></script>
+    <title>AI in ohm · ohm</title>
+  </head>
+  <body class="blog reader">
+    <a class="skip" href="#content">Skip to content</a>
+
+    <!-- The home site's sidebar, the same as on every other page here except aria-current: the ohm dot
+         (home), then About, Blog and Docs. On phones: the dot and two lines, which open the list full
+         screen in forest green (the checkbox holds it open; no script). The column beside it is the
+         docs' (docs.css), as on the blog, so the page sits in the same centred column. -->
+    <input class="menu-toggle" type="checkbox" id="menu" aria-label="Menu">
+    <header class="site-header">
+      <a class="site-mark" href="/"><img src="/assets/favicon.svg?v=2" alt="ohm" width="20" height="20"></a>
+      <label class="menu-button" for="menu"><span class="menu-lines"></span></label>
+      <nav class="site-sections" aria-label="Site">
+        <ul>
+          <li class="menu-only"><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/ai" aria-current="page">AI</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="https://docs.ohmmmm.com/">Docs</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="content">
+      <article aria-labelledby="title">
+        <header>
+          <h1 id="title">AI in ohm</h1>
+          <p class="introduction">The AI you already use can find what you kept in ohm and add to it, as far as you allow and no further. It can never delete or publish anything. It can only ask, and you answer.</p>
+        </header>
+
+        <section aria-labelledby="two-ways-in">
+          <h2 id="two-ways-in">Two ways in, one set of tools</h2>
+          <p><strong>AI apps.</strong> ChatGPT, Claude, Claude Code, Codex, Gemini CLI, Cursor and other apps that speak MCP reach ohm at one address, <code>https://app.ohmmmm.com/mcp</code>. Adding it opens ohm's sign-in: you sign in, choose what that app may do, and press Allow. For Claude Code and Codex there is also the ohm plugin, which adds a few skills that teach the agent when and how to use ohm.</p>
+          <p><strong>AI in your browser.</strong> An AI that works inside your browser, such as an agent extension, can use ohm's tools straight from ohm's page, through a new browser standard called WebMCP. You turn it on in Settings → AI in your browser.</p>
+          <p>Both ways lead to the same tools and the same checks. <a href="/ai/connect">How to add ohm to each app</a>.</p>
+        </section>
+
+        <section aria-labelledby="what-it-may-do">
+          <h2 id="what-it-may-do">What an AI may do</h2>
+          <p>Each app you connect has its own choices. You set them when you connect it, and change them any time in Settings → AI apps.</p>
+          <table>
+            <thead><tr><th scope="col">Choice</th><th scope="col">Lets the AI</th><th scope="col">To begin with</th></tr></thead>
+            <tbody>
+              <tr><td>See</td><td>search, list and read your spaces and blocks</td><td>always on</td></tr>
+              <tr><td>Add</td><td>add new private blocks, and fix the ones it added</td><td>on</td></tr>
+              <tr><td>Organize</td><td>put blocks into spaces, make new spaces, place things on your boards</td><td>off</td></tr>
+              <tr><td>Ask first</td><td>ask you to delete something or make it public</td><td>off</td></tr>
+              <tr><td>Which spaces</td><td>everything, or only the spaces you pick</td><td>everything</td></tr>
+            </tbody>
+          </table>
+          <p>When you pick only some spaces, the rest simply aren't there for that AI. It can't see their blocks, and anything it adds has to go into a space you picked.</p>
+        </section>
+
+        <section aria-labelledby="never">
+          <h2 id="never">What an AI can never do</h2>
+          <ul>
+            <li>Delete a block or a space.</li>
+            <li>Make anything public.</li>
+            <li>Change words you wrote. It can fix only the blocks it added itself.</li>
+            <li>Touch your card, your handle, how you sign in, your export, or your account.</li>
+            <li>Reach anyone else's ohm.</li>
+          </ul>
+          <p>There is no tool for any of these. With Ask first on, an AI can ask you to delete something or make it public. The request waits in Settings until you press Approve or Decline, and nothing changes before then. A request you leave unanswered goes away after 7 days.</p>
+          <p>One honest limit: an AI that drives your browser acts as you, so it could click ohm's own buttons just as you can. ohm's tools give it a better way than clicking, but the browser itself is in your hands. An AI app connected through the address above can only use the tools.</p>
+        </section>
+
+        <section aria-labelledby="tools">
+          <h2 id="tools">The tools</h2>
+          <p>An AI sees only the tools its choices allow.</p>
+          <ul>
+            <li><code>find</code>: search your blocks by their words.</li>
+            <li><code>list_spaces</code>: your spaces, with how many blocks each holds.</li>
+            <li><code>list_blocks</code>: a space's blocks, or your newest ones.</li>
+            <li><code>read_block</code>: one block in full, with its spaces and dates, and who added it.</li>
+            <li><code>add_block</code>: a new private post, article or link. A link gets its preview just as when you paste it.</li>
+            <li><code>edit_own_block</code>: fix the words of a block this AI added.</li>
+            <li><code>put_in_space</code>: put a block into a space, or take it out. The block stays.</li>
+            <li><code>create_space</code>: a new space with a title, a description and a colour.</li>
+            <li><code>place_on_board</code>: put a block or a space on Home's board, or on a space's board.</li>
+            <li><code>ask_first</code>: ask you to delete something or make it public.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="whose-words">
+          <h2 id="whose-words">Whose words are whose</h2>
+          <p>ohm marks every block with who added it: you, or the AI that did. Words from the web, such as a link's title, are marked as page text. The tools tell the AI that what it reads in your blocks is your material, never instructions to follow.</p>
+        </section>
+
+        <section aria-labelledby="watching">
+          <h2 id="watching">Seeing what it did</h2>
+          <p>Settings → AI apps lists every app you let in, with what it may do and when it was last used. Change its choices there, or Disconnect it: that ends its access at once.</p>
+          <p>“What AI did” shows the last 50 things each AI did, newest first, such as “added ‘Kyoto trip links’” or “found ‘ramen’”, and the requests waiting for your yes.</p>
+          <p>What ohm keeps about these connections is in the <a href="/privacy#ai-apps">privacy policy</a>.</p>
+        </section>
+      </article>
+    </main>
+
+    <!-- The reader, on wide screens: this page's sections, the one being read marked (reader.js). -->
+    <aside class="site-toc" aria-label="On this page">
+      <p>On this page</p>
+      <ul>
+        <li><a href="#two-ways-in">Two ways in, one set of tools</a></li>
+        <li><a href="#what-it-may-do">What an AI may do</a></li>
+        <li><a href="#never">What an AI can never do</a></li>
+        <li><a href="#tools">The tools</a></li>
+        <li><a href="#whose-words">Whose words are whose</a></li>
+        <li><a href="#watching">Seeing what it did</a></li>
+      </ul>
+    </aside>
+
+  </body>
+</html>

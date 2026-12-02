@@ -12,11 +12,18 @@ Every piece of information has exactly one home. Put it there and link to it fro
 ohm (organisation)                          sidebar, top of the left column — every page
 │   the green dot (assets/favicon.svg), alt "ohm", links home
 │
-├── Home   /                                landing: one statement on a WebGL field (landing.js), one button
+├── Home   /                                landing: one statement on a WebGL field (landing.js); Open ohm (app.ohmmmm.com)
+│                                           and AI in ohm. /join and its two pages stay for links already sent
 ├── About  /about                           in the sidebar: the full ohm explanation
 │     Layout: the blog's, so the page sits in the same centred column: docs.css, then blog.css
 │     (body.blog.reader), with its four sections in "On this page" on wide screens (reader.js)
-│     The problem · What ohm is · What ohm does · More than keeping in touch
+│     Why ohm · Your card · Spaces and blocks · Home · Find it again · Sync to your desktop ·
+│     AI in ohm · Private, and yours to take · What comes next
+├── AI     /ai                              in the sidebar: how AI apps and AI in your browser use ohm; the
+│     │                                     choices (See, Add, Organize, Ask first, which spaces); never delete or publish
+│     │     Layout: About's (docs.css, blog.css, reader.js)
+│     └── Add ohm to your AI app  /ai/connect   setup for Claude, Claude Code, Codex, ChatGPT, Gemini, others,
+│                                           AI in your browser; the docs URL for the AI directories
 ├── Blog   /blog                            in the sidebar: essays, newest first
 │     Layout: the docs' column and reader (public/docs.css, an exact copy of
 │     ../docs/styles.css, kept equal by a test, then public/blog.css), beside this site's
@@ -46,6 +53,7 @@ ohm (organisation)                          sidebar, top of the left column — 
 | Information | Home | Not here |
 | --- | --- | --- |
 | Mission, product description, story | `/about` sections; one statement on `/` | legal pages |
+| How AI apps use ohm, and how to add ohm to each | `/ai`, `/ai/connect` | `/about` (a short section linking there), `/privacy` (what is kept) |
 | Essays | `/blog/<slug>`, one page each, listed on `/blog` newest first; the cover is the share card | `/about` |
 | Contact address | `support@collisions.co`, linked as Contact in the directory | do not add a contact page or other addresses without updating this table |
 | How-to and troubleshooting for the app | `/support` (one `<section>` per question) | `/terms`, `/privacy` |
