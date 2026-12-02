@@ -20,8 +20,8 @@ ohm (organisation)                          sidebar, top of the left column — 
 │     Why ohm · Your card · Spaces and blocks · Home · Find it again · Sync to your desktop ·
 │     AI in ohm · Private, and yours to take · What comes next
 ├── Blog   /blog                            in the sidebar: essays, newest first
-│     Layout: the docs' column and reader (public/docs.css, an exact copy of
-│     ../docs/styles.css, kept equal by a test, then public/blog.css), beside this site's
+│     Layout: the docs' column and reader (public/docs.css, from the old docs site, then
+│     public/blog.css), beside this site's
 │     own sidebar (the ohm dot, About, Blog, Docs), as on every other page
 │     └── a post  /blog/<slug>             the reader (body.reader): Blog and the number, title,
 │                                          subtitle, the writer's pill (assets/people/) and date, the
@@ -44,7 +44,7 @@ ohm (organisation)                          sidebar, top of the left column — 
 │     ├── Your data         /docs/privacy ("What's private"; the policy is /privacy), /docs/export
 │     ├── For developers    /docs/architecture, /docs/mcp, /docs/api, /docs/data-model
 │     └── Reference         /docs/limits, /docs/words, /docs/coming
-│     /ai and /ai/connect redirect here. docs.ohmmmm.com redirects here too (../docs, Worker ohm-docs)
+│     /ai and /ai/connect redirect here. (docs.ohmmmm.com, the old docs site, was retired on 2026-12-02.)
 │
 └── Company footer                          the landing page (/) only: ohm · Legal · Contact columns
       Contact  mailto:support@collisions.co no page; opens a mail to support

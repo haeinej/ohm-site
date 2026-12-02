@@ -20,6 +20,6 @@
   ],
   "shortcuts": [
     {"name": "About", "url": "/about", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}]},
-    {"name": "Docs", "url": "https://docs.ohmmmm.com/", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}]}
+    {"name": "Docs", "url": "/docs", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}]}
   ]
 }

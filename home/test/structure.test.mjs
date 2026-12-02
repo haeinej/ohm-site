@@ -7,7 +7,7 @@ const nodes = node => [node, ...(node.childNodes ?? []).flatMap(nodes)];
 const attr = (node, name) => node.attrs?.find(attribute => attribute.name === name)?.value;
 
 test('home and docs HTML have unique IDs and valid local/ARIA targets', async () => {
-  for (const relative of ['../public/', '../../docs/']) {
+  for (const relative of ['../public/', '../public/docs/', '../public/docs/ai/']) {
     const directory = new URL(relative, import.meta.url);
     for (const file of (await readdir(directory)).filter(name => name.endsWith('.html'))) {
       const all = nodes(parse(await readFile(new URL(file, directory), 'utf8')));
@@ -33,25 +33,7 @@ test('home Wrangler schema resolves to the root installed dependency', async () 
   await access(new URL(path, config));
 });
 
-test('local docs previews use repo-owned paths, not private launchers', async () => {
-  const root = new URL('../../', import.meta.url);
-  const { scripts } = JSON.parse(await readFile(new URL('package.json', root), 'utf8'));
-  for (const [name, option, path] of [
-    ['docs:dev', '--config', 'docs/wrangler.jsonc'],
-  ]) {
-    assert.ok(scripts[name]?.includes(`${option} ${path}`));
-    assert.match(scripts[name], /--ip 127\.0\.0\.1/);
-    await access(new URL(path, root));
-  }
-  for (const path of ['README.md', 'home/README.md']) {
-    assert.doesNotMatch(await readFile(new URL(path, root), 'utf8'), /\.claude\/launch\.json/);
-  }
-});
-
-test('blog pages: the docs column (an exact copy of the docs stylesheet) beside the home site\'s own sidebar', async () => {
-  const docs = await readFile(new URL('../../docs/styles.css', import.meta.url), 'utf8');
-  const copy = await readFile(new URL('../public/docs.css', import.meta.url), 'utf8');
-  assert.equal(copy, docs, 'home/public/docs.css must equal docs/styles.css; copy it again after changing the docs');
+test('blog pages: the docs column beside the home site\'s own sidebar', async () => {
   const pages = ['blog.html', ...(await readdir(new URL('../public/blog/', import.meta.url))).map(name => `blog/${name}`)];
   for (const page of pages) {
     const html = await readFile(new URL(`../public/${page}`, import.meta.url), 'utf8');

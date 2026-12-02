@@ -1,4 +1,4 @@
-// The reader: marks, in "On this page", the section being read (copied from docs.ohmmmm.com, docs/reader.js). Blog posts only, deferred.
+// The reader: marks, in "On this page", the section being read (the docs' reader). Blog posts only, deferred.
 // The section being read is the last one whose heading has passed the top reading line.
 // At the foot of the page it is the last section, so a short last section can still be marked.
 (() => {

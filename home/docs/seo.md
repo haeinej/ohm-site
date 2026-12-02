@@ -41,7 +41,7 @@ References: [Google SEO Starter Guide](https://developers.google.com/search/docs
 
 Copy a public page address into a message to share it. The homepage, documentation and design system now have separate 1200 × 630 cards, so a guide or component does not appear to be the landing page. Each page supplies its own title and description without needing JavaScript. The homepage describes the workspace and its restricted testing status.
 
-The docs at https://docs.ohmmmm.com and gallery at https://design.ohmmmm.com each have their own sitemap. Cloudflare Always Use HTTPS covers the zone, and their HTTP addresses redirect to HTTPS, and missing pages return a real 404. The signed-in app and vault remain outside the public search sitemaps and keep their existing noindex directives. A noindex directive is search guidance; account permissions protect private work.
+The docs are in this site's sitemap, under /docs. The gallery at https://design.ohmmmm.com has its own. Cloudflare Always Use HTTPS covers the zone, and their HTTP addresses redirect to HTTPS, and missing pages return a real 404. The signed-in app and vault remain outside the public search sitemaps and keep their existing noindex directives. A noindex directive is search guidance; account permissions protect private work.
 
 A messaging service may retain a preview it already fetched. New image filenames help it fetch the new artwork; an existing message may need to be shared again or refreshed in that service. Search engines decide when to recrawl and index pages. DNS changes alone do not refresh a link preview.
 
