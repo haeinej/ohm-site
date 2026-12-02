@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#fafaf9">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ohm">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="description" content="What ohm does today, and what is planned but not built yet.">
+    <link rel="canonical" href="https://ohmmmm.com/docs/coming">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ohm">
+    <meta property="og:title" content="What's coming · ohm">
+    <meta property="og:description" content="What ohm does today, and what is planned but not built yet.">
+    <meta property="og:url" content="https://ohmmmm.com/docs/coming">
+    <meta property="og:image" content="https://ohmmmm.com/assets/og-home-v2.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ohm — Your home on the web, connected">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="What's coming · ohm">
+    <meta name="twitter:description" content="What ohm does today, and what is planned but not built yet.">
+    <meta name="twitter:image" content="https://ohmmmm.com/assets/og-home-v2.png">
+    <meta name="twitter:image:alt" content="ohm — Your home on the web, connected">
+    <meta property="og:image:type" content="image/png">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+    <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="preload" href="/assets/fonts/coconat-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="All of ohm's docs as Markdown">
+    <link rel="stylesheet" href="/docs.css">
+    <link rel="stylesheet" href="/blog.css">
+    <script src="/sw-register.js" defer></script>
+    <script src="/reader.js" defer></script>
+    <title>What's coming · ohm</title>
+  </head>
+  <body class="blog reader">
+    <a class="skip" href="#content">Skip to content</a>
+
+    <!-- The home site's sidebar, the same as on every other page here except aria-current: the ohm dot
+         (home), then About, Blog and Docs. On phones: the dot and two lines, which open the list full
+         screen in forest green (the checkbox holds it open; no script). The column beside it is the
+         docs' (docs.css), as on the blog, so the page sits in the same centred column. -->
+    <input class="menu-toggle" type="checkbox" id="menu" aria-label="Menu">
+    <header class="site-header">
+      <a class="site-mark" href="/"><img src="/assets/favicon.svg?v=2" alt="ohm" width="20" height="20"></a>
+      <label class="menu-button" for="menu"><span class="menu-lines"></span></label>
+      <nav class="site-sections" aria-label="Site">
+        <ul>
+          <li class="menu-only"><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/docs" aria-current="page">Docs</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Written by scripts/docs.py (npm run home:docs). Edit the words there, not here. -->
+    <main id="content">
+      <article aria-labelledby="title">
+        <header>
+          <p class="post-kicker"><a href="/docs">Docs</a><span>Reference</span></p>
+          <h1 id="title">What's coming</h1>
+          <p class="introduction">What ohm does today, and what is planned but not built yet.</p>
+          <p class="alert" role="note">ohm is still under production.</p>
+        </header>
+
+        <section aria-labelledby="today">
+          <h2 id="today">Today</h2>
+          <ul>
+            <li>ohm on the web, at <a href="https://app.ohmmmm.com">app.ohmmmm.com</a>, open to everyone.</li>
+            <li>Your card, spaces and blocks; Home and every space's board; Find.</li>
+            <li>Sync to your desktop with the ohm app for Mac.</li>
+            <li>AI apps through the MCP server, the ohm plugin, and AI in your browser.</li>
+            <li>Download everything, and delete your account.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="planned">
+          <h2 id="planned">Planned</h2>
+          <div class="table">
+            <table class="facts">
+              <tbody>
+                <tr><th scope="row">An app for your phone</th><td>iPhone and Android, with sharing into ohm from other apps.</td></tr>
+                <tr><th scope="row">Public pages</th><td>A page at your handle for the spaces you choose to share.</td></tr>
+                <tr><th scope="row">Friends</th><td>People you trust seeing what you keep for them.</td></tr>
+                <tr><th scope="row">Sync on Windows and Linux</th><td>The desktop folder beyond the Mac.</td></tr>
+                <tr><th scope="row">Bigger videos</th><td>Uploads larger than 95 MB.</td></tr>
+                <tr><th scope="row">AT Protocol</th><td>Bringing things in from Bluesky, and publishing public records to an account of your own.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Planned means not built: dates aren't promised. Follow along on <a href="/blog">ohm's blog</a>.</p>
+        </section>
+
+        <nav class="page-pager" aria-label="Docs pages">
+          <a rel="prev" href="/docs/words"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Words</a>
+        </nav>
+      </article>
+    </main>
+
+    <!-- The reader, on wide screens: this page's sections, the one being read marked (reader.js). -->
+    <aside class="site-toc" aria-label="On this page">
+      <p>On this page</p>
+      <ul>
+        <li><a href="#today">Today</a></li>
+        <li><a href="#planned">Planned</a></li>
+      </ul>
+    </aside>
+
+  </body>
+</html>

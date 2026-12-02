@@ -1,9 +1,9 @@
 /* The blog, on the docs' layout. Blog pages load /docs.css first, a byte-identical copy of
-   docs.ohmmmm.com's styles.css (a test keeps them equal), so the sidebar, the column, the type
+   the old docs site's styles.css, so the sidebar, the column, the type
    and "On this page" are the docs'. What is the blog's own is only here: the post's header (the
    kicker, the writer's pill, the date), the home site's own sidebar in place of the docs', covers,
    the list of posts, and pictures in the essay.
-   Change the shared look in docs/styles.css, then copy it to home/public/docs.css. */
+   Change the shared look in home/public/docs.css. */
 
 :root {
   --ohm-cover-ratio: 1200 / 630; /* the ohm cover (design.ohmmmm.com/cover) */

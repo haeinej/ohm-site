@@ -3,7 +3,7 @@
 
    Page shell, the same on every page:
      .site-header   the sidebar, top of the left column: the ohm dot (home), then About and Docs
-                    (Docs is its own site, docs.ohmmmm.com), the current one marked with a bar
+                    (Docs is /docs), the current one marked with a bar
      main           right column: the page itself (one <article>)
      .site-footer   landing page only: the company directory (Contact, Support, Terms, Privacy)
    On narrow screens: the dot with About and Docs in a row, then the page.
@@ -61,7 +61,7 @@
   --ohm-section-gap: 2.5em;
   --ohm-cover-ratio: 1200 / 630; /* the blog's covers: the ohm cover (design.ohmmmm.com/cover) */
   --ohm-cover-gap: 16px;
-  /* The reader (blog posts): a third column for "On this page", as on docs.ohmmmm.com. */
+  /* The reader (blog posts): a third column for "On this page", as on the docs. */
   --ohm-reader: 200px;
   --ohm-reader-small: 14px;
   --ohm-pill: rgb(1 50 32 / 0.06);

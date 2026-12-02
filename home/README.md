@@ -20,8 +20,8 @@ ohm (organisation)                          sidebar, top of the left column — 
 │     Why ohm · Your card · Spaces and blocks · Home · Find it again · Sync to your desktop ·
 │     AI in ohm · Private, and yours to take · What comes next
 ├── Blog   /blog                            in the sidebar: essays, newest first
-│     Layout: the docs' column and reader (public/docs.css, an exact copy of
-│     ../docs/styles.css, kept equal by a test, then public/blog.css), beside this site's
+│     Layout: the docs' column and reader (public/docs.css, from the old docs site, then
+│     public/blog.css), beside this site's
 │     own sidebar (the ohm dot, About, Blog, Docs), as on every other page
 │     └── a post  /blog/<slug>             the reader (body.reader): Blog and the number, title,
 │                                          subtitle, the writer's pill (assets/people/) and date, the
@@ -34,12 +34,17 @@ ohm (organisation)                          sidebar, top of the left column — 
 │                                          post:/toc: marks, and the links to the posts before
 │                                          and after it (the docs' pager) between the pager: marks.
 │                                          Edit the text there, not in the HTML
-├── Docs   /docs                            in the sidebar: the docs index (About's layout: docs.css, blog.css, reader.js)
-│     ├── AI in ohm  /docs/ai               how AI apps and AI in your browser use ohm; the choices
-│     │                                     (See, Add, Organize, Ask first, which spaces); never delete or publish
-│     └── Add ohm to your AI app  /docs/ai/connect   setup for Claude, Claude Code, Codex, ChatGPT, Gemini,
-│                                           others, AI in your browser; the docs URL for the AI directories
-│     /ai and /ai/connect redirect here. docs.ohmmmm.com redirects here too (../docs, Worker ohm-docs)
+├── Docs   /docs                            in the sidebar: the docs, written by scripts/docs.py (npm run home:docs; edit the
+│     │                                     words there, never the HTML). About's layout: docs.css, blog.css, reader.js; each page
+│     │                                     a "Docs · group" line, the banner, the page, a pager. Also writes /llms.txt, /llms-full.txt
+│     ├── Get started       /docs/start, /docs/sign-in
+│     ├── Your ohm          /docs/card, /docs/spaces-and-blocks, /docs/board, /docs/find
+│     ├── On your computer  /docs/sync, /docs/folder
+│     ├── AI                /docs/ai, /docs/ai/connect (the docs URL for the AI directories), /docs/ai/browser
+│     ├── Your data         /docs/privacy ("What's private"; the policy is /privacy), /docs/export
+│     ├── For developers    /docs/architecture, /docs/mcp, /docs/api, /docs/data-model
+│     └── Reference         /docs/limits, /docs/words, /docs/coming
+│     /ai and /ai/connect redirect here. (docs.ohmmmm.com, the old docs site, was retired on 2026-12-02.)
 │
 └── Company footer                          the landing page (/) only: ohm · Legal · Contact columns
       Contact  mailto:support@collisions.co no page; opens a mail to support
@@ -52,7 +57,7 @@ ohm (organisation)                          sidebar, top of the left column — 
 | Information | Home | Not here |
 | --- | --- | --- |
 | Mission, product description, story | `/about` sections; one statement on `/` | legal pages |
-| How AI apps use ohm, and how to add ohm to each | `/docs/ai`, `/docs/ai/connect` | `/about` (a short section linking there), `/privacy` (what is kept) |
+| How to use ohm, AI apps and the MCP server, how ohm is built | `/docs/*`, from `scripts/docs.py` | `/about` (a short section linking there), `/privacy` (what is kept) |
 | Essays | `/blog/<slug>`, one page each, listed on `/blog` newest first; the cover is the share card | `/about` |
 | Contact address | `support@collisions.co`, linked as Contact in the directory | do not add a contact page or other addresses without updating this table |
 | How-to and troubleshooting for the app | `/support` (one `<section>` per question) | `/terms`, `/privacy` |

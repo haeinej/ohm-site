@@ -8,12 +8,12 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="ohm">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="description" content="ohm docs: AI in ohm, adding ohm to Claude, ChatGPT, Gemini and coding agents, support, privacy and terms.">
+    <meta name="description" content="ohm's docs: getting started, your card, spaces and blocks, the board, syncing to your desktop, AI apps and the MCP server, privacy, export, and how ohm is built.">
     <link rel="canonical" href="https://ohmmmm.com/docs">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ohm">
     <meta property="og:title" content="Docs · ohm">
-    <meta property="og:description" content="ohm docs: AI in ohm, adding ohm to Claude, ChatGPT, Gemini and coding agents, support, privacy and terms.">
+    <meta property="og:description" content="ohm's docs: getting started, your card, spaces and blocks, the board, syncing to your desktop, AI apps and the MCP server, privacy, export, and how ohm is built.">
     <meta property="og:url" content="https://ohmmmm.com/docs">
     <meta property="og:image" content="https://ohmmmm.com/assets/og-home-v2.png">
     <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
     <meta property="og:image:alt" content="ohm — Your home on the web, connected">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Docs · ohm">
-    <meta name="twitter:description" content="ohm docs: AI in ohm, adding ohm to Claude, ChatGPT, Gemini and coding agents, support, privacy and terms.">
+    <meta name="twitter:description" content="ohm's docs: getting started, your card, spaces and blocks, the board, syncing to your desktop, AI apps and the MCP server, privacy, export, and how ohm is built.">
     <meta name="twitter:image" content="https://ohmmmm.com/assets/og-home-v2.png">
     <meta name="twitter:image:alt" content="ohm — Your home on the web, connected">
     <meta property="og:image:type" content="image/png">
@@ -30,6 +30,7 @@
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="preload" href="/assets/fonts/coconat-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="All of ohm's docs as Markdown">
     <link rel="stylesheet" href="/docs.css">
     <link rel="stylesheet" href="/blog.css">
     <script src="/sw-register.js" defer></script>
@@ -57,36 +58,90 @@
       </nav>
     </header>
 
+    <!-- Written by scripts/docs.py (npm run home:docs). Edit the words there, not here. -->
     <main id="content">
       <article aria-labelledby="title">
         <header>
           <h1 id="title">Docs</h1>
-          <p class="introduction">How to use ohm, and how to bring it into the AI apps you use. New to ohm? <a href="/about">About</a> explains what it is.</p>
+          <p class="introduction">How to use ohm, where your things are kept, how to let your AI in, and how ohm is built. New to ohm? <a href="/docs/start">Start here</a>, or read <a href="/about">About</a> for what ohm is and why.</p>
+          <p class="alert" role="note">ohm is still under production.</p>
         </header>
+
+        <section aria-labelledby="get-started">
+          <h2 id="get-started">Get started</h2>
+          <ul>
+            <li><a href="/docs/start">Start here</a>. ohm is your home on the web.</li>
+            <li><a href="/docs/sign-in">Signing in</a>. ohm has no passwords.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="your-ohm">
+          <h2 id="your-ohm">Your ohm</h2>
+          <ul>
+            <li><a href="/docs/card">Your card</a>. Your card is the front of your ohm.</li>
+            <li><a href="/docs/spaces-and-blocks">Spaces and blocks</a>. Everything you keep is a block, and blocks live in spaces.</li>
+            <li><a href="/docs/board">Home, the board</a>. Home is an open board.</li>
+            <li><a href="/docs/find">Finding things</a>. Search looks through the words of everything you kept, so "where was that?" has an answer.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="on-your-computer">
+          <h2 id="on-your-computer">On your computer</h2>
+          <ul>
+            <li><a href="/docs/sync">Sync to your desktop</a>. ohm can keep a folder on your computer, named after your handle, in step with your spaces, both ways.</li>
+            <li><a href="/docs/folder">The folder</a>. How your spaces look as files.</li>
+          </ul>
+        </section>
 
         <section aria-labelledby="ai">
           <h2 id="ai">AI</h2>
           <ul>
-            <li><a href="/docs/ai">AI in ohm</a>. How AI apps and AI in your browser use ohm, what each may do, and why none can delete or publish.</li>
-            <li><a href="/docs/ai/connect">Add ohm to your AI app</a>. Step by step for Claude, Claude Code, Codex, ChatGPT, Gemini and others, at <code>https://app.ohmmmm.com/mcp</code>.</li>
-          </ul>
-        </section>
-
-        <section aria-labelledby="using-ohm">
-          <h2 id="using-ohm">Using ohm</h2>
-          <ul>
-            <li><a href="/support">Support</a>. Signing in, adding blocks, syncing to your desktop, export.</li>
-            <li><a href="/delete-account">Delete your account</a>. How, and what is deleted.</li>
+            <li><a href="/docs/ai">AI in ohm</a>. The AI you already use can work with what you kept.</li>
+            <li><a href="/docs/ai/connect">Add ohm to your AI app</a>. Every AI app connects to the same address, https://app.ohmmmm.com/mcp.</li>
+            <li><a href="/docs/ai/browser">AI in your browser</a>. An AI that works inside your browser can use ohm's tools straight from ohm's page, without connecting as an app.</li>
           </ul>
         </section>
 
         <section aria-labelledby="your-data">
           <h2 id="your-data">Your data</h2>
           <ul>
-            <li><a href="/privacy">Privacy</a>. What ohm keeps, where, and what AI apps can see.</li>
+            <li><a href="/docs/privacy">What's private</a>. Everything you keep is private to your account.</li>
+            <li><a href="/docs/export">Export and delete</a>. You can take everything with you at any time, and delete your account and everything in it.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="for-developers">
+          <h2 id="for-developers">For developers</h2>
+          <ul>
+            <li><a href="/docs/architecture">How ohm is built</a>. ohm runs as one Cloudflare Worker at app.ohmmmm.com, with D1 for data, R2 for files, and a Durable Object that joins your pages to the ohm app on your Mac.</li>
+            <li><a href="/docs/mcp">MCP server</a>. ohm's MCP server at https://app.ohmmmm.com/mcp gives AI apps ten small tools over Streamable HTTP, signed in with OAuth.</li>
+            <li><a href="/docs/api">HTTP API</a>. The plain JSON API under /api that ohm's own web app and Mac app use.</li>
+            <li><a href="/docs/data-model">Data and records</a>. What ohm stores, how it names things, and the record formats used by export and kept ready for public pages and AT Protocol later.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="reference">
+          <h2 id="reference">Reference</h2>
+          <ul>
+            <li><a href="/docs/limits">Limits</a>. The sizes and numbers ohm holds to, in one place.</li>
+            <li><a href="/docs/words">Words</a>. The words ohm uses, and what each one means.</li>
+            <li><a href="/docs/coming">What's coming</a>. What ohm does today, and what is planned but not built yet.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="more-help">
+          <h2 id="more-help">More help</h2>
+          <ul>
+            <li><a href="/support">Support</a>. Answers to common questions.</li>
+            <li><a href="/delete-account">Delete your account</a>. How, and what is deleted.</li>
+            <li><a href="/privacy">Privacy policy</a>. What ohm keeps, where, and what AI apps can see.</li>
             <li><a href="/terms">Terms</a>. The terms for using ohm and the ohm plugin.</li>
           </ul>
         </section>
+
+        <nav class="page-pager" aria-label="Docs pages">
+          <a rel="next" href="/docs/start">Start here<svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </nav>
       </article>
     </main>
 
@@ -94,9 +149,14 @@
     <aside class="site-toc" aria-label="On this page">
       <p>On this page</p>
       <ul>
+        <li><a href="#get-started">Get started</a></li>
+        <li><a href="#your-ohm">Your ohm</a></li>
+        <li><a href="#on-your-computer">On your computer</a></li>
         <li><a href="#ai">AI</a></li>
-        <li><a href="#using-ohm">Using ohm</a></li>
         <li><a href="#your-data">Your data</a></li>
+        <li><a href="#for-developers">For developers</a></li>
+        <li><a href="#reference">Reference</a></li>
+        <li><a href="#more-help">More help</a></li>
       </ul>
     </aside>
 
