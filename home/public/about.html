@@ -8,12 +8,12 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="ohm">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="description" content="About ohm: the problem it is for, what it is, what it does, and why.">
+    <meta name="description" content="About ohm: your card, spaces of blocks on a board, sync to your desktop, and AI in ohm.">
     <link rel="canonical" href="https://ohmmmm.com/about">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ohm">
     <meta property="og:title" content="About · ohm">
-    <meta property="og:description" content="About ohm: the problem it is for, what it is, what it does, and why.">
+    <meta property="og:description" content="About ohm: your card, spaces of blocks on a board, sync to your desktop, and AI in ohm.">
     <meta property="og:url" content="https://ohmmmm.com/about">
     <meta property="og:image" content="https://ohmmmm.com/assets/og-home-v2.png">
     <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
     <meta property="og:image:alt" content="ohm — Your home on the web, connected">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="About · ohm">
-    <meta name="twitter:description" content="About ohm: the problem it is for, what it is, what it does, and why.">
+    <meta name="twitter:description" content="About ohm: your card, spaces of blocks on a board, sync to your desktop, and AI in ohm.">
     <meta name="twitter:image" content="https://ohmmmm.com/assets/og-home-v2.png">
     <meta name="twitter:image:alt" content="ohm — Your home on the web, connected">
     <meta property="og:image:type" content="image/png">
@@ -51,6 +51,7 @@
         <ul>
           <li class="menu-only"><a href="/">Home</a></li>
           <li><a href="/about" aria-current="page">About</a></li>
+          <li><a href="/ai">AI</a></li>
           <li><a href="/blog">Blog</a></li>
           <li><a href="https://docs.ohmmmm.com/">Docs</a></li>
         </ul>
@@ -61,47 +62,67 @@
       <article aria-labelledby="title">
         <header>
           <h1 id="title">About</h1>
-          <p class="introduction">ohm is building a social network from your home on the web. The goal is an agent that knows what you are working through, understands the people around you, and helps you find the one you should talk to.</p>
-          <p>The workspace is implemented; friends-only sharing and finding people are planned. See <a href="https://docs.ohmmmm.com/limits">Status and limits</a> for what is built, tested and still to come.</p>
+          <p class="introduction">ohm is your home on the web: a card that says who you are, and spaces for everything you keep. Posts, articles, links, pictures and video go in as blocks, sit on a board you arrange, follow you to your desktop, and stay within reach of the AI you already use.</p>
         </header>
 
-        <section aria-labelledby="the-problem">
-          <h2 id="the-problem">The problem</h2>
-          <p>There is a particular feeling, a chill, that comes when you finally say a problem out loud and discover that someone you already knew had the answer all along. You have been circling a question for days. You asked every coworker in tech and got nowhere. Then you run into an old friend, a designer, and mention it in passing. She solved the same problem months ago, in a completely different context.</p>
-          <p>That moment only happened because you met her that day and happened to speak up. Most of the time, we do not.</p>
-          <p>We know people. We have experiences, skills, and goals. But most of that context stays invisible or disconnected. We do not know whom to reach out to. We do not know what to share, how to present ourselves, or how the people we already know could help us get where we are going. People struggle not only to maintain relationships, but to make something meaningful out of them.</p>
-          <p>Most of what we are really working through never leaves our own notes. The people who could help never see it, and we never see theirs.</p>
-          <p>The problem is the gap between who you are, who you know, and what you actually do with that knowledge.</p>
+        <section aria-labelledby="why-ohm">
+          <h2 id="why-ohm">Why ohm</h2>
+          <p>Most of what we find and make is scattered. A link lives in a chat with yourself, a picture in the camera roll, a half-written thought in a notes app, a video in a tab you meant to come back to. It is all yours, and none of it is anywhere you can stand back and look at.</p>
+          <p>ohm is one place for it, kept the way you keep things in a wallet: with you, in order, and yours. You put something in, and it stays where you put it. Over time the wallet grows into a picture of what you care about.</p>
         </section>
 
-        <section aria-labelledby="what-ohm-is">
-          <h2 id="what-ohm-is">What ohm is</h2>
-          <p>ohm is your own workspace: one place for everything you make, an editor to work on it, and an agent that knows it. You decide what stays private and what you publish. Friends-only delivery is planned.</p>
-          <p>A website shows what you have published. Your workspace holds <a href="https://atproto.com/guides/data-repos">what sits behind it</a> as well: the notes and unfinished thinking that never reach the site.</p>
-          <p>What is for everyone becomes your published layer: the part of your work that is out in the open, kept under your own account on an open protocol. Other applications can read it, you can move it, and your website is a view of it. You can keep a separate copy of your posts in a local Markdown folder through command-line sync. Browser and direct cloud-storage sync are planned. Until you sync a separate copy, ohm may hold the only copy of your private posts.</p>
-          <p>The planned social layer connects people through mutual follows: you follow the people whose thinking you care about, and when they follow you back, you are friends. Reading and follow-back flows in ohm are not implemented yet.</p>
-          <p>Each person has an agent. Yours reads what you have written, including what you have not shared with anyone, so it understands what you are working on and where you are stuck.</p>
-          <p>You can sign in to the workspace with Google, Microsoft or Bluesky, then connect your Bluesky account or a server of your own. Public accounts hosted by ohm are planned. Access is restricted during testing.</p>
+        <section aria-labelledby="your-card">
+          <h2 id="your-card">Your card</h2>
+          <p>Your card is the first thing on your Home: your handle, your photo, and a colour or picture behind them. You make it when you join, in one short step, and change it any time in Settings.</p>
+          <p>Your handle is yours alone. If you change it, the old one is held for you for 30 days before anyone else can take it.</p>
         </section>
 
-        <section aria-labelledby="what-ohm-does">
-          <h2 id="what-ohm-does">What ohm does</h2>
-          <p>Your work stays in order. What you have already published comes in, what you add is filed under labels of your own, and command-line sync brings your local folder and workspace into line when you run it.</p>
-          <p>Nothing is published until you say so. Editing shares nothing. When you publish, you see what will become visible, and to whom, and the public part becomes a website that looks and sounds like you.</p>
-          <p>Friends-only sharing is planned: the intended flow lets people you trust read a note you already wrote. Marking a post for friends currently keeps it in your working vault; it does not deliver it to friends.</p>
-          <p>Finding people is planned. When you are stuck on something that needs another person, the goal is for your agent to help you find that person: advice from someone who has been there, an honest reaction to something you made, an introduction, or someone to build with. It would look through what your friends have written, then further out, show you who and why, and draft the first email with you.</p>
-          <p>In that planned flow there is no messenger to learn. When it is time to reach out, it is an email from you, sent when you say so.</p>
-          <p>The planned flow would also tell you when you are the person someone else is looking for.</p>
-          <p>That is the goal: what your agent can settle alone, it settles. For everything else, it takes you to a person.</p>
+        <section aria-labelledby="spaces-and-blocks">
+          <h2 id="spaces-and-blocks">Spaces and blocks</h2>
+          <p>Everything you keep is a <strong>block</strong>. A block can be:</p>
+          <ul>
+            <li>a <strong>post</strong>: a short thought, with up to four pictures or one video;</li>
+            <li>an <strong>article</strong>: longer writing with a title, written in ohm's editor;</li>
+            <li>a <strong>link</strong>: any page on the web. Paste an address and ohm makes a preview card; open it and the page itself plays inside ohm, or the video, post or song from sites like YouTube;</li>
+            <li>a <strong>picture</strong>: one or more photos, in full colour;</li>
+            <li>a <strong>video</strong>: a clip, played in place.</li>
+          </ul>
+          <p>Blocks live in <strong>spaces</strong>: Reading, Recipes, a trip, a project, whatever you need. Each space has its own colour. A block can sit in several spaces at once, so you never have to choose just one place for it.</p>
         </section>
 
-        <section aria-labelledby="more-than-keeping-in-touch">
-          <h2 id="more-than-keeping-in-touch">More than keeping in touch</h2>
-          <p>Some of the most important conversations happen with people we have not spoken to in years. Some of the most valuable connections are the ones we never expected to matter. Sometimes a single conversation changes the direction of months of work.</p>
-          <p>We want more of those moments to happen.</p>
-          <p>Not by making people network harder, share more, or treat every friendship as a transaction. By helping them see what they already have, say what they actually mean, and notice the possibilities they would otherwise walk past.</p>
-          <p>It is becoming easier to ask a machine than to ask a person. We want an agent that works the other way, one that sends you back to people.</p>
-          <p>That is what we want an agent to do for you. Help you become the person you meant to be, with the people who matter to you.</p>
+        <section aria-labelledby="home">
+          <h2 id="home">Home, a board you arrange</h2>
+          <p>Home is an open board. Your card floats on it, and your spaces and blocks sit on it as cards you can drag, resize and stack. Zoom out to see everything, zoom in to read.</p>
+          <p>Write a note straight on the board, draw an arrow from one card to another, and show a space as a cover, a grid, a row or a list. Changed your mind? Undo takes it back. The board is saved to your account, so it looks the same on every computer you use.</p>
+        </section>
+
+        <section aria-labelledby="find-it-again">
+          <h2 id="find-it-again">Find it again</h2>
+          <p>Search looks through the words of everything you kept, including the titles and descriptions of the links you saved. “Where was that?” has an answer.</p>
+        </section>
+
+        <section aria-labelledby="sync">
+          <h2 id="sync">Sync to your desktop</h2>
+          <p>ohm can keep a folder in your home on your computer, named after your handle. Each space is a folder, each block is a Markdown file, and pictures and video sit beside them. You can open, read and edit them with any app you like.</p>
+          <p>The folder stays in step both ways. Change a block in ohm and the file changes a moment later; edit a file and ohm catches up. If both changed at once, ohm's version stays in place and the folder's is kept beside it as a copy, so nothing is lost.</p>
+          <p>On a Mac, the ohm app does this from the menu bar, with nothing to type. You approve the computer once in ohm. ohm's page can only ask the app to sync or to show a block in Finder; it never runs anything else on your computer.</p>
+        </section>
+
+        <section aria-labelledby="ai">
+          <h2 id="ai">AI in ohm</h2>
+          <p>The AI you already use can work with what you kept. Ask ChatGPT, Claude or Gemini “what did I save about Kyoto?”, or tell a coding agent “keep this in my Rust space”. You choose what each one may see and do, and no AI can ever delete or publish anything. It can only ask, and you answer.</p>
+          <p><a href="/ai">How AI works in ohm</a> · <a href="/ai/connect">Add ohm to your AI app</a></p>
+        </section>
+
+        <section aria-labelledby="yours">
+          <h2 id="yours">Private, and yours to take</h2>
+          <p>Everything you keep is private to your account. ohm has no public pages yet, so nothing you keep is shown to anyone else.</p>
+          <p>You can take everything with you at any time: Settings → Export gives you a zip of your card, spaces and blocks, laid out like the desktop folder. And you can delete your account, and everything in it, from Settings. The <a href="/privacy">privacy policy</a> says exactly what ohm keeps and where.</p>
+        </section>
+
+        <section aria-labelledby="next">
+          <h2 id="next">What comes next</h2>
+          <p>ohm runs in your browser today, with the ohm app for Mac for the desktop folder. Planned, and not built yet: an app for your phone, public pages for the spaces you choose to share, and friends, so the people you trust can see what you keep for them.</p>
         </section>
       </article>
     </main>
@@ -110,10 +131,15 @@
     <aside class="site-toc" aria-label="On this page">
       <p>On this page</p>
       <ul>
-        <li><a href="#the-problem">The problem</a></li>
-        <li><a href="#what-ohm-is">What ohm is</a></li>
-        <li><a href="#what-ohm-does">What ohm does</a></li>
-        <li><a href="#more-than-keeping-in-touch">More than keeping in touch</a></li>
+        <li><a href="#why-ohm">Why ohm</a></li>
+        <li><a href="#your-card">Your card</a></li>
+        <li><a href="#spaces-and-blocks">Spaces and blocks</a></li>
+        <li><a href="#home">Home, a board you arrange</a></li>
+        <li><a href="#find-it-again">Find it again</a></li>
+        <li><a href="#sync">Sync to your desktop</a></li>
+        <li><a href="#ai">AI in ohm</a></li>
+        <li><a href="#yours">Private, and yours to take</a></li>
+        <li><a href="#next">What comes next</a></li>
       </ul>
     </aside>
 

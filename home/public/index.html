@@ -8,13 +8,13 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="ohm">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="description" content="Bring your website, posts and agent knowledge into one workspace. Keep drafts private and choose what to publish on AT Protocol. ohm is in restricted testing.">
+    <meta name="description" content="Your home on the web: a card that says who you are, and spaces of posts, articles, links, pictures and video, synced to your desktop and open to the AI apps you choose.">
     <meta name="google-site-verification" content="seIaBtCyxcgv8WC2443xEHBs-em_py6NYlRwDiZpvdU">
     <link rel="canonical" href="https://ohmmmm.com/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ohm">
     <meta property="og:title" content="ohm — Your home on the web, connected">
-    <meta property="og:description" content="Bring your website, posts and agent knowledge into one workspace. Keep drafts private and choose what to publish on AT Protocol. ohm is in restricted testing.">
+    <meta property="og:description" content="Your home on the web: a card that says who you are, and spaces of posts, articles, links, pictures and video, synced to your desktop and open to the AI apps you choose.">
     <meta property="og:url" content="https://ohmmmm.com/">
     <meta property="og:image" content="https://ohmmmm.com/assets/og-home-v2.png">
     <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
     <meta property="og:image:alt" content="ohm — Your home on the web, connected">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="ohm — Your home on the web, connected">
-    <meta name="twitter:description" content="Bring your website, posts and agent knowledge into one workspace. Keep drafts private and choose what to publish on AT Protocol. ohm is in restricted testing.">
+    <meta name="twitter:description" content="Your home on the web: a card that says who you are, and spaces of posts, articles, links, pictures and video, synced to your desktop and open to the AI apps you choose.">
     <meta name="twitter:image" content="https://ohmmmm.com/assets/og-home-v2.png">
     <meta name="twitter:image:alt" content="ohm — Your home on the web, connected">
     <meta property="og:image:type" content="image/png">
@@ -34,8 +34,7 @@
     <link rel="stylesheet" href="/styles.css">
     <script src="/sw-register.js" defer></script>
     <script src="/landing.js" defer></script>
-    <script src="/join.js" defer></script>
-    <title>ohm — Your home on the web, connected</title>
+        <title>ohm — Your home on the web, connected</title>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,7 +54,7 @@
       "@id": "https://ohmmmm.com/#organization",
       "name": "ohm",
       "url": "https://ohmmmm.com/",
-      "description": "Bring your website, posts and agent knowledge into one workspace. Keep drafts private and choose what to publish on AT Protocol. ohm is in restricted testing.",
+      "description": "Your home on the web: a card that says who you are, and spaces of posts, articles, links, pictures and video, synced to your desktop and open to the AI apps you choose.",
       "logo": "https://ohmmmm.com/assets/apple-touch-icon.png",
       "email": "support@collisions.co"
     }
@@ -77,6 +76,7 @@
         <ul>
           <li class="menu-only"><a href="/" aria-current="page">Home</a></li>
           <li><a href="/about">About</a></li>
+          <li><a href="/ai">AI</a></li>
           <li><a href="/blog">Blog</a></li>
           <li><a href="https://docs.ohmmmm.com/">Docs<svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li>
         </ul>
@@ -89,12 +89,12 @@
              The full explanation is on /about. -->
         <header class="intro" id="intro">
           <div class="intro-text">
-            <h1 id="title">ohm extends your home on the web into a social network.</h1>
-            <p class="introduction">Bring your website and socials into one workspace, decide what goes public, and stay connected with the right minds.</p>
-            <!-- Joining the plan. The button opens a small popup with one field; the browser opens
-                 and closes it (the popover attribute), so there is no script. -->
+            <h1 id="title">ohm is your home on the web.</h1>
+            <p class="introduction">A card that says who you are, and spaces for everything you keep: posts, articles, links, pictures and video, on a board you arrange. Synced to your desktop, and within reach of the AI you already use.</p>
+            <!-- Sign-up is open: the button opens ohm. AI in ohm is one click away. -->
             <div class="actions">
-              <button class="button" type="button" popovertarget="join">Join our plan</button>
+              <a class="button" href="https://app.ohmmmm.com">Open ohm</a>
+              <a class="button button-quiet" href="/ai">AI in ohm</a>
             </div>
           </div>
           <!-- The section's background: a slow field of the Fatale greens, drawn by landing.js with WebGL. -->
@@ -106,30 +106,6 @@
       </article>
     </main>
 
-    <!-- The popup: an email address, sent to this site's own Worker (src/worker.js), which keeps
-         it and nothing else. No email is sent when someone joins. A click outside it, or Escape,
-         closes it. join.js sends the form without leaving the page and puts the thanks in its
-         place; with no script the form still works, and the thanks is a page of its own. In a
-         browser too old for popups it is simply a form at the foot of the page. -->
-    <div class="join-popup" id="join" popover aria-labelledby="join-title">
-      <button class="join-close" type="button" popovertarget="join" popovertargetaction="hide" aria-label="Close">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-      </button>
-      <h2 id="join-title">Join our plan</h2>
-      <form class="join" method="post" action="/join">
-        <label class="join-label" for="join-email">Your email</label>
-        <input class="join-email" id="join-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" autofocus>
-        <!-- A field people never see or fill. Something that fills it is not a person. -->
-        <input class="join-trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="button" type="submit">Join</button>
-      </form>
-      <p class="join-note">We only use your email to write to you about ohm. <a href="/privacy#list">Privacy</a></p>
-      <p class="join-problem" role="alert" hidden>That did not work. Check the address and try again.</p>
-      <div class="join-thanks" role="status" hidden>
-        <p class="join-thanks-title">Thank you for your interest.</p>
-        <p class="join-thanks-more">We’ll let you know as soon as early access opens.</p>
-      </div>
-    </div>
 
     <!-- The footer, landing page only: the name on the left, the company pages on the right. -->
     <footer class="site-footer">
@@ -140,6 +116,8 @@
             <p class="footer-label">ohm</p>
             <ul>
               <li><a href="/about">About</a></li>
+              <li><a href="/ai">AI in ohm</a></li>
+              <li><a href="/ai/connect">Add ohm to your AI app</a></li>
               <li><a href="/blog">Blog</a></li>
               <li><a href="https://docs.ohmmmm.com/">Docs</a></li>
               <li><a href="/support">Support</a></li>

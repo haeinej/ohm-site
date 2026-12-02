@@ -13,11 +13,13 @@
  *
  * Bump VERSION when PRECACHE changes (a page or asset added, renamed or removed): the new
  * worker installs a fresh cache and deletes the old one. Ordinary edits need no bump. */
-const VERSION = "15";
+const VERSION = "16";
 const CACHE = `ohm-site-${VERSION}`;
 const PRECACHE = [
   "/",
   "/about",
+  "/ai",
+  "/ai/connect",
   "/blog",
   "/blog/apple-can-win-at-ai-and-still-build-the-wrong-phone",
   "/assets/blog/apple-can-win-at-ai-and-still-build-the-wrong-phone.png",
