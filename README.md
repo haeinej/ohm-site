@@ -5,10 +5,10 @@ The public websites of ohm, one folder to a site. Each is edited and deployed fr
 | Folder | Address | Worker | Run | Deploy |
 | --- | --- | --- | --- | --- |
 | `home/` | https://ohmmmm.com, and `www` | `ohm-web` | `npm run home:dev` | `npm run home:check`, then `npm run home:deploy` |
-| `docs/` | https://docs.ohmmmm.com | `ohm-docs` | `npm run docs:dev` (port 8791) | `npm run docs:build`, then `npm run docs:deploy` |
+| `docs/` | https://docs.ohmmmm.com, which redirects to https://ohmmmm.com/docs | `ohm-docs` | — | `npm run docs:deploy` |
 
 - `home/` is a Worker (`src/worker.js`) in front of static pages (`public/`), with a database of the people who joined the plan (`schema.sql`, `npm run home:joiners`). Its map is [home/README.md](home/README.md).
-- `docs/` is authored in `docs/build.py`, which generates its HTML, Markdown and LLM copies.
+- `docs/` is, since 2 December 2026, one redirect (`docs/redirect-worker.mjs`): ohm's docs are `/docs` in `home/`. `docs/build.py` and the pages it generated describe the old app and are kept only as history; they are no longer served.
 - After a deploy of `home/`, `npm run home:seo` crawls the live site and checks it.
 - The vault at `vault.ohmmmm.com` is not here. It is `vault/service/` in [haeinej/ohmmmm](https://github.com/haeinej/ohmmmm).
 

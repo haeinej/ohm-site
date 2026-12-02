@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 const meta=(h,key)=>h.match(new RegExp(`<meta[^>]*(?:property|name)="${key}"[^>]*content="([^"]*)"`))?.[1];
-for (const host of ['docs.ohmmmm.com','design.ohmmmm.com']) {
+// docs.ohmmmm.com redirects to ohmmmm.com/docs (docs/redirect-worker.mjs).
+for (const p of ['/','/mcp']) {const r=await fetch('https://docs.ohmmmm.com'+p,{redirect:'manual'});assert.equal(r.status,301,p);assert.ok(r.headers.get('location').startsWith('https://ohmmmm.com/docs'),p);}
+console.log('PASS docs.ohmmmm.com redirects to ohmmmm.com/docs');
+for (const host of ['design.ohmmmm.com']) {
  const origin='https://'+host;
  const sm=await (await fetch(origin+'/sitemap.xml')).text();
  const urls=[...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);

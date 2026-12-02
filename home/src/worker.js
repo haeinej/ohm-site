@@ -14,7 +14,7 @@ const REDIRECTS = new Map([
 ]);
 
 // Keep permanent links, sitemap entries and canonical tags on the same URL.
-for (const page of ["about", "ai", "ai/connect", "blog", "blog/apple-can-win-at-ai-and-still-build-the-wrong-phone", "blog/where-is-your-home-address-on-the-internet", "privacy", "terms", "support", "delete-account", "joined", "join-problem"]) {
+for (const page of ["about", "docs", "docs/ai", "docs/ai/connect", "blog", "blog/apple-can-win-at-ai-and-still-build-the-wrong-phone", "blog/where-is-your-home-address-on-the-internet", "privacy", "terms", "support", "delete-account", "joined", "join-problem"]) {
   REDIRECTS.set(`/${page}.html`, `/${page}`);
   REDIRECTS.set(`/${page}/`, `/${page}`);
   REDIRECTS.set(`/${page}/index.html`, `/${page}`);
@@ -23,9 +23,11 @@ REDIRECTS.set("/index.html", "/");
 REDIRECTS.set("/index", "/");
 REDIRECTS.set("/privacy-policy/", "/privacy");
 
-// The docs moved to their own site. Old links to /docs land on its first page.
-const DOCS = "https://docs.ohmmmm.com/";
-const EXTERNAL = new Set(["/docs", "/docs/", "/docs.html", "/docs/index.html"]);
+// The AI pages moved into the docs (2026-12-02). Old links land on their new addresses.
+for (const [from, to] of [["/ai", "/docs/ai"], ["/ai/connect", "/docs/ai/connect"]]) {
+  for (const alias of [from, `${from}.html`, `${from}/`, `${from}/index.html`]) REDIRECTS.set(alias, to);
+}
+REDIRECTS.set("/docs/index.html", "/docs");
 
 const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
@@ -103,7 +105,6 @@ export default {
       redirect = true;
     }
 
-    if (EXTERNAL.has(url.pathname)) return Response.redirect(DOCS, 308);
 
     if (url.pathname === "/join" && !redirect) {
       if (request.method === "POST") return join(request, env, url);
