@@ -14,7 +14,9 @@ const REDIRECTS = new Map([
 ]);
 
 // Keep permanent links, sitemap entries and canonical tags on the same URL.
-for (const page of ["about", "docs", "docs/ai", "docs/ai/connect", "blog", "blog/apple-can-win-at-ai-and-still-build-the-wrong-phone", "blog/where-is-your-home-address-on-the-internet", "privacy", "terms", "support", "delete-account", "joined", "join-problem"]) {
+// The docs pages (scripts/docs.py writes them).
+const DOCS = ["docs", "docs/ai", "docs/ai/connect", "docs/start", "docs/sign-in", "docs/card", "docs/spaces-and-blocks", "docs/board", "docs/find", "docs/sync", "docs/folder", "docs/ai/browser", "docs/privacy", "docs/export", "docs/architecture", "docs/mcp", "docs/api", "docs/data-model", "docs/limits", "docs/words", "docs/coming"];
+for (const page of ["about", ...DOCS, "blog", "blog/apple-can-win-at-ai-and-still-build-the-wrong-phone", "blog/where-is-your-home-address-on-the-internet", "privacy", "terms", "support", "delete-account", "joined", "join-problem"]) {
   REDIRECTS.set(`/${page}.html`, `/${page}`);
   REDIRECTS.set(`/${page}/`, `/${page}`);
   REDIRECTS.set(`/${page}/index.html`, `/${page}`);

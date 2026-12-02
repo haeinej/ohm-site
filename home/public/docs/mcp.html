@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#fafaf9">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ohm">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="description" content="ohm&#x27;s MCP server at https://app.ohmmmm.com/mcp gives AI apps ten small tools over Streamable HTTP, signed in with OAuth. The same tools are offered to AI in the browser through WebMCP.">
+    <link rel="canonical" href="https://ohmmmm.com/docs/mcp">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ohm">
+    <meta property="og:title" content="MCP server · ohm">
+    <meta property="og:description" content="ohm&#x27;s MCP server at https://app.ohmmmm.com/mcp gives AI apps ten small tools over Streamable HTTP, signed in with OAuth. The same tools are offered to AI in the browser through WebMCP.">
+    <meta property="og:url" content="https://ohmmmm.com/docs/mcp">
+    <meta property="og:image" content="https://ohmmmm.com/assets/og-home-v2.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ohm — Your home on the web, connected">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MCP server · ohm">
+    <meta name="twitter:description" content="ohm&#x27;s MCP server at https://app.ohmmmm.com/mcp gives AI apps ten small tools over Streamable HTTP, signed in with OAuth. The same tools are offered to AI in the browser through WebMCP.">
+    <meta name="twitter:image" content="https://ohmmmm.com/assets/og-home-v2.png">
+    <meta name="twitter:image:alt" content="ohm — Your home on the web, connected">
+    <meta property="og:image:type" content="image/png">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+    <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="preload" href="/assets/fonts/coconat-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="All of ohm's docs as Markdown">
+    <link rel="stylesheet" href="/docs.css">
+    <link rel="stylesheet" href="/blog.css">
+    <script src="/sw-register.js" defer></script>
+    <script src="/reader.js" defer></script>
+    <title>MCP server · ohm</title>
+  </head>
+  <body class="blog reader">
+    <a class="skip" href="#content">Skip to content</a>
+
+    <!-- The home site's sidebar, the same as on every other page here except aria-current: the ohm dot
+         (home), then About, Blog and Docs. On phones: the dot and two lines, which open the list full
+         screen in forest green (the checkbox holds it open; no script). The column beside it is the
+         docs' (docs.css), as on the blog, so the page sits in the same centred column. -->
+    <input class="menu-toggle" type="checkbox" id="menu" aria-label="Menu">
+    <header class="site-header">
+      <a class="site-mark" href="/"><img src="/assets/favicon.svg?v=2" alt="ohm" width="20" height="20"></a>
+      <label class="menu-button" for="menu"><span class="menu-lines"></span></label>
+      <nav class="site-sections" aria-label="Site">
+        <ul>
+          <li class="menu-only"><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/docs" aria-current="page">Docs</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Written by scripts/docs.py (npm run home:docs). Edit the words there, not here. -->
+    <main id="content">
+      <article aria-labelledby="title">
+        <header>
+          <p class="post-kicker"><a href="/docs">Docs</a><span>For developers</span></p>
+          <h1 id="title">MCP server</h1>
+          <p class="introduction">ohm's MCP server at https://app.ohmmmm.com/mcp gives AI apps ten small tools over Streamable HTTP, signed in with OAuth. The same tools are offered to AI in the browser through WebMCP.</p>
+          <p class="alert" role="note">ohm is still under production.</p>
+        </header>
+
+        <section aria-labelledby="endpoint">
+          <h2 id="endpoint">Endpoint</h2>
+          <div class="table">
+            <table class="facts">
+              <tbody>
+                <tr><th scope="row">Address</th><td><code>https://app.ohmmmm.com/mcp</code></td></tr>
+                <tr><th scope="row">Transport</th><td>Streamable HTTP, stateless, JSON responses. <code>POST</code> only.</td></tr>
+                <tr><th scope="row">Protocol versions</th><td>2026-07-28, 2025-11-25, 2025-06-18, 2025-03-26</td></tr>
+                <tr><th scope="row">Methods</th><td><code>initialize</code>, <code>ping</code>, <code>tools/list</code>, <code>tools/call</code></td></tr>
+                <tr><th scope="row">Auth</th><td>OAuth 2.1 bearer token, made for this server only</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="tools">
+          <h2 id="tools">Tools</h2>
+          <p><code>tools/list</code> shows only the tools the connection may use. Each carries a <code>title</code> and hints: <code>readOnlyHint</code> on the read tools, <code>destructiveHint: false</code> on all (nothing here destroys), and <code>openWorldHint</code> on <code>add_block</code> only, which fetches the link it is given.</p>
+          <div class="table">
+            <table>
+              <thead>
+                <tr><th>Tool</th><th>What it does</th><th>Needs</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>find</code></th><td>Search blocks by their words.</td><td>See</td></tr>
+                <tr><th scope="row"><code>list_spaces</code></th><td>The person's spaces: title, description, how many blocks.</td><td>See</td></tr>
+                <tr><th scope="row"><code>list_blocks</code></th><td>A space's blocks, or the newest of all, a page at a time.</td><td>See</td></tr>
+                <tr><th scope="row"><code>read_block</code></th><td>One block in full: words, link preview, spaces, dates, who added it.</td><td>See</td></tr>
+                <tr><th scope="row"><code>add_block</code></th><td>A new private block: a post, an article (Markdown) or a link, optionally into spaces.</td><td>Add</td></tr>
+                <tr><th scope="row"><code>edit_own_block</code></th><td>Change the words of a block this connection added. Others are refused.</td><td>Add</td></tr>
+                <tr><th scope="row"><code>put_in_space</code></th><td>Put a block into a space, or take it out (the block stays).</td><td>Organize</td></tr>
+                <tr><th scope="row"><code>create_space</code></th><td>A new space with a title, description and colour.</td><td>Organize</td></tr>
+                <tr><th scope="row"><code>place_on_board</code></th><td>Put a block or space on Home's board or a space's board, at a free spot.</td><td>Organize</td></tr>
+                <tr><th scope="row"><code>ask_first</code></th><td>Ask to delete a block or space, or to make a block public. Changes nothing until the person approves.</td><td>Ask first</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li>Every block in a result carries <code>addedBy</code>: <code>"you"</code>, or the AI.</li>
+            <li>Read tools are marked as returning untrusted content. Link titles and descriptions are labelled as page text.</li>
+            <li>With "only these spaces", anything outside them is "not found", never "forbidden".</li>
+            <li>A refused call is the tool's own answer (<code>isError: true</code>), in words the AI can pass on.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="oauth">
+          <h2 id="oauth">Signing in</h2>
+          <figure class="figure">
+            <div class="figure-scroll"><svg viewBox="0 0 640 490" width="640" height="490" role="img" aria-labelledby="figure-mcp"><title id="figure-mcp">How an AI app signs in</title><defs><marker id="head-mcp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M0 0 10 5 0 10z"/></marker></defs><path class="d-life" d="M80 40L80 484"/><rect class="d-box" x="8.0" y="0" width="144.0" height="40" rx="10"/><text class="d-title" x="80" y="25" text-anchor="middle">AI app</text><path class="d-life" d="M240 40L240 484"/><rect class="d-box" x="168.0" y="0" width="144.0" height="40" rx="10"/><text class="d-title" x="240" y="25" text-anchor="middle">ohm /mcp</text><path class="d-life" d="M400 40L400 484"/><rect class="d-box" x="328.0" y="0" width="144.0" height="40" rx="10"/><text class="d-title" x="400" y="25" text-anchor="middle">ohm sign-in</text><path class="d-life" d="M560 40L560 484"/><rect class="d-box" x="488.0" y="0" width="144.0" height="40" rx="10"/><text class="d-title" x="560" y="25" text-anchor="middle">You</text><path class="d-arrow" d="M81 78L238 78" marker-end="url(#head-mcp)"/><text class="d-step" x="160.0" y="70" text-anchor="middle">1  tools/list</text><path class="d-arrow d-dashed" d="M239 120L82 120" marker-end="url(#head-mcp)"/><text class="d-step" x="160.0" y="112" text-anchor="middle">2  401: where to sign in</text><path class="d-arrow" d="M81 162L398 162" marker-end="url(#head-mcp)"/><text class="d-step" x="240.0" y="154" text-anchor="middle">3  Register, then authorize</text><path class="d-arrow" d="M401 204L558 204" marker-end="url(#head-mcp)"/><text class="d-step" x="480.0" y="196" text-anchor="middle">4  Let it into your ohm?</text><rect class="d-note" x="491.6" y="226" width="136.8" height="28" rx="14"/><text class="d-step" x="560" y="245" text-anchor="middle">5  Sign in, Allow</text><path class="d-arrow d-dashed" d="M399 288L82 288" marker-end="url(#head-mcp)"/><text class="d-step" x="240.0" y="280" text-anchor="middle">6  Code</text><path class="d-arrow" d="M81 330L398 330" marker-end="url(#head-mcp)"/><text class="d-step" x="240.0" y="322" text-anchor="middle">7  Exchange code for token</text><path class="d-arrow d-dashed" d="M399 372L82 372" marker-end="url(#head-mcp)"/><text class="d-step" x="240.0" y="364" text-anchor="middle">8  Token</text><path class="d-arrow" d="M81 414L238 414" marker-end="url(#head-mcp)"/><text class="d-step" x="160.0" y="406" text-anchor="middle">9  tools/call with the token</text><path class="d-arrow d-dashed" d="M239 456L82 456" marker-end="url(#head-mcp)"/><text class="d-step" x="160.0" y="448" text-anchor="middle">10  Result</text></svg></div>
+            <figcaption>Standard OAuth with PKCE. The token is made for <code>/mcp</code> alone, and every call is checked against your current choices for that app. Dashed lines are responses.</figcaption>
+          </figure>
+          <ul>
+            <li><strong>Discovery:</strong> <code>/mcp</code> without a token answers <code>401</code> with <code>WWW-Authenticate: Bearer resource_metadata="https://app.ohmmmm.com/.well-known/oauth-protected-resource/mcp"</code> (RFC 9728). That names the issuer <code>https://app.ohmmmm.com/api/auth</code>, whose metadata is at <code>/.well-known/oauth-authorization-server/api/auth</code> (RFC 8414).</li>
+            <li><strong>Registration:</strong> dynamic client registration (RFC 7591), public clients, no secret.</li>
+            <li><strong>Authorization:</strong> PKCE with S256, and the <code>resource</code> parameter (RFC 8707), which must be <code>https://app.ohmmmm.com/mcp</code>. Scope <code>ohm</code>.</li>
+            <li><strong>Return addresses:</strong> only Claude's, ChatGPT's and Google's known callback addresses, and loopback on any port (for apps on the person's computer). Others are refused. The return address is what names the app on the consent screen and in Settings.</li>
+            <li><strong>Consent</strong> needs a sign-in from the last ten minutes.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="tokens">
+          <h2 id="tokens">Tokens</h2>
+          <ul>
+            <li>Opaque, stored only as SHA-256 hashes. Access tokens last one hour; refresh tokens last 30 days and rotate on use.</li>
+            <li><code>/mcp</code> accepts only these tokens: never a session cookie or a computer's sync token. And nothing under <code>/api</code> accepts them.</li>
+            <li>Each call checks the token is live, made for <code>/mcp</code>, scoped <code>ohm</code>, from an app that still exists; then reads the person's current choices for that app.</li>
+            <li>Disconnecting an app in Settings revokes its tokens, consent and choices at once.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="limits">
+          <h2 id="limits">Rate limits</h2>
+          <p>60 calls a minute per app and person. Token and revoke requests are limited per app, not per address, since an app's users all come from its servers.</p>
+        </section>
+
+        <section aria-labelledby="webmcp">
+          <h2 id="webmcp">WebMCP</h2>
+          <p>In the browser, ohm's page registers the same tools with <code>document.modelContext.registerTool</code>, only those allowed and only while someone is signed in with <strong>AI in your browser</strong> on. Each call goes to <code>POST /api/ai/tools/&lt;name&gt;</code> with the session cookie, from ohm's own origin, and the server checks the browser connection's choices again. See <a href="/docs/ai/browser">AI in your browser</a>.</p>
+        </section>
+
+        <section aria-labelledby="plugin">
+          <h2 id="plugin">The plugin</h2>
+          <p>The ohm plugin for Claude Code and Codex is this server plus five skills: <code>ohm</code>, <code>find-in-ohm</code>, <code>keep-in-ohm</code>, <code>document-work</code> and <code>organize-ohm</code>. Source: <a href="https://github.com/haeinej/ohm-plugin">haeinej/ohm-plugin</a>. Install steps: <a href="/docs/ai/connect#claude-code">Add ohm to your AI app</a>.</p>
+        </section>
+
+        <nav class="page-pager" aria-label="Docs pages">
+          <a rel="prev" href="/docs/architecture"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>How ohm is built</a>
+          <a rel="next" href="/docs/api">HTTP API<svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </nav>
+      </article>
+    </main>
+
+    <!-- The reader, on wide screens: this page's sections, the one being read marked (reader.js). -->
+    <aside class="site-toc" aria-label="On this page">
+      <p>On this page</p>
+      <ul>
+        <li><a href="#endpoint">Endpoint</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#oauth">Signing in</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#limits">Rate limits</a></li>
+        <li><a href="#webmcp">WebMCP</a></li>
+        <li><a href="#plugin">The plugin</a></li>
+      </ul>
+    </aside>
+
+  </body>
+</html>

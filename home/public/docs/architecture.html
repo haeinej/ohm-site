@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#fafaf9">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ohm">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="description" content="ohm runs as one Cloudflare Worker at app.ohmmmm.com, with D1 for data, R2 for files, and a Durable Object that joins your pages to the ohm app on your Mac.">
+    <link rel="canonical" href="https://ohmmmm.com/docs/architecture">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ohm">
+    <meta property="og:title" content="How ohm is built · ohm">
+    <meta property="og:description" content="ohm runs as one Cloudflare Worker at app.ohmmmm.com, with D1 for data, R2 for files, and a Durable Object that joins your pages to the ohm app on your Mac.">
+    <meta property="og:url" content="https://ohmmmm.com/docs/architecture">
+    <meta property="og:image" content="https://ohmmmm.com/assets/og-home-v2.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ohm — Your home on the web, connected">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How ohm is built · ohm">
+    <meta name="twitter:description" content="ohm runs as one Cloudflare Worker at app.ohmmmm.com, with D1 for data, R2 for files, and a Durable Object that joins your pages to the ohm app on your Mac.">
+    <meta name="twitter:image" content="https://ohmmmm.com/assets/og-home-v2.png">
+    <meta name="twitter:image:alt" content="ohm — Your home on the web, connected">
+    <meta property="og:image:type" content="image/png">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+    <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="preload" href="/assets/fonts/coconat-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="All of ohm's docs as Markdown">
+    <link rel="stylesheet" href="/docs.css">
+    <link rel="stylesheet" href="/blog.css">
+    <script src="/sw-register.js" defer></script>
+    <script src="/reader.js" defer></script>
+    <title>How ohm is built · ohm</title>
+  </head>
+  <body class="blog reader">
+    <a class="skip" href="#content">Skip to content</a>
+
+    <!-- The home site's sidebar, the same as on every other page here except aria-current: the ohm dot
+         (home), then About, Blog and Docs. On phones: the dot and two lines, which open the list full
+         screen in forest green (the checkbox holds it open; no script). The column beside it is the
+         docs' (docs.css), as on the blog, so the page sits in the same centred column. -->
+    <input class="menu-toggle" type="checkbox" id="menu" aria-label="Menu">
+    <header class="site-header">
+      <a class="site-mark" href="/"><img src="/assets/favicon.svg?v=2" alt="ohm" width="20" height="20"></a>
+      <label class="menu-button" for="menu"><span class="menu-lines"></span></label>
+      <nav class="site-sections" aria-label="Site">
+        <ul>
+          <li class="menu-only"><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/docs" aria-current="page">Docs</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Written by scripts/docs.py (npm run home:docs). Edit the words there, not here. -->
+    <main id="content">
+      <article aria-labelledby="title">
+        <header>
+          <p class="post-kicker"><a href="/docs">Docs</a><span>For developers</span></p>
+          <h1 id="title">How ohm is built</h1>
+          <p class="introduction">ohm runs as one Cloudflare Worker at app.ohmmmm.com, with D1 for data, R2 for files, and a Durable Object that joins your pages to the ohm app on your Mac.</p>
+          <p class="alert" role="note">ohm is still under production.</p>
+        </header>
+
+        <section aria-labelledby="picture">
+          <h2 id="picture">The picture</h2>
+          <figure class="figure">
+            <div class="figure-scroll"><svg viewBox="0 0 640 400" width="640" height="400" role="img" aria-labelledby="figure-system"><title id="figure-system">The parts of ohm and what passes between them</title><defs><marker id="head-system" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M0 0 10 5 0 10z"/></marker></defs><rect class="d-group" x="0" y="0" width="640" height="112" rx="14"/><text class="d-caption" x="16" y="24">WHERE YOU ARE</text><rect class="d-box" x="16" y="38" width="192" height="58" rx="10"/><text class="d-title" x="30" y="64">Browser</text><text class="d-sub" x="30" y="83">Web app, WebMCP</text><rect class="d-box" x="224" y="38" width="192" height="58" rx="10"/><text class="d-title" x="238" y="64">AI apps</text><text class="d-sub" x="238" y="83">Claude, ChatGPT, Codex</text><rect class="d-box" x="432" y="38" width="192" height="58" rx="10"/><text class="d-title" x="446" y="64">ohm app</text><text class="d-sub" x="446" y="83">Your Mac and its folder</text><rect class="d-group" x="0" y="168" width="640" height="232" rx="14"/><text class="d-caption" x="16" y="192">CLOUDFLARE</text><rect class="d-box" x="16" y="206" width="608" height="64" rx="10"/><text class="d-title" x="30" y="232">Worker “ohm” at app.ohmmmm.com</text><text class="d-sub" x="30" y="251">Web app files, /api, /api/auth, /mcp</text><rect class="d-box" x="16" y="326" width="140" height="58" rx="10"/><text class="d-title" x="30" y="352">D1</text><text class="d-sub" x="30" y="371">Data and search</text><rect class="d-box" x="172" y="326" width="140" height="58" rx="10"/><text class="d-title" x="186" y="352">R2</text><text class="d-sub" x="186" y="371">Files</text><rect class="d-box" x="328" y="326" width="140" height="58" rx="10"/><text class="d-title" x="342" y="352">Runner</text><text class="d-sub" x="342" y="371">Joins page and Mac</text><rect class="d-box" x="484" y="326" width="140" height="58" rx="10"/><text class="d-title" x="498" y="352">Email</text><text class="d-sub" x="498" y="371">Sign-in codes</text><path class="d-arrow" d="M112 96L112 204" marker-end="url(#head-system)"/><text class="d-label" x="122" y="150" text-anchor="start">cookie</text><path class="d-arrow" d="M320 96L320 204" marker-end="url(#head-system)"/><text class="d-label" x="330" y="150" text-anchor="start">OAuth token</text><path class="d-arrow" d="M528 96L528 204" marker-end="url(#head-system)"/><text class="d-label" x="538" y="150" text-anchor="start">connects out</text><path class="d-arrow" d="M86 270L86 324" marker-end="url(#head-system)"/><path class="d-arrow" d="M242 270L242 324" marker-end="url(#head-system)"/><path class="d-arrow" d="M398 270L398 324" marker-end="url(#head-system)"/><path class="d-arrow" d="M554 270L554 324" marker-end="url(#head-system)"/></svg></div>
+            <figcaption>Everything goes through one Worker. The browser signs in with a cookie, AI apps with an OAuth token that only <code>/mcp</code> accepts, and the ohm app connects out from your Mac: nothing on your computer listens for connections.</figcaption>
+          </figure>
+        </section>
+
+        <section aria-labelledby="one-origin">
+          <h2 id="one-origin">One address</h2>
+          <p>One Worker, named <code>ohm</code>, serves everything at <code>app.ohmmmm.com</code>: the web app's files, the API under <code>/api</code>, sign-in under <code>/api/auth</code>, and the MCP server at <code>/mcp</code>. Being one site keeps sign-in simple: one cookie, no cross-site requests.</p>
+        </section>
+
+        <section aria-labelledby="parts">
+          <h2 id="parts">The parts</h2>
+          <div class="table">
+            <table>
+              <thead>
+                <tr><th>Part</th><th>What it does</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Web app</th><td>React and Vite, served as static files. Onboarding, Home and its boards, spaces, blocks, Find and Settings.</td></tr>
+                <tr><th scope="row">API</th><td>Plain JSON under <code>/api</code>. See <a href="/docs/api">HTTP API</a>.</td></tr>
+                <tr><th scope="row">D1</th><td>Cloudflare's SQLite database: accounts, cards, spaces, blocks, boards, search, the change log, AI permissions. See <a href="/docs/data-model">Data and records</a>.</td></tr>
+                <tr><th scope="row">R2</th><td>Files: photos, card pictures, block pictures and video, link preview pictures. Each file is kept once, named by its content hash.</td></tr>
+                <tr><th scope="row">Runner</th><td>A Durable Object per account that joins the person's open pages to the ohm app on their Mac. It stores nothing.</td></tr>
+                <tr><th scope="row">Rate limiter</th><td>Limits requests per person, per app and per address.</td></tr>
+                <tr><th scope="row">Email</th><td>Cloudflare Email Service sends sign-in codes from ohmmmm.com.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="auth">
+          <h2 id="auth">Sign-in</h2>
+          <p>Sign-in is <a href="https://www.better-auth.com">Better Auth</a> on D1, its tables prefixed <code>auth_</code>: email codes, Google, Apple, passkeys on the web, and device codes for computers. A computer signed in with a device code calls the API with its session as a bearer token. AI apps sign in with OAuth and get tokens that only <code>/mcp</code> accepts (see <a href="/docs/mcp">MCP server</a>).</p>
+          <p>Changes to sign-in, exports, account deletion and AI consent need a sign-in from the last ten minutes.</p>
+        </section>
+
+        <section aria-labelledby="requests">
+          <h2 id="requests">Every request</h2>
+          <ul>
+            <li>The session decides the account. Every row an account owns carries its account id, and every query filters by it.</li>
+            <li>A request that uses the cookie must come from ohm's own site.</li>
+            <li>Every body is checked against the same schemas the apps use (zod, in a shared package).</li>
+            <li>Anything not found, or owned by someone else, is simply "not found".</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="sync">
+          <h2 id="sync">Sync to your desktop</h2>
+          <p>The folder sync reads the change feed (<code>GET /api/sync/changes?since=</code>), a numbered log of what changed, kept by database triggers. It pulls first, then pushes the folder's own changes through the ordinary API.</p>
+          <p>On a Mac, the ohm app carries the sync engine. It connects out to the account's Runner over a WebSocket; the person's open ohm pages connect to the same Runner. Pages may send two messages, <code>sync</code> and <code>reveal</code>, and nothing else reaches the computer.</p>
+          <figure class="figure">
+            <div class="figure-scroll"><svg viewBox="0 0 640 364" width="640" height="364" role="img" aria-labelledby="figure-relay"><title id="figure-relay">How a page reaches the ohm app on your Mac</title><defs><marker id="head-relay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M0 0 10 5 0 10z"/></marker></defs><path class="d-life" d="M107 40L107 358"/><rect class="d-box" x="23.0" y="0" width="168" height="40" rx="10"/><text class="d-title" x="107" y="25" text-anchor="middle">Your ohm page</text><path class="d-life" d="M320 40L320 358"/><rect class="d-box" x="236.0" y="0" width="168" height="40" rx="10"/><text class="d-title" x="320" y="25" text-anchor="middle">Runner</text><path class="d-life" d="M533 40L533 358"/><rect class="d-box" x="449.0" y="0" width="168" height="40" rx="10"/><text class="d-title" x="533" y="25" text-anchor="middle">ohm app</text><path class="d-arrow" d="M532 78L322 78" marker-end="url(#head-relay)"/><text class="d-step" x="426.5" y="70" text-anchor="middle">1  Connect out (WebSocket)</text><path class="d-arrow" d="M108 120L318 120" marker-end="url(#head-relay)"/><text class="d-step" x="213.5" y="112" text-anchor="middle">2  Connect (WebSocket)</text><path class="d-arrow" d="M108 162L318 162" marker-end="url(#head-relay)"/><text class="d-step" x="213.5" y="154" text-anchor="middle">3  sync</text><path class="d-arrow" d="M321 204L531 204" marker-end="url(#head-relay)"/><text class="d-step" x="426.5" y="196" text-anchor="middle">4  sync</text><rect class="d-note" x="461.4" y="226" width="143.2" height="28" rx="14"/><text class="d-step" x="533" y="245" text-anchor="middle">5  Pull, then push</text><path class="d-arrow d-dashed" d="M532 288L322 288" marker-end="url(#head-relay)"/><text class="d-step" x="426.5" y="280" text-anchor="middle">6  Done</text><path class="d-arrow d-dashed" d="M319 330L109 330" marker-end="url(#head-relay)"/><text class="d-step" x="213.5" y="322" text-anchor="middle">7  Done</text></svg></div>
+            <figcaption>The Runner joins only one account's pages and Mac, and passes only two messages, <code>sync</code> and <code>reveal</code>. Dashed lines are responses.</figcaption>
+          </figure>
+        </section>
+
+        <section aria-labelledby="records">
+          <h2 id="records">Records</h2>
+          <p>Rows are turned into typed records (<code>com.ohmmmm.card</code>, <code>com.ohmmmm.channel</code>, <code>com.ohmmmm.block</code>) for export, and mapped onto standard.site for public pages later. They are shaped so a later move to AT Protocol is a translation, not a redesign. See <a href="/docs/data-model">Data and records</a>.</p>
+        </section>
+
+        <section aria-labelledby="not">
+          <h2 id="not">Not part of ohm today</h2>
+          <p>ohm doesn't run AT Protocol accounts or a Personal Data Server, and there is no end-to-end encryption or public page yet. The earlier version of ohm did some of these; it has been retired.</p>
+        </section>
+
+        <nav class="page-pager" aria-label="Docs pages">
+          <a rel="prev" href="/docs/export"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Export and delete</a>
+          <a rel="next" href="/docs/mcp">MCP server<svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </nav>
+      </article>
+    </main>
+
+    <!-- The reader, on wide screens: this page's sections, the one being read marked (reader.js). -->
+    <aside class="site-toc" aria-label="On this page">
+      <p>On this page</p>
+      <ul>
+        <li><a href="#picture">The picture</a></li>
+        <li><a href="#one-origin">One address</a></li>
+        <li><a href="#parts">The parts</a></li>
+        <li><a href="#auth">Sign-in</a></li>
+        <li><a href="#requests">Every request</a></li>
+        <li><a href="#sync">Sync to your desktop</a></li>
+        <li><a href="#records">Records</a></li>
+        <li><a href="#not">Not part of ohm today</a></li>
+      </ul>
+    </aside>
+
+  </body>
+</html>

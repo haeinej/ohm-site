@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#fafaf9">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ohm">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="description" content="The plain JSON API under /api that ohm&#x27;s own web app and Mac app use. It isn&#x27;t a stable public API yet: for AI and automation, use the MCP server.">
+    <link rel="canonical" href="https://ohmmmm.com/docs/api">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ohm">
+    <meta property="og:title" content="HTTP API · ohm">
+    <meta property="og:description" content="The plain JSON API under /api that ohm&#x27;s own web app and Mac app use. It isn&#x27;t a stable public API yet: for AI and automation, use the MCP server.">
+    <meta property="og:url" content="https://ohmmmm.com/docs/api">
+    <meta property="og:image" content="https://ohmmmm.com/assets/og-home-v2.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ohm — Your home on the web, connected">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HTTP API · ohm">
+    <meta name="twitter:description" content="The plain JSON API under /api that ohm&#x27;s own web app and Mac app use. It isn&#x27;t a stable public API yet: for AI and automation, use the MCP server.">
+    <meta name="twitter:image" content="https://ohmmmm.com/assets/og-home-v2.png">
+    <meta name="twitter:image:alt" content="ohm — Your home on the web, connected">
+    <meta property="og:image:type" content="image/png">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+    <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="preload" href="/assets/fonts/coconat-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="All of ohm's docs as Markdown">
+    <link rel="stylesheet" href="/docs.css">
+    <link rel="stylesheet" href="/blog.css">
+    <script src="/sw-register.js" defer></script>
+    <script src="/reader.js" defer></script>
+    <title>HTTP API · ohm</title>
+  </head>
+  <body class="blog reader">
+    <a class="skip" href="#content">Skip to content</a>
+
+    <!-- The home site's sidebar, the same as on every other page here except aria-current: the ohm dot
+         (home), then About, Blog and Docs. On phones: the dot and two lines, which open the list full
+         screen in forest green (the checkbox holds it open; no script). The column beside it is the
+         docs' (docs.css), as on the blog, so the page sits in the same centred column. -->
+    <input class="menu-toggle" type="checkbox" id="menu" aria-label="Menu">
+    <header class="site-header">
+      <a class="site-mark" href="/"><img src="/assets/favicon.svg?v=2" alt="ohm" width="20" height="20"></a>
+      <label class="menu-button" for="menu"><span class="menu-lines"></span></label>
+      <nav class="site-sections" aria-label="Site">
+        <ul>
+          <li class="menu-only"><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/docs" aria-current="page">Docs</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Written by scripts/docs.py (npm run home:docs). Edit the words there, not here. -->
+    <main id="content">
+      <article aria-labelledby="title">
+        <header>
+          <p class="post-kicker"><a href="/docs">Docs</a><span>For developers</span></p>
+          <h1 id="title">HTTP API</h1>
+          <p class="introduction">The plain JSON API under /api that ohm's own web app and Mac app use. It isn't a stable public API yet: for AI and automation, use the MCP server.</p>
+          <p class="alert" role="note">ohm is still under production.</p>
+        </header>
+
+        <section aria-labelledby="before">
+          <h2 id="before">Before you use it</h2>
+          <p>This API exists for ohm's own apps and may change without notice. It is documented so you can see what ohm does. For tools of your own, use the <a href="/docs/mcp">MCP server</a>, which is meant to be called by others.</p>
+          <p>In the API, a space is called a <strong>channel</strong> (<code>/api/channels</code>), and a block's spaces are its <code>channels</code>.</p>
+        </section>
+
+        <section aria-labelledby="conventions">
+          <h2 id="conventions">Requests and errors</h2>
+          <ul>
+            <li>A signed-in request carries the session cookie (the web app) or <code>Authorization: Bearer &lt;token&gt;</code> (a computer signed in with a device code).</li>
+            <li>A request with the cookie must come from ohm's own origin (<code>Origin: https://app.ohmmmm.com</code>).</li>
+            <li>Bodies are JSON and are validated; files are sent as the raw body.</li>
+            <li>Errors are <code>{ "code": "...", "error": "..." }</code> with a fitting status. Something missing or not yours is <code>404</code>.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="account">
+          <h2 id="account">Account</h2>
+          <div class="table">
+            <table>
+              <thead>
+                <tr><th>Request</th><th>What it does</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>GET /api/config</code></th><td>Which ways to sign in are on. Public.</td></tr>
+                <tr><th scope="row"><code>GET /api/me</code></th><td>The person, their card and session.</td></tr>
+                <tr><th scope="row"><code>GET /api/handle?handle=</code></th><td>Whether a handle is free.</td></tr>
+                <tr><th scope="row"><code>GET</code> <code>POST /api/card</code></th><td>The card; set handle, colour, onboarding step.</td></tr>
+                <tr><th scope="row"><code>GET</code> <code>POST /api/photo</code>, <code>POST /api/photo/reset</code></th><td>The card's photo.</td></tr>
+                <tr><th scope="row"><code>GET</code> <code>POST /api/card/image</code>, <code>POST /api/card/image/reset</code></th><td>The card's picture.</td></tr>
+                <tr><th scope="row"><code>GET /api/sessions</code></th><td>Where the person is signed in.</td></tr>
+                <tr><th scope="row"><code>GET /api/export</code></th><td>Everything, as a zip. Needs a recent sign-in.</td></tr>
+                <tr><th scope="row"><code>POST /api/delete</code></th><td>Delete the account. Needs a recent sign-in.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="collections">
+          <h2 id="collections">Spaces and blocks</h2>
+          <div class="table">
+            <table>
+              <thead>
+                <tr><th>Request</th><th>What it does</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>GET</code> <code>POST /api/channels</code></th><td>List spaces; make one.</td></tr>
+                <tr><th scope="row"><code>GET</code> <code>PATCH</code> <code>DELETE /api/channels/:id</code></th><td>One space.</td></tr>
+                <tr><th scope="row"><code>GET /api/blocks?channel=&amp;kind=&amp;cursor=</code></th><td>Blocks, newest first, a page at a time.</td></tr>
+                <tr><th scope="row"><code>POST /api/blocks</code></th><td>Make a block.</td></tr>
+                <tr><th scope="row"><code>GET</code> <code>PATCH</code> <code>DELETE /api/blocks/:id</code></th><td>One block.</td></tr>
+                <tr><th scope="row"><code>GET /api/blocks/:id/page</code></th><td>A kept link's page, served sandboxed for showing inside ohm.</td></tr>
+                <tr><th scope="row"><code>POST /api/media</code></th><td>Upload a picture or video (the file as the body). Returns a key to use in a block.</td></tr>
+                <tr><th scope="row"><code>GET /api/media/:account/:cid</code></th><td>A file. Supports ranges, for video.</td></tr>
+                <tr><th scope="row"><code>GET /api/find?q=</code></th><td>Search.</td></tr>
+                <tr><th scope="row"><code>GET</code> <code>PUT /api/canvas?space=</code></th><td>A board: Home's, or a space's.</td></tr>
+                <tr><th scope="row"><code>GET /api/sync/changes?since=</code></th><td>The change feed for folder sync.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="ai">
+          <h2 id="ai">AI</h2>
+          <div class="table">
+            <table>
+              <thead>
+                <tr><th>Request</th><th>What it does</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>GET</code> <code>PUT /api/ai</code></th><td>The browser AI's choices, waiting requests and recent activity.</td></tr>
+                <tr><th scope="row"><code>POST /api/ai/tools/:name</code></th><td>Call a tool as the browser AI (WebMCP).</td></tr>
+                <tr><th scope="row"><code>GET</code> <code>PUT</code> <code>DELETE /api/ai/apps/:id</code></th><td>One AI app: its choices; disconnect it.</td></tr>
+                <tr><th scope="row"><code>POST /api/ai/requests/:id</code></th><td>Approve or decline a request.</td></tr>
+                <tr><th scope="row"><code>POST /mcp</code></th><td>The MCP server. See <a href="/docs/mcp">MCP server</a>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="auth">
+          <h2 id="auth">Sign-in</h2>
+          <p><code>/api/auth/*</code> is Better Auth: email codes, Google, Apple, passkeys, device codes (<code>/api/auth/device/code</code>, <code>/device/token</code>, <code>/device/approve</code>, <code>/device/deny</code>) and the OAuth provider for AI apps (register, authorize, consent, token, revoke).</p>
+        </section>
+
+        <section aria-labelledby="desktop">
+          <h2 id="desktop">Desktop</h2>
+          <div class="table">
+            <table>
+              <thead>
+                <tr><th>Request</th><th>What it does</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>GET /api/runner</code></th><td>Whether the person's computer is connected, and where to download the ohm app.</td></tr>
+                <tr><th scope="row"><code>GET /api/runner/connect</code></th><td>WebSocket to the account's Runner: the computer (bearer) or a page (cookie). Pages may send <code>{ "type": "sync" }</code> and <code>{ "type": "reveal", ... }</code> only.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <nav class="page-pager" aria-label="Docs pages">
+          <a rel="prev" href="/docs/mcp"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>MCP server</a>
+          <a rel="next" href="/docs/data-model">Data and records<svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </nav>
+      </article>
+    </main>
+
+    <!-- The reader, on wide screens: this page's sections, the one being read marked (reader.js). -->
+    <aside class="site-toc" aria-label="On this page">
+      <p>On this page</p>
+      <ul>
+        <li><a href="#before">Before you use it</a></li>
+        <li><a href="#conventions">Requests and errors</a></li>
+        <li><a href="#account">Account</a></li>
+        <li><a href="#collections">Spaces and blocks</a></li>
+        <li><a href="#ai">AI</a></li>
+        <li><a href="#auth">Sign-in</a></li>
+        <li><a href="#desktop">Desktop</a></li>
+      </ul>
+    </aside>
+
+  </body>
+</html>

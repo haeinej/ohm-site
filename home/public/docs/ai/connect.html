@@ -8,12 +8,12 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="ohm">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="description" content="Add ohm to Claude, Claude Code, Codex, ChatGPT, Gemini CLI, Cursor and AI in your browser, at https://app.ohmmmm.com/mcp.">
+    <meta name="description" content="Every AI app connects to the same address, https://app.ohmmmm.com/mcp. Add it, sign in to ohm, choose what the app may do, and press Allow.">
     <link rel="canonical" href="https://ohmmmm.com/docs/ai/connect">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ohm">
     <meta property="og:title" content="Add ohm to your AI app · ohm">
-    <meta property="og:description" content="Add ohm to Claude, Claude Code, Codex, ChatGPT, Gemini CLI, Cursor and AI in your browser, at https://app.ohmmmm.com/mcp.">
+    <meta property="og:description" content="Every AI app connects to the same address, https://app.ohmmmm.com/mcp. Add it, sign in to ohm, choose what the app may do, and press Allow.">
     <meta property="og:url" content="https://ohmmmm.com/docs/ai/connect">
     <meta property="og:image" content="https://ohmmmm.com/assets/og-home-v2.png">
     <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
     <meta property="og:image:alt" content="ohm — Your home on the web, connected">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Add ohm to your AI app · ohm">
-    <meta name="twitter:description" content="Add ohm to Claude, Claude Code, Codex, ChatGPT, Gemini CLI, Cursor and AI in your browser, at https://app.ohmmmm.com/mcp.">
+    <meta name="twitter:description" content="Every AI app connects to the same address, https://app.ohmmmm.com/mcp. Add it, sign in to ohm, choose what the app may do, and press Allow.">
     <meta name="twitter:image" content="https://ohmmmm.com/assets/og-home-v2.png">
     <meta name="twitter:image:alt" content="ohm — Your home on the web, connected">
     <meta property="og:image:type" content="image/png">
@@ -30,6 +30,7 @@
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="preload" href="/assets/fonts/coconat-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="All of ohm's docs as Markdown">
     <link rel="stylesheet" href="/docs.css">
     <link rel="stylesheet" href="/blog.css">
     <script src="/sw-register.js" defer></script>
@@ -57,91 +58,87 @@
       </nav>
     </header>
 
+    <!-- Written by scripts/docs.py (npm run home:docs). Edit the words there, not here. -->
     <main id="content">
       <article aria-labelledby="title">
         <header>
+          <p class="post-kicker"><a href="/docs">Docs</a><span>AI</span></p>
           <h1 id="title">Add ohm to your AI app</h1>
-          <p class="introduction">Every app below reaches the same ohm, through one address. Adding it opens ohm's sign-in; you choose what the app may do and press Allow. What each choice means is on <a href="/docs/ai">AI in ohm</a>.</p>
+          <p class="introduction">Every AI app connects to the same address, https://app.ohmmmm.com/mcp. Add it, sign in to ohm, choose what the app may do, and press Allow.</p>
+          <p class="alert" role="note">ohm is still under production.</p>
         </header>
 
-        <section aria-labelledby="the-address">
-          <h2 id="the-address">The address</h2>
-          <pre><code>https://app.ohmmmm.com/mcp</code></pre>
-          <p>This is ohm's MCP server. It signs you in with OAuth, so you never paste a key or a password into an AI app. Each app you connect then shows in ohm → Settings → AI apps.</p>
+        <section aria-labelledby="address">
+          <h2 id="address">The address</h2>
+          <pre>https://app.ohmmmm.com/mcp</pre>
+          <p>This is ohm's MCP server. MCP is the common way AI apps connect to tools. Adding the address opens ohm's sign-in; you sign in, choose what the app may do (see <a href="/docs/ai#permissions">What you choose</a>), and press <strong>Allow</strong>.</p>
         </section>
 
         <section aria-labelledby="claude">
           <h2 id="claude">Claude</h2>
-          <p>On claude.ai, the Claude desktop app and the Claude phone app.</p>
+          <p>On claude.ai, the desktop app or the phone:</p>
           <ol>
-            <li>Open Customize → Connectors, then <strong>Add</strong> → <strong>Add custom connector</strong>.</li>
-            <li>Name it <code>ohm</code> and paste the address above. Leave the sign-in settings as Claude finds them.</li>
-            <li>Press <strong>Add</strong>, then <strong>Connect</strong>. ohm opens: sign in, choose, and press <strong>Allow</strong>.</li>
-            <li>In a chat, ask “what did I keep about…” or “keep this link in my Reading space”.</li>
+            <li>Open <strong>Customize</strong> → <strong>Connectors</strong> → <strong>Add</strong> → <strong>Add custom connector</strong>.</li>
+            <li>Name it <code>ohm</code> and paste the address. Leave the sign-in settings as Claude fills them.</li>
+            <li>Press <strong>Add</strong>, then <strong>Connect</strong>. ohm opens: sign in, choose, <strong>Allow</strong>.</li>
+            <li>In a chat, ask "what did I keep about…?" or "keep this link in my Reading space".</li>
           </ol>
-          <p>The free plan allows one custom connector. On Team and Enterprise, an owner adds ohm for the organization, and each member then presses Connect.</p>
+          <p>Free plans allow one custom connector. On Team and Enterprise, an owner adds it for the organization, and each member presses <strong>Connect</strong>.</p>
         </section>
 
         <section aria-labelledby="claude-code">
           <h2 id="claude-code">Claude Code</h2>
-          <p>The ohm plugin brings the address plus five skills: finding what you kept, keeping something while you work, writing up a session as an article, and sorting blocks into spaces. In Claude Code, type:</p>
-          <pre><code>/plugin marketplace add haeinej/ohm-plugin
-/plugin install ohm@ohm</code></pre>
-          <p>Then ask something like “what did I keep about websockets?”. The first time, Claude Code opens ohm's sign-in in your browser. To sign in again later, open <code>/mcp</code>, choose ohm, then Authenticate. In ohm it shows as “Claude Code (on your computer)”.</p>
-          <p>Only the server, without the skills:</p>
-          <pre><code>claude mcp add --transport http ohm https://app.ohmmmm.com/mcp</code></pre>
+          <p>The ohm plugin adds the server and five skills that teach the agent when to look in ohm, how to keep things, and how to write up work:</p>
+          <pre>/plugin marketplace add haeinej/ohm-plugin
+/plugin install ohm@ohm</pre>
+          <p>The first time the agent uses ohm, your browser opens ohm's sign-in. To reconnect later: <code>/mcp</code> → ohm → Authenticate. Without the plugin, add only the server:</p>
+          <pre>claude mcp add --transport http ohm https://app.ohmmmm.com/mcp</pre>
         </section>
 
         <section aria-labelledby="codex">
           <h2 id="codex">Codex</h2>
-          <p>The same plugin works in the Codex CLI and the Codex app:</p>
-          <pre><code>codex plugin marketplace add haeinej/ohm-plugin
-codex plugin add ohm@ohm</code></pre>
-          <p>Or type <code>/plugins</code> in Codex and pick ohm. The first ohm call opens the sign-in; sign in again any time with <code>codex mcp login ohm</code>.</p>
-          <p>The Codex extension for code editors doesn't take plugins yet. Add only the server there:</p>
-          <pre><code>codex mcp add ohm --url https://app.ohmmmm.com/mcp</code></pre>
+          <pre>codex plugin marketplace add haeinej/ohm-plugin
+codex plugin add ohm@ohm</pre>
+          <p>Or type <code>/plugins</code> in Codex and pick <strong>ohm</strong>. Reconnect with <code>codex mcp login ohm</code>. The Codex IDE extension doesn't take plugins yet; there, run <code>codex mcp add ohm --url https://app.ohmmmm.com/mcp</code>.</p>
         </section>
 
         <section aria-labelledby="chatgpt">
           <h2 id="chatgpt">ChatGPT</h2>
+          <p>On chatgpt.com:</p>
           <ol>
-            <li>Open <strong>Plugins</strong>, press <strong>+</strong>, then <strong>Add custom MCP server</strong>.</li>
-            <li>Paste the address, choose OAuth, accept ChatGPT's notice, and press <strong>Create</strong>.</li>
-            <li>ohm opens: sign in, choose, and press <strong>Allow</strong>.</li>
+            <li>Open <strong>Plugins</strong> → <strong>+</strong> → <strong>Add custom MCP server</strong>.</li>
+            <li>Paste the address, choose <strong>OAuth</strong>, accept ChatGPT's notice, and press <strong>Create</strong>.</li>
+            <li>ohm opens: sign in, choose, <strong>Allow</strong>.</li>
             <li>In a chat, call it with <strong>@ohm</strong>.</li>
           </ol>
-          <p>This works in ChatGPT on the web. On Business, Enterprise and Edu plans ChatGPT can read and add. On Pro, ChatGPT lets plugins only read, so it can search your ohm but not add to it.</p>
+          <p>ChatGPT allows this on the web only. Business, Enterprise and Edu can read and add. <strong>Pro can only read</strong> through plugins, so ohm's add and organize tools don't work there.</p>
         </section>
 
         <section aria-labelledby="gemini">
           <h2 id="gemini">Gemini</h2>
-          <p><strong>Gemini CLI:</strong></p>
-          <pre><code>gemini mcp add --transport http ohm https://app.ohmmmm.com/mcp</code></pre>
-          <p>Then sign in when your browser opens.</p>
-          <p><strong>The Gemini app</strong> can't add ohm yet. <strong>Gemini in Chrome</strong> can't add servers either; it is what “AI in your browser” is for, once Chrome brings WebMCP to it.</p>
+          <ul>
+            <li><strong>Gemini CLI:</strong> run <code>gemini mcp add --transport http ohm https://app.ohmmmm.com/mcp</code>, then sign in when your browser opens.</li>
+            <li><strong>The Gemini app:</strong> can't add ohm yet. Google reviews each app first.</li>
+            <li><strong>Gemini in Chrome:</strong> see <a href="/docs/ai/browser">AI in your browser</a>.</li>
+          </ul>
         </section>
 
-        <section aria-labelledby="other-apps">
-          <h2 id="other-apps">Cursor, VS Code and other apps</h2>
-          <p>Apps that run on your computer and speak MCP work the same way: add the address, and sign in when the browser opens. ohm shows them as “<em>name</em> (on your computer)”.</p>
-          <p>ohm sends a sign-in back only to Claude, ChatGPT, Google, or an app on your own computer. Other web apps can't connect yet.</p>
+        <section aria-labelledby="other">
+          <h2 id="other">Other apps</h2>
+          <p>Cursor, VS Code and other MCP apps on your computer work the same way: add the address and sign in. ohm lists them as "&lt;name&gt; (on your computer)".</p>
+          <p>ohm signs in only Claude, ChatGPT, Gemini, and apps running on your own computer. A web app ohm doesn't know can't connect yet.</p>
         </section>
 
-        <section aria-labelledby="browser">
-          <h2 id="browser">AI in your browser</h2>
-          <p>An AI working in your browser can use ohm's tools straight from ohm's page, through WebMCP, a new browser standard Chrome is trying out.</p>
-          <ol>
-            <li>In ohm, open Settings → <strong>AI in your browser</strong>, turn it on, and choose what it may do.</li>
-            <li>Use an AI in Chrome that supports WebMCP, such as an agent extension. Gemini in Chrome is expected to support it.</li>
-          </ol>
-          <p>Every AI in your browser shares these one set of choices, because the page can't tell them apart. It's off until you turn it on.</p>
-        </section>
-
-        <section aria-labelledby="disconnect">
-          <h2 id="disconnect">Changing or disconnecting</h2>
-          <p>In ohm, open Settings → AI apps. Each app shows what it may do and when it was last used. <strong>Change</strong> adjusts its choices from its next call. <strong>Disconnect</strong> ends its access at once and forgets its choices. To use it again, connect it again.</p>
+        <section aria-labelledby="manage">
+          <h2 id="manage">Change or disconnect</h2>
+          <p>Settings → <strong>AI apps</strong> lists every app you let in, what it may do, and when it was last used. <strong>Change</strong> its choices, or <strong>Disconnect</strong> it to end its access at once.</p>
           <p>Something not working? Write to <a href="mailto:support@collisions.co">support@collisions.co</a>.</p>
         </section>
+
+        <nav class="page-pager" aria-label="Docs pages">
+          <a rel="prev" href="/docs/ai"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>AI in ohm</a>
+          <a rel="next" href="/docs/ai/browser">AI in your browser<svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </nav>
       </article>
     </main>
 
@@ -149,15 +146,14 @@ codex plugin add ohm@ohm</code></pre>
     <aside class="site-toc" aria-label="On this page">
       <p>On this page</p>
       <ul>
-        <li><a href="#the-address">The address</a></li>
+        <li><a href="#address">The address</a></li>
         <li><a href="#claude">Claude</a></li>
         <li><a href="#claude-code">Claude Code</a></li>
         <li><a href="#codex">Codex</a></li>
         <li><a href="#chatgpt">ChatGPT</a></li>
         <li><a href="#gemini">Gemini</a></li>
-        <li><a href="#other-apps">Cursor, VS Code and other apps</a></li>
-        <li><a href="#browser">AI in your browser</a></li>
-        <li><a href="#disconnect">Changing or disconnecting</a></li>
+        <li><a href="#other">Other apps</a></li>
+        <li><a href="#manage">Change or disconnect</a></li>
       </ul>
     </aside>
 
