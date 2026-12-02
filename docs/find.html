@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fafaf9">
+    <meta name="description" content="Search looks through the words of everything you kept, so &quot;where was that?&quot; has an answer.">
+    <link rel="canonical" href="https://docs.ohmmmm.com/find">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ohm">
+    <meta property="og:title" content="Finding things · ohm docs">
+    <meta property="og:description" content="Search looks through the words of everything you kept, so &quot;where was that?&quot; has an answer.">
+    <meta property="og:url" content="https://docs.ohmmmm.com/find">
+    <meta property="og:image" content="https://docs.ohmmmm.com/assets/og-docs-v2.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ohm docs">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Finding things · ohm docs">
+    <meta name="twitter:description" content="Search looks through the words of everything you kept, so &quot;where was that?&quot; has an answer.">
+    <meta name="twitter:image" content="https://docs.ohmmmm.com/assets/og-docs-v2.png">
+    <meta name="twitter:image:alt" content="ohm docs">
+    <meta property="og:image:type" content="image/png">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="preload" href="/assets/fonts/coconat-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="alternate" type="text/markdown" href="/find.md">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/reader.js" defer></script>
+    <title>Finding things · ohm docs</title>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+
+    <!-- Header-free docs shell. The sidebar lists every page; a control in normal
+         document flow opens it on narrow screens. Icons are Lucide. -->
+    <input class="menu-toggle" type="checkbox" id="menu" aria-label="Show docs navigation" aria-controls="docs-navigation">
+    <label class="menu-button" for="menu"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg><span>Menu</span></label>
+
+    <nav class="site-sidebar" id="docs-navigation" aria-label="Docs">
+      <ul>
+        <li><a href="/">Docs</a></li>
+      </ul>
+      <p class="sidebar-group">Get started</p>
+      <ul>
+        <li><a href="/quick-start">Start here</a></li>
+        <li><a href="/sign-in">Signing in</a></li>
+      </ul>
+      <p class="sidebar-group">Your ohm</p>
+      <ul>
+        <li><a href="/card">Your card</a></li>
+        <li><a href="/spaces-and-blocks">Spaces and blocks</a></li>
+        <li><a href="/board">Home, the board</a></li>
+        <li><a href="/find" aria-current="page">Finding things</a></li>
+      </ul>
+      <p class="sidebar-group">On your computer</p>
+      <ul>
+        <li><a href="/sync">Sync to your desktop</a></li>
+        <li><a href="/folder">The folder</a></li>
+      </ul>
+      <p class="sidebar-group">AI</p>
+      <ul>
+        <li><a href="/ai">AI in ohm</a></li>
+        <li><a href="/connect-ai">Add to your AI app</a></li>
+        <li><a href="/ai-in-browser">AI in your browser</a></li>
+      </ul>
+      <p class="sidebar-group">Your data</p>
+      <ul>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/export">Export and delete</a></li>
+      </ul>
+      <p class="sidebar-group">For developers</p>
+      <ul>
+        <li><a href="/architecture">How ohm is built</a></li>
+        <li><a href="/mcp">MCP server</a></li>
+        <li><a href="/api">HTTP API</a></li>
+        <li><a href="/data-model">Data and records</a></li>
+      </ul>
+      <p class="sidebar-group">Reference</p>
+      <ul>
+        <li><a href="/limits">Limits</a></li>
+        <li><a href="/words">Words</a></li>
+        <li><a href="/coming">What's coming</a></li>
+      </ul>
+      <p class="sidebar-group">Elsewhere</p>
+      <ul>
+        <li><a href="https://app.ohmmmm.com">Open ohm</a></li>
+        <li><a href="https://ohmmmm.com">ohmmmm.com</a></li>
+        <li><a href="https://github.com/haeinej/ohm-plugin">The ohm plugin</a></li>
+      </ul>
+    </nav>
+
+    <main id="content">
+      <article aria-labelledby="title">
+        <header>
+          <p class="group">Your ohm</p>
+          <h1 id="title">Finding things</h1>
+          <p class="introduction">Search looks through the words of everything you kept, so "where was that?" has an answer.</p>
+          <p class="alert" role="note">ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.</p>
+        </header>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How to search</h2>
+          <p>Open <strong>Find</strong>, the box that asks "Where was that?", and type a few words. Results show the block with the words it matched.</p>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What it looks at</h2>
+          <ul>
+            <li>the titles and words of your posts, articles and captions, and an article's description;</li>
+            <li>your notes on links;</li>
+            <li>the title and description of every page you kept a link to.</li>
+          </ul>
+          <p>It doesn't look inside pictures or videos, or at notes on your boards.</p>
+        </section>
+
+        <section aria-labelledby="matching">
+          <h2 id="matching">How words match</h2>
+          <ul>
+            <li>Every word you type must appear in the block.</li>
+            <li>A word matches the start of longer words: <code>kyo</code> finds Kyoto.</li>
+            <li>Capitals and accents don't matter: <code>cafe</code> finds café.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="from-ai">
+          <h2 id="from-ai">From your AI</h2>
+          <p>An AI you've let in can search the same way, with its <code>find</code> tool. Ask it "what did I keep about…?". See <a href="/ai">AI in ohm</a>.</p>
+        </section>
+
+        <nav class="page-pager" aria-label="Docs pages">
+          <a rel="prev" href="/board"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Home, the board</a>
+          <a rel="next" href="/sync">Sync to your desktop<svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </nav>
+      </article>
+    </main>
+
+    <nav class="site-toc" aria-labelledby="toc-title">
+      <p id="toc-title">On this page</p>
+      <ul>
+        <li><a href="#how">How to search</a></li>
+        <li><a href="#what">What it looks at</a></li>
+        <li><a href="#matching">How words match</a></li>
+        <li><a href="#from-ai">From your AI</a></li>
+      </ul>
+    </nav>
+  </body>
+</html>

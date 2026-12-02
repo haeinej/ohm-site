@@ -7,25 +7,27 @@ import { existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-// The service and its tools live in the vault/ folder of haeinej/ohmmmm: a checkout beside this one
-// (../ohmmmm/vault), or the folder OHM_VAULT_DIR names.
-const vault = (process.env.OHM_VAULT_DIR ?? fileURLToPath(new URL('../../ohmmmm/vault', import.meta.url))).replace(/^~(?=\/)/, homedir());
-const haveVault = existsSync(`${vault}/service/src/capabilities/index.mjs`) && existsSync(`${vault}/mcp/tools.mjs`);
+// The AI tools are defined in ohm-production (packages/domain/src/ai.ts): a checkout beside this one
+// (../ohm-production), or the folder OHM_PRODUCTION_DIR names. Without it, this one test is skipped.
+const production = (process.env.OHM_PRODUCTION_DIR ?? fileURLToPath(new URL('../../ohm-production', import.meta.url))).replace(/^~(?=\/)/, homedir());
+const toolsFile = `${production}/packages/domain/src/ai.ts`;
 
-test('public docs include every registered request and every vault tool', { skip: !haveVault && `needs the vault/ folder of an ohmmmm checkout at ${vault}, or OHM_VAULT_DIR` }, async () => {
-  const { CAPABILITIES } = await import(pathToFileURL(`${vault}/service/src/capabilities/index.mjs`).href);
-  const { TOOLS } = await import(pathToFileURL(`${vault}/mcp/tools.mjs`).href);
-  const { LOCAL_TOOLS } = await import(pathToFileURL(`${vault}/mcp/local.mjs`).href);
-  const api = await readFile(new URL('../docs/api.md', import.meta.url), 'utf8');
+test('the MCP page lists every AI tool ohm offers, and no others', { skip: !existsSync(toolsFile) && `needs an ohm-production checkout at ${production}, or OHM_PRODUCTION_DIR` }, async () => {
+  const source = await readFile(toolsFile, 'utf8');
+  const tools = [...source.matchAll(/^\s*name: '(\w+)', title: '/gm)].map(match => match[1]).sort();
+  assert.ok(tools.length >= 10, 'read the tool definitions');
   const mcp = await readFile(new URL('../docs/mcp.md', import.meta.url), 'utf8');
-  const requests = CAPABILITIES.flatMap(capability => Object.keys(capability.requests)).sort();
-  const names = [...api.matchAll(/^### `(com\.ohmmmm\.[\w.]+)`$/gm)].map(match => match[1]).sort();
-  assert.deepEqual(names, requests, 'include reserved requests as well as implemented ones');
-  const tools = TOOLS.map(tool => tool.name).sort();
-  const local = LOCAL_TOOLS.map(tool => tool.name);
-  for (const [page, text, expected] of [['API', api, tools], ['MCP', mcp, [...tools, ...local].sort()]]) {
-    const listed = [...text.matchAll(/^\| `(vault_\w+)` \|/gm)].map(match => match[1]).sort();
-    assert.deepEqual(listed, expected, `${page} must list every tool and no non-tool requests`);
+  const listed = [...mcp.matchAll(/^\| `(\w+)` \|/gm)].map(match => match[1]).sort();
+  assert.deepEqual(listed, tools);
+});
+
+test('every page of the earlier docs is redirected to a page that exists', async () => {
+  const redirects = await readFile(new URL('../docs/_redirects', import.meta.url), 'utf8');
+  for (const line of redirects.split('\n').filter(line => line && !line.startsWith('#'))) {
+    const [from, to, status] = line.split(/\s+/);
+    assert.equal(status, '301', line);
+    assert.ok(!existsSync(fileURLToPath(new URL(`../docs${from}${from.endsWith('.md') ? '' : '.html'}`, import.meta.url))), `${from} is a page again; drop its redirect`);
+    assert.ok(existsSync(fileURLToPath(new URL(`../docs${to}${to.endsWith('.md') ? '' : '.html'}`, import.meta.url))), `${to} does not exist`);
   }
 });
 

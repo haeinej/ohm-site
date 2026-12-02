@@ -1,54 +1,45 @@
-# Export and leaving
+# Export and delete
 
-You can export your vault posts as Markdown files, to keep or to take elsewhere.
+You can take everything with you at any time, and delete your account and everything in it.
 
-<a id="what"></a>
+<a id="export"></a>
 
-## What you get
+## Download everything
 
-Every post: private, friends-only and public. Attachments remain references to their addresses; ohm does not yet keep a file store to include in an export.
+Settings → **Your data** → **Download everything** gives you a zip of your whole ohm. ohm may ask you to sign in again first.
 
-Export covers what ohm holds, which is posts. A vault folder on your computer, with its other blocks, channels, sources and entities, is already yours and needs no export; nor does your cortex, which is a folder of its own.
+```
+ohm-export-2026-12-02.zip
+  ohm.json                 your account, and how you sign in
+  card.json                your card
+  profile/                 your card's photo and picture
+  collections/             your spaces and blocks, as in your folder
+    Reading/
+      _collection.md
+      Light at dusk.md
+      Light at dusk.jpg
+```
 
-<a id="format"></a>
+It is laid out like your synced folder (see [The folder](https://docs.ohmmmm.com/folder.md)): every block a Markdown file with its pictures and video beside it, readable without ohm. For the details of the records inside, see [Data and records](https://docs.ohmmmm.com/data-model.md).
 
-## The format
+<a id="delete"></a>
 
-The post contents use the same Markdown format as command-line Sync. A folder export opens directly in Obsidian or another Markdown editor. The single-file download is a JSON container of file paths and Markdown text, rather than a ZIP archive or one combined Markdown document. [Posts as files](https://docs.ohmmmm.com/files.md)
+## Delete your account
 
-<a id="how"></a>
+Settings → **Your data** → **Delete my account**. ohm asks you to sign in again, then deletes:
 
-## How to export
+- your card, spaces, blocks, boards, pictures and videos;
+- every way you sign in, and every browser, computer and AI app signed in;
+- what AIs asked and did.
 
-From the menu under your picture, at the foot of the rail.
+Your handle is freed at once. Deleting can't be undone, so download everything first if you might want it.
 
-- **Into a folder,** on your computer. Chrome and Edge can do this. Choose it when you want readable Markdown files immediately.
-- **As one file,** downloaded as `ohm-vault.json`. Choose it when your browser cannot write into a folder, or you want to keep the whole response in one file.
+<a id="after"></a>
 
-Open the chosen folder or download to check that your posts are present before deleting anything.
+## After you delete
 
-If you already sync, your folder is your export, as of the last sync.
-
-<a id="deleting"></a>
-
-## Deleting ohm's copy
-
-You can ask for everything ohm holds for you to be deleted. This is a manual request, not a self-service delete-all operation.
-
-| | After ohm's copy is deleted |
-| --- | --- |
-| Public posts | Still in your own account, and still on your website |
-| Private and friends-only posts | In your folder, if you connected one or exported first. Otherwise gone |
-| Your account and your handle | Unchanged. They were never ohm's |
-
-Export first if you have not connected a folder. Until you do one or the other, ohm holds the only copy of your private and friends-only posts.
-
-<a id="back"></a>
-
-## Coming back
-
-Use command-line Sync with your exported Markdown folder and connected account to bring posts back. Browser folder sync and an import wizard for the JSON download are not built. [Sync with a folder](https://docs.ohmmmm.com/sync.md)
+Folders synced to your computers stay where they are: they're your files. Sign the ohm app out, or delete it. ohm's database keeps backups for 30 days to recover from mistakes; deleted accounts leave those backups as they age out.
 
 ---
-ohm is in development. These docs cover the implementation and the work still planned. Built does not mean verified on the live service; see Status and limits.
+ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
 All pages: https://docs.ohmmmm.com/llms.txt

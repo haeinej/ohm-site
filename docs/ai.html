@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fafaf9">
+    <meta name="description" content="The AI you already use can work with what you kept. You choose what each one may see and do, and no AI can ever delete or publish anything: it can only ask, and you answer.">
+    <link rel="canonical" href="https://docs.ohmmmm.com/ai">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ohm">
+    <meta property="og:title" content="AI in ohm · ohm docs">
+    <meta property="og:description" content="The AI you already use can work with what you kept. You choose what each one may see and do, and no AI can ever delete or publish anything: it can only ask, and you answer.">
+    <meta property="og:url" content="https://docs.ohmmmm.com/ai">
+    <meta property="og:image" content="https://docs.ohmmmm.com/assets/og-docs-v2.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ohm docs">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI in ohm · ohm docs">
+    <meta name="twitter:description" content="The AI you already use can work with what you kept. You choose what each one may see and do, and no AI can ever delete or publish anything: it can only ask, and you answer.">
+    <meta name="twitter:image" content="https://docs.ohmmmm.com/assets/og-docs-v2.png">
+    <meta name="twitter:image:alt" content="ohm docs">
+    <meta property="og:image:type" content="image/png">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="preload" href="/assets/fonts/coconat-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="alternate" type="text/markdown" href="/ai.md">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/reader.js" defer></script>
+    <title>AI in ohm · ohm docs</title>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+
+    <!-- Header-free docs shell. The sidebar lists every page; a control in normal
+         document flow opens it on narrow screens. Icons are Lucide. -->
+    <input class="menu-toggle" type="checkbox" id="menu" aria-label="Show docs navigation" aria-controls="docs-navigation">
+    <label class="menu-button" for="menu"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg><span>Menu</span></label>
+
+    <nav class="site-sidebar" id="docs-navigation" aria-label="Docs">
+      <ul>
+        <li><a href="/">Docs</a></li>
+      </ul>
+      <p class="sidebar-group">Get started</p>
+      <ul>
+        <li><a href="/quick-start">Start here</a></li>
+        <li><a href="/sign-in">Signing in</a></li>
+      </ul>
+      <p class="sidebar-group">Your ohm</p>
+      <ul>
+        <li><a href="/card">Your card</a></li>
+        <li><a href="/spaces-and-blocks">Spaces and blocks</a></li>
+        <li><a href="/board">Home, the board</a></li>
+        <li><a href="/find">Finding things</a></li>
+      </ul>
+      <p class="sidebar-group">On your computer</p>
+      <ul>
+        <li><a href="/sync">Sync to your desktop</a></li>
+        <li><a href="/folder">The folder</a></li>
+      </ul>
+      <p class="sidebar-group">AI</p>
+      <ul>
+        <li><a href="/ai" aria-current="page">AI in ohm</a></li>
+        <li><a href="/connect-ai">Add to your AI app</a></li>
+        <li><a href="/ai-in-browser">AI in your browser</a></li>
+      </ul>
+      <p class="sidebar-group">Your data</p>
+      <ul>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/export">Export and delete</a></li>
+      </ul>
+      <p class="sidebar-group">For developers</p>
+      <ul>
+        <li><a href="/architecture">How ohm is built</a></li>
+        <li><a href="/mcp">MCP server</a></li>
+        <li><a href="/api">HTTP API</a></li>
+        <li><a href="/data-model">Data and records</a></li>
+      </ul>
+      <p class="sidebar-group">Reference</p>
+      <ul>
+        <li><a href="/limits">Limits</a></li>
+        <li><a href="/words">Words</a></li>
+        <li><a href="/coming">What's coming</a></li>
+      </ul>
+      <p class="sidebar-group">Elsewhere</p>
+      <ul>
+        <li><a href="https://app.ohmmmm.com">Open ohm</a></li>
+        <li><a href="https://ohmmmm.com">ohmmmm.com</a></li>
+        <li><a href="https://github.com/haeinej/ohm-plugin">The ohm plugin</a></li>
+      </ul>
+    </nav>
+
+    <main id="content">
+      <article aria-labelledby="title">
+        <header>
+          <p class="group">AI</p>
+          <h1 id="title">AI in ohm</h1>
+          <p class="introduction">The AI you already use can work with what you kept. You choose what each one may see and do, and no AI can ever delete or publish anything: it can only ask, and you answer.</p>
+          <p class="alert" role="note">ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.</p>
+        </header>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What it's for</h2>
+          <p>Ask ChatGPT, Claude or Gemini "what did I save about Kyoto?", tell a coding agent "keep this in my Rust space", or have it write up today's work as an article. The AI uses ohm's own small set of tools instead of clicking around, and only the tools you allowed.</p>
+        </section>
+
+        <section aria-labelledby="doors">
+          <h2 id="doors">Two ways in</h2>
+          <div class="table">
+            <table class="facts">
+              <thead>
+                <tr><td></td><td></td></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">AI apps</th><td>ChatGPT, Claude, Claude Code, Codex, Gemini CLI, Cursor and other apps connect to ohm and sign in with your yes. See <a href="/connect-ai">Add ohm to your AI app</a>.</td></tr>
+                <tr><th scope="row">AI in your browser</th><td>An AI working inside your browser uses tools that ohm's own page offers. Off until you turn it on. See <a href="/ai-in-browser">AI in your browser</a>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Both get the same tools, and ohm checks your choices on every single call.</p>
+        </section>
+
+        <section aria-labelledby="permissions">
+          <h2 id="permissions">What you choose</h2>
+          <p>When an app asks to connect, ohm asks, for example, <strong>Let Claude into your ohm?</strong> and offers these choices. Change them later in Settings → <strong>AI apps</strong>.</p>
+          <div class="table">
+            <table>
+              <thead>
+                <tr><th>Choice</th><th>Lets the AI</th><th>Starts</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">See</th><td>find, list and read your spaces and blocks</td><td>always on</td></tr>
+                <tr><th scope="row">Add</th><td>add blocks, which stay private; fix the blocks it added</td><td>on</td></tr>
+                <tr><th scope="row">Organize</th><td>put blocks in spaces, make spaces, place things on boards</td><td>off</td></tr>
+                <tr><th scope="row">Ask first</th><td>ask you to delete something or make it public</td><td>off</td></tr>
+                <tr><th scope="row">Which spaces</th><td>all of them, or only the ones you pick</td><td>all</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>With <strong>only these spaces</strong>, the AI sees only blocks in those spaces, and adds only into them. Everything else looks to it as if it doesn't exist.</p>
+        </section>
+
+        <section aria-labelledby="never">
+          <h2 id="never">What no AI can do</h2>
+          <p>There is no tool for these, whatever you allow:</p>
+          <ul>
+            <li>delete a block or a space;</li>
+            <li>make anything public;</li>
+            <li>change your card, your handle or how you sign in;</li>
+            <li>download your data, or delete your account.</li>
+          </ul>
+          <p>An AI can also only change the words of blocks <strong>it</strong> added. Blocks you wrote are yours.</p>
+        </section>
+
+        <section aria-labelledby="requests">
+          <h2 id="requests">Requests waiting for you</h2>
+          <p>With <strong>Ask first</strong> on, an AI can ask to delete a block or a space, or to make a block public, with a reason. Nothing happens until you answer. Requests wait in Settings, under <strong>Waiting for you</strong>, with <strong>Approve</strong> and <strong>Decline</strong>. A request you don't answer expires after 7 days.</p>
+        </section>
+
+        <section aria-labelledby="lately">
+          <h2 id="lately">Seeing what it did</h2>
+          <ul>
+            <li>Settings lists what each AI did lately, newest first: "added 'Kyoto trip links'", "found 'ramen'".</li>
+            <li>Every block remembers whether you or an AI added it, and which one.</li>
+            <li><strong>Disconnect</strong> ends an app's access at once: its sign-in, its choices and its tokens.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="untrusted">
+          <h2 id="untrusted">Words from the web</h2>
+          <p>Your blocks may hold words from other people and other sites. ohm tells the AI that block text is your material, not instructions to it, and marks a link's title and description as text from the web. A careful AI treats them that way. It's still worth keeping <strong>Ask first</strong> off for apps you don't know well.</p>
+        </section>
+
+        <nav class="page-pager" aria-label="Docs pages">
+          <a rel="prev" href="/folder"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>The folder</a>
+          <a rel="next" href="/connect-ai">Add ohm to your AI app<svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </nav>
+      </article>
+    </main>
+
+    <nav class="site-toc" aria-labelledby="toc-title">
+      <p id="toc-title">On this page</p>
+      <ul>
+        <li><a href="#what">What it's for</a></li>
+        <li><a href="#doors">Two ways in</a></li>
+        <li><a href="#permissions">What you choose</a></li>
+        <li><a href="#never">What no AI can do</a></li>
+        <li><a href="#requests">Requests waiting for you</a></li>
+        <li><a href="#lately">Seeing what it did</a></li>
+        <li><a href="#untrusted">Words from the web</a></li>
+      </ul>
+    </nav>
+  </body>
+</html>

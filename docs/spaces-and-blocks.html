@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fafaf9">
+    <meta name="description" content="Everything you keep is a block, and blocks live in spaces. A block can sit in several spaces at once, so you never have to choose just one place for it.">
+    <link rel="canonical" href="https://docs.ohmmmm.com/spaces-and-blocks">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ohm">
+    <meta property="og:title" content="Spaces and blocks · ohm docs">
+    <meta property="og:description" content="Everything you keep is a block, and blocks live in spaces. A block can sit in several spaces at once, so you never have to choose just one place for it.">
+    <meta property="og:url" content="https://docs.ohmmmm.com/spaces-and-blocks">
+    <meta property="og:image" content="https://docs.ohmmmm.com/assets/og-docs-v2.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ohm docs">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Spaces and blocks · ohm docs">
+    <meta name="twitter:description" content="Everything you keep is a block, and blocks live in spaces. A block can sit in several spaces at once, so you never have to choose just one place for it.">
+    <meta name="twitter:image" content="https://docs.ohmmmm.com/assets/og-docs-v2.png">
+    <meta name="twitter:image:alt" content="ohm docs">
+    <meta property="og:image:type" content="image/png">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="preload" href="/assets/fonts/coconat-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="alternate" type="text/markdown" href="/spaces-and-blocks.md">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/reader.js" defer></script>
+    <title>Spaces and blocks · ohm docs</title>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+
+    <!-- Header-free docs shell. The sidebar lists every page; a control in normal
+         document flow opens it on narrow screens. Icons are Lucide. -->
+    <input class="menu-toggle" type="checkbox" id="menu" aria-label="Show docs navigation" aria-controls="docs-navigation">
+    <label class="menu-button" for="menu"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg><span>Menu</span></label>
+
+    <nav class="site-sidebar" id="docs-navigation" aria-label="Docs">
+      <ul>
+        <li><a href="/">Docs</a></li>
+      </ul>
+      <p class="sidebar-group">Get started</p>
+      <ul>
+        <li><a href="/quick-start">Start here</a></li>
+        <li><a href="/sign-in">Signing in</a></li>
+      </ul>
+      <p class="sidebar-group">Your ohm</p>
+      <ul>
+        <li><a href="/card">Your card</a></li>
+        <li><a href="/spaces-and-blocks" aria-current="page">Spaces and blocks</a></li>
+        <li><a href="/board">Home, the board</a></li>
+        <li><a href="/find">Finding things</a></li>
+      </ul>
+      <p class="sidebar-group">On your computer</p>
+      <ul>
+        <li><a href="/sync">Sync to your desktop</a></li>
+        <li><a href="/folder">The folder</a></li>
+      </ul>
+      <p class="sidebar-group">AI</p>
+      <ul>
+        <li><a href="/ai">AI in ohm</a></li>
+        <li><a href="/connect-ai">Add to your AI app</a></li>
+        <li><a href="/ai-in-browser">AI in your browser</a></li>
+      </ul>
+      <p class="sidebar-group">Your data</p>
+      <ul>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/export">Export and delete</a></li>
+      </ul>
+      <p class="sidebar-group">For developers</p>
+      <ul>
+        <li><a href="/architecture">How ohm is built</a></li>
+        <li><a href="/mcp">MCP server</a></li>
+        <li><a href="/api">HTTP API</a></li>
+        <li><a href="/data-model">Data and records</a></li>
+      </ul>
+      <p class="sidebar-group">Reference</p>
+      <ul>
+        <li><a href="/limits">Limits</a></li>
+        <li><a href="/words">Words</a></li>
+        <li><a href="/coming">What's coming</a></li>
+      </ul>
+      <p class="sidebar-group">Elsewhere</p>
+      <ul>
+        <li><a href="https://app.ohmmmm.com">Open ohm</a></li>
+        <li><a href="https://ohmmmm.com">ohmmmm.com</a></li>
+        <li><a href="https://github.com/haeinej/ohm-plugin">The ohm plugin</a></li>
+      </ul>
+    </nav>
+
+    <main id="content">
+      <article aria-labelledby="title">
+        <header>
+          <p class="group">Your ohm</p>
+          <h1 id="title">Spaces and blocks</h1>
+          <p class="introduction">Everything you keep is a block, and blocks live in spaces. A block can sit in several spaces at once, so you never have to choose just one place for it.</p>
+          <p class="alert" role="note">ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.</p>
+        </header>
+
+        <section aria-labelledby="blocks">
+          <h2 id="blocks">Blocks</h2>
+          <div class="table">
+            <table>
+              <thead>
+                <tr><th>Kind</th><th>What it holds</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Post</th><td>A short thought, up to 1,000 characters, with up to four pictures or one video.</td></tr>
+                <tr><th scope="row">Picture</th><td>One or more photos, up to ten, with a caption. Shown in full colour.</td></tr>
+                <tr><th scope="row">Video</th><td>A clip with a caption, played in place.</td></tr>
+                <tr><th scope="row">Article</th><td>Longer writing with a title, written in ohm's editor: headings, lists, quotes, links, a cover picture.</td></tr>
+                <tr><th scope="row">Link</th><td>Any page on the web, with a note of your own.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Every block remembers when you made it and when you last changed it. Exact sizes are in <a href="/limits">Limits</a>.</p>
+        </section>
+
+        <section aria-labelledby="links">
+          <h2 id="links">Links</h2>
+          <p>Paste a web address and ohm makes a preview card from what the page says about itself: its title, description, picture and site name.</p>
+          <p>Open the link and the page itself appears inside ohm, live, so you can scroll and read it there. Videos, posts and songs from sites such as YouTube play in place. <strong>Open the page in a new tab</strong> takes you to the site itself.</p>
+          <p>To show a page that its site won't let other sites show, ohm fetches a copy and shows it in a sealed frame. Nothing on that page can read your ohm. Some sites draw their pages with scripts and may look emptier in ohm than on their own site.</p>
+        </section>
+
+        <section aria-labelledby="spaces">
+          <h2 id="spaces">Spaces</h2>
+          <p>A space has a name, a colour and, if you like, a description. Make one with <strong>New space</strong>.</p>
+          <ul>
+            <li><strong>One block, many spaces.</strong> Use <strong>Put in a space</strong> on a block to add it to another space. Taking it out of a space doesn't delete it.</li>
+            <li><strong>Spaces inside spaces.</strong> A space can sit inside another, as a block can: a Japan space inside Trips, say. It is still a space of its own, and it shows as a card inside the bigger one. A space can't end up inside itself.</li>
+            <li><strong>Each space has its own board</strong>, arranged as you like, just as Home is. See <a href="/board">Home, the board</a>.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="default-space">
+          <h2 id="default-space">Your default space</h2>
+          <p>What you add on Home goes into your default space, the first space you made when you joined. If you delete that space, new things stay loose (in no space) until you put them somewhere.</p>
+        </section>
+
+        <section aria-labelledby="deleting">
+          <h2 id="deleting">Changing and deleting</h2>
+          <p>Open a block to change its words, title, pictures or spaces.</p>
+          <ul>
+            <li><strong>Deleting a block</strong> removes it from every space it was in, and from every board.</li>
+            <li><strong>Deleting a space</strong> removes the space and its board. The blocks in it are kept: they stay in their other spaces, or become loose.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="private">
+          <h2 id="private">Who sees them</h2>
+          <p>Every block and every space is private to you. ohm has no public pages yet. See <a href="/privacy">Privacy</a>.</p>
+        </section>
+
+        <nav class="page-pager" aria-label="Docs pages">
+          <a rel="prev" href="/card"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Your card</a>
+          <a rel="next" href="/board">Home, the board<svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </nav>
+      </article>
+    </main>
+
+    <nav class="site-toc" aria-labelledby="toc-title">
+      <p id="toc-title">On this page</p>
+      <ul>
+        <li><a href="#blocks">Blocks</a></li>
+        <li><a href="#links">Links</a></li>
+        <li><a href="#spaces">Spaces</a></li>
+        <li><a href="#default-space">Your default space</a></li>
+        <li><a href="#deleting">Changing and deleting</a></li>
+        <li><a href="#private">Who sees them</a></li>
+      </ul>
+    </nav>
+  </body>
+</html>

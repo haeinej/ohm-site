@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fafaf9">
+    <meta name="description" content="Home is an open board. Your card floats on it, and your spaces and blocks sit on it as cards you can drag, resize and arrange.">
+    <link rel="canonical" href="https://docs.ohmmmm.com/board">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ohm">
+    <meta property="og:title" content="Home, the board · ohm docs">
+    <meta property="og:description" content="Home is an open board. Your card floats on it, and your spaces and blocks sit on it as cards you can drag, resize and arrange.">
+    <meta property="og:url" content="https://docs.ohmmmm.com/board">
+    <meta property="og:image" content="https://docs.ohmmmm.com/assets/og-docs-v2.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ohm docs">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Home, the board · ohm docs">
+    <meta name="twitter:description" content="Home is an open board. Your card floats on it, and your spaces and blocks sit on it as cards you can drag, resize and arrange.">
+    <meta name="twitter:image" content="https://docs.ohmmmm.com/assets/og-docs-v2.png">
+    <meta name="twitter:image:alt" content="ohm docs">
+    <meta property="og:image:type" content="image/png">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="preload" href="/assets/fonts/coconat-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="alternate" type="text/markdown" href="/board.md">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/reader.js" defer></script>
+    <title>Home, the board · ohm docs</title>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+
+    <!-- Header-free docs shell. The sidebar lists every page; a control in normal
+         document flow opens it on narrow screens. Icons are Lucide. -->
+    <input class="menu-toggle" type="checkbox" id="menu" aria-label="Show docs navigation" aria-controls="docs-navigation">
+    <label class="menu-button" for="menu"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg><span>Menu</span></label>
+
+    <nav class="site-sidebar" id="docs-navigation" aria-label="Docs">
+      <ul>
+        <li><a href="/">Docs</a></li>
+      </ul>
+      <p class="sidebar-group">Get started</p>
+      <ul>
+        <li><a href="/quick-start">Start here</a></li>
+        <li><a href="/sign-in">Signing in</a></li>
+      </ul>
+      <p class="sidebar-group">Your ohm</p>
+      <ul>
+        <li><a href="/card">Your card</a></li>
+        <li><a href="/spaces-and-blocks">Spaces and blocks</a></li>
+        <li><a href="/board" aria-current="page">Home, the board</a></li>
+        <li><a href="/find">Finding things</a></li>
+      </ul>
+      <p class="sidebar-group">On your computer</p>
+      <ul>
+        <li><a href="/sync">Sync to your desktop</a></li>
+        <li><a href="/folder">The folder</a></li>
+      </ul>
+      <p class="sidebar-group">AI</p>
+      <ul>
+        <li><a href="/ai">AI in ohm</a></li>
+        <li><a href="/connect-ai">Add to your AI app</a></li>
+        <li><a href="/ai-in-browser">AI in your browser</a></li>
+      </ul>
+      <p class="sidebar-group">Your data</p>
+      <ul>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/export">Export and delete</a></li>
+      </ul>
+      <p class="sidebar-group">For developers</p>
+      <ul>
+        <li><a href="/architecture">How ohm is built</a></li>
+        <li><a href="/mcp">MCP server</a></li>
+        <li><a href="/api">HTTP API</a></li>
+        <li><a href="/data-model">Data and records</a></li>
+      </ul>
+      <p class="sidebar-group">Reference</p>
+      <ul>
+        <li><a href="/limits">Limits</a></li>
+        <li><a href="/words">Words</a></li>
+        <li><a href="/coming">What's coming</a></li>
+      </ul>
+      <p class="sidebar-group">Elsewhere</p>
+      <ul>
+        <li><a href="https://app.ohmmmm.com">Open ohm</a></li>
+        <li><a href="https://ohmmmm.com">ohmmmm.com</a></li>
+        <li><a href="https://github.com/haeinej/ohm-plugin">The ohm plugin</a></li>
+      </ul>
+    </nav>
+
+    <main id="content">
+      <article aria-labelledby="title">
+        <header>
+          <p class="group">Your ohm</p>
+          <h1 id="title">Home, the board</h1>
+          <p class="introduction">Home is an open board. Your card floats on it, and your spaces and blocks sit on it as cards you can drag, resize and arrange.</p>
+          <p class="alert" role="note">ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.</p>
+        </header>
+
+        <section aria-labelledby="moving">
+          <h2 id="moving">Moving around</h2>
+          <ul>
+            <li>Drag the empty board to move around it. On a trackpad, scroll with two fingers.</li>
+            <li>Pinch, or use <strong>Zoom in</strong> and <strong>Zoom out</strong>, to see everything at once or to read one card closely.</li>
+            <li><strong>Tidy the board</strong> lines things up when it gets messy.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="cards">
+          <h2 id="cards">Cards on the board</h2>
+          <p>Everything on the board is a card: your card, a space, a block, or a note.</p>
+          <ul>
+            <li>Drag a card to move it. Drag its edge to make it bigger or smaller. Cards can overlap.</li>
+            <li><strong>Add to the board</strong> puts a block or a space you already have onto the board, or adds something new.</li>
+            <li>Taking a card off the board doesn't delete what it shows. The block or space is still in your ohm.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="notes-and-arrows">
+          <h2 id="notes-and-arrows">Notes and arrows</h2>
+          <ul>
+            <li><strong>A note</strong> is writing that belongs to the board itself, not a block: a heading, a reminder, a thought about what's near it. Give it a colour.</li>
+            <li><strong>An arrow</strong> joins two cards, with a few words on it if you like ("led to", "same idea"). Taking a card off the board takes its arrows too.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="views">
+          <h2 id="views">How a space is shown</h2>
+          <p>Choose how each space looks on a board with <strong>Seen as</strong>:</p>
+          <div class="table">
+            <table class="facts">
+              <thead>
+                <tr><td></td><td></td></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Cover</th><td>Its name and colour.</td></tr>
+                <tr><th scope="row">Stack</th><td>Its newest blocks peeking out.</td></tr>
+                <tr><th scope="row">Grid</th><td>Its blocks in a grid.</td></tr>
+                <tr><th scope="row">Row</th><td>Its blocks in a row.</td></tr>
+                <tr><th scope="row">List</th><td>Its blocks as a list.</td></tr>
+                <tr><th scope="row">Canvas</th><td>Its own board, in small.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="space-boards">
+          <h2 id="space-boards">Every space has a board</h2>
+          <p>Open a space and it has a board of its own, for arranging just what's in it, with its own notes and arrows.</p>
+        </section>
+
+        <section aria-labelledby="wallet">
+          <h2 id="wallet">Your wallet</h2>
+          <p>Your wallet holds your card and all your spaces. Open a space from it, or fold it away to give the board more room.</p>
+        </section>
+
+        <section aria-labelledby="saved">
+          <h2 id="saved">Saved everywhere</h2>
+          <p>Your boards are saved to your account as you go, so they look the same on every computer. Changed your mind? Undo takes it back.</p>
+        </section>
+
+        <nav class="page-pager" aria-label="Docs pages">
+          <a rel="prev" href="/spaces-and-blocks"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Spaces and blocks</a>
+          <a rel="next" href="/find">Finding things<svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </nav>
+      </article>
+    </main>
+
+    <nav class="site-toc" aria-labelledby="toc-title">
+      <p id="toc-title">On this page</p>
+      <ul>
+        <li><a href="#moving">Moving around</a></li>
+        <li><a href="#cards">Cards on the board</a></li>
+        <li><a href="#notes-and-arrows">Notes and arrows</a></li>
+        <li><a href="#views">How a space is shown</a></li>
+        <li><a href="#space-boards">Every space has a board</a></li>
+        <li><a href="#wallet">Your wallet</a></li>
+        <li><a href="#saved">Saved everywhere</a></li>
+      </ul>
+    </nav>
+  </body>
+</html>

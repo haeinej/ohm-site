@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fafaf9">
+    <meta name="description" content="How your spaces look as files: the layout of your ohm folder, what a block&#x27;s file says, and what happens when you add, rename or delete files.">
+    <link rel="canonical" href="https://docs.ohmmmm.com/folder">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ohm">
+    <meta property="og:title" content="The folder · ohm docs">
+    <meta property="og:description" content="How your spaces look as files: the layout of your ohm folder, what a block&#x27;s file says, and what happens when you add, rename or delete files.">
+    <meta property="og:url" content="https://docs.ohmmmm.com/folder">
+    <meta property="og:image" content="https://docs.ohmmmm.com/assets/og-docs-v2.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ohm docs">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The folder · ohm docs">
+    <meta name="twitter:description" content="How your spaces look as files: the layout of your ohm folder, what a block&#x27;s file says, and what happens when you add, rename or delete files.">
+    <meta name="twitter:image" content="https://docs.ohmmmm.com/assets/og-docs-v2.png">
+    <meta name="twitter:image:alt" content="ohm docs">
+    <meta property="og:image:type" content="image/png">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="preload" href="/assets/fonts/coconat-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="alternate" type="text/markdown" href="/folder.md">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/reader.js" defer></script>
+    <title>The folder · ohm docs</title>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+
+    <!-- Header-free docs shell. The sidebar lists every page; a control in normal
+         document flow opens it on narrow screens. Icons are Lucide. -->
+    <input class="menu-toggle" type="checkbox" id="menu" aria-label="Show docs navigation" aria-controls="docs-navigation">
+    <label class="menu-button" for="menu"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg><span>Menu</span></label>
+
+    <nav class="site-sidebar" id="docs-navigation" aria-label="Docs">
+      <ul>
+        <li><a href="/">Docs</a></li>
+      </ul>
+      <p class="sidebar-group">Get started</p>
+      <ul>
+        <li><a href="/quick-start">Start here</a></li>
+        <li><a href="/sign-in">Signing in</a></li>
+      </ul>
+      <p class="sidebar-group">Your ohm</p>
+      <ul>
+        <li><a href="/card">Your card</a></li>
+        <li><a href="/spaces-and-blocks">Spaces and blocks</a></li>
+        <li><a href="/board">Home, the board</a></li>
+        <li><a href="/find">Finding things</a></li>
+      </ul>
+      <p class="sidebar-group">On your computer</p>
+      <ul>
+        <li><a href="/sync">Sync to your desktop</a></li>
+        <li><a href="/folder" aria-current="page">The folder</a></li>
+      </ul>
+      <p class="sidebar-group">AI</p>
+      <ul>
+        <li><a href="/ai">AI in ohm</a></li>
+        <li><a href="/connect-ai">Add to your AI app</a></li>
+        <li><a href="/ai-in-browser">AI in your browser</a></li>
+      </ul>
+      <p class="sidebar-group">Your data</p>
+      <ul>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/export">Export and delete</a></li>
+      </ul>
+      <p class="sidebar-group">For developers</p>
+      <ul>
+        <li><a href="/architecture">How ohm is built</a></li>
+        <li><a href="/mcp">MCP server</a></li>
+        <li><a href="/api">HTTP API</a></li>
+        <li><a href="/data-model">Data and records</a></li>
+      </ul>
+      <p class="sidebar-group">Reference</p>
+      <ul>
+        <li><a href="/limits">Limits</a></li>
+        <li><a href="/words">Words</a></li>
+        <li><a href="/coming">What's coming</a></li>
+      </ul>
+      <p class="sidebar-group">Elsewhere</p>
+      <ul>
+        <li><a href="https://app.ohmmmm.com">Open ohm</a></li>
+        <li><a href="https://ohmmmm.com">ohmmmm.com</a></li>
+        <li><a href="https://github.com/haeinej/ohm-plugin">The ohm plugin</a></li>
+      </ul>
+    </nav>
+
+    <main id="content">
+      <article aria-labelledby="title">
+        <header>
+          <p class="group">On your computer</p>
+          <h1 id="title">The folder</h1>
+          <p class="introduction">How your spaces look as files: the layout of your ohm folder, what a block's file says, and what happens when you add, rename or delete files.</p>
+          <p class="alert" role="note">ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.</p>
+        </header>
+
+        <section aria-labelledby="layout">
+          <h2 id="layout">The layout</h2>
+          <pre>ohm.mira/
+  card.json                 your card (from ohm; read only)
+  collections/              your spaces
+    Reading/                a space
+      _collection.md        the space's colour and description
+      Light at dusk.md      a block
+      Light at dusk.jpg     its picture, beside it
+    Recipes/
+      Miso soup.md
+    A thought.md            a block in no space
+  .ohm/state.json           what was last in step; leave it alone</pre>
+          <ul>
+            <li>Every space is a folder directly inside <code>collections/</code>. A space inside another space is still its own folder here, beside the others.</li>
+            <li>A block in no space sits at the top of <code>collections/</code>.</li>
+            <li>A block in several spaces has one file, in one of its spaces' folders. Its other spaces are listed in the file.</li>
+            <li>File names come from a block's title, or its first words, or the linked page's title. Two blocks with the same name become <code>Name</code> and <code>Name 2</code>.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="block-file">
+          <h2 id="block-file">A block's file</h2>
+          <p>A block's file is Markdown with a few lines of details at the top (front matter, which Obsidian and most editors understand), then its words:</p>
+          <pre>---
+id: 3m2abcdxyz22k
+kind: link
+title: The slow web
+url: https://example.com/slow-web
+channels: [Ideas]
+created: 2026-12-01T09:30:00.000Z
+updated: 2026-12-02T18:04:12.000Z
+---
+
+A note to myself about why this matters.</pre>
+          <div class="table">
+            <table class="facts">
+              <thead>
+                <tr><td></td><td></td></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>id</code></th><td>Which block this is. Leave it as it is.</td></tr>
+                <tr><th scope="row"><code>kind</code></th><td>post, image, video, article or link.</td></tr>
+                <tr><th scope="row"><code>title</code></th><td>The block's title, if it has one.</td></tr>
+                <tr><th scope="row"><code>url</code></th><td>A link's address.</td></tr>
+                <tr><th scope="row"><code>description</code></th><td>An article's description.</td></tr>
+                <tr><th scope="row"><code>channels</code></th><td>The block's other spaces, besides the folder it is in.</td></tr>
+                <tr><th scope="row"><code>media</code>, <code>alt</code></th><td>Its pictures or video, beside the file, and their descriptions.</td></tr>
+                <tr><th scope="row"><code>created</code>, <code>updated</code></th><td>When it was made and last changed.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="new">
+          <h2 id="new">Making things from files</h2>
+          <ul>
+            <li>**A new <code>.md</code> file** in a space's folder becomes a new block in that space. A file with a <code>url:</code> line becomes a link. Text over 1,000 characters, text with headings, or a file with a <code>title:</code> line becomes an article. Anything else becomes a post.</li>
+            <li><strong>A picture or video</strong> dropped into a space's folder on its own becomes a picture or video block.</li>
+            <li><strong>A new folder</strong> inside <code>collections/</code> becomes a new space.</li>
+            <li><strong>Renaming a folder</strong> renames the space.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="changing">
+          <h2 id="changing">Changing and deleting</h2>
+          <ul>
+            <li>Edit a block's file to change its words or details. Moving it to another space's folder moves it.</li>
+            <li>Deleting a block's file deletes the block. Deleting a space's folder deletes the space. (See <a href="/sync#guard">when lots of files disappear</a>.)</li>
+            <li><code>card.json</code> is written by ohm. Change your card in ohm instead.</li>
+            <li>Leave <code>.ohm/state.json</code> alone: it is how the folder knows what was last in step.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="export">
+          <h2 id="export">Bigger than one folder</h2>
+          <p>The zip from <strong>Download everything</strong> is laid out the same way, so an export and a synced folder can be read with the same tools. See <a href="/export">Export and delete</a>.</p>
+        </section>
+
+        <nav class="page-pager" aria-label="Docs pages">
+          <a rel="prev" href="/sync"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Sync to your desktop</a>
+          <a rel="next" href="/ai">AI in ohm<svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </nav>
+      </article>
+    </main>
+
+    <nav class="site-toc" aria-labelledby="toc-title">
+      <p id="toc-title">On this page</p>
+      <ul>
+        <li><a href="#layout">The layout</a></li>
+        <li><a href="#block-file">A block's file</a></li>
+        <li><a href="#new">Making things from files</a></li>
+        <li><a href="#changing">Changing and deleting</a></li>
+        <li><a href="#export">Bigger than one folder</a></li>
+      </ul>
+    </nav>
+  </body>
+</html>

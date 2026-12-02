@@ -10,7 +10,7 @@ The public websites of ohm, one folder to a site. Each is edited and deployed fr
 - `home/` is a Worker (`src/worker.js`) in front of static pages (`public/`), with a database of the people who joined the plan (`schema.sql`, `npm run home:joiners`). Its map is [home/README.md](home/README.md).
 - `docs/` is authored in `docs/build.py`, which generates its HTML, Markdown and LLM copies.
 - After a deploy of `home/`, `npm run home:seo` crawls the live site and checks it.
-- The vault at `vault.ohmmmm.com` is not here. It is `vault/service/` in [haeinej/ohmmmm](https://github.com/haeinej/ohmmmm).
+- The app at `app.ohmmmm.com` is not here. It is haeinej/ohm-production.
 
 The commands serve only on loopback; no private launcher file, Cloudflare login or deployment is needed to run them. Build the docs before previewing an authored change. The docs build does not touch the live home.
 
@@ -23,7 +23,7 @@ npm ci
 npm test
 ```
 
-**The docs read from ohmmmm.** Their Service API page is built from `vault/service/CAPABILITIES.md` in ohmmmm, and a test checks that the docs list every request the vault service registers and every vault tool. Both look for the `vault/` folder of a checkout of [haeinej/ohmmmm](https://github.com/haeinej/ohmmmm) beside this one (`../ohmmmm/vault`), or the folder `OHM_VAULT_DIR` names. Without it, `npm run docs:build` stops and says why, and that one test is skipped. The other tests need nothing else.
+**The docs describe ohm as it runs at app.ohmmmm.com** (the private haeinej/ohm-production repository). All their words are in `docs/build.py`. One test checks that the MCP page lists every AI tool in `packages/domain/src/ai.ts` of an ohm-production checkout beside this one (`../ohm-production`, or the folder `OHM_PRODUCTION_DIR` names); without it, that test is skipped. Pages that were removed are redirected by `docs/_redirects`.
 
 Deploying needs a Cloudflare login for the account in each `wrangler.jsonc`.
 

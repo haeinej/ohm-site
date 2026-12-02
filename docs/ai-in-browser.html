@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fafaf9">
+    <meta name="description" content="An AI that works inside your browser can use ohm&#x27;s tools straight from ohm&#x27;s page, without connecting as an app. It&#x27;s off until you turn it on.">
+    <link rel="canonical" href="https://docs.ohmmmm.com/ai-in-browser">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ohm">
+    <meta property="og:title" content="AI in your browser · ohm docs">
+    <meta property="og:description" content="An AI that works inside your browser can use ohm&#x27;s tools straight from ohm&#x27;s page, without connecting as an app. It&#x27;s off until you turn it on.">
+    <meta property="og:url" content="https://docs.ohmmmm.com/ai-in-browser">
+    <meta property="og:image" content="https://docs.ohmmmm.com/assets/og-docs-v2.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ohm docs">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI in your browser · ohm docs">
+    <meta name="twitter:description" content="An AI that works inside your browser can use ohm&#x27;s tools straight from ohm&#x27;s page, without connecting as an app. It&#x27;s off until you turn it on.">
+    <meta name="twitter:image" content="https://docs.ohmmmm.com/assets/og-docs-v2.png">
+    <meta name="twitter:image:alt" content="ohm docs">
+    <meta property="og:image:type" content="image/png">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="preload" href="/assets/fonts/coconat-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="alternate" type="text/markdown" href="/ai-in-browser.md">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/reader.js" defer></script>
+    <title>AI in your browser · ohm docs</title>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+
+    <!-- Header-free docs shell. The sidebar lists every page; a control in normal
+         document flow opens it on narrow screens. Icons are Lucide. -->
+    <input class="menu-toggle" type="checkbox" id="menu" aria-label="Show docs navigation" aria-controls="docs-navigation">
+    <label class="menu-button" for="menu"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg><span>Menu</span></label>
+
+    <nav class="site-sidebar" id="docs-navigation" aria-label="Docs">
+      <ul>
+        <li><a href="/">Docs</a></li>
+      </ul>
+      <p class="sidebar-group">Get started</p>
+      <ul>
+        <li><a href="/quick-start">Start here</a></li>
+        <li><a href="/sign-in">Signing in</a></li>
+      </ul>
+      <p class="sidebar-group">Your ohm</p>
+      <ul>
+        <li><a href="/card">Your card</a></li>
+        <li><a href="/spaces-and-blocks">Spaces and blocks</a></li>
+        <li><a href="/board">Home, the board</a></li>
+        <li><a href="/find">Finding things</a></li>
+      </ul>
+      <p class="sidebar-group">On your computer</p>
+      <ul>
+        <li><a href="/sync">Sync to your desktop</a></li>
+        <li><a href="/folder">The folder</a></li>
+      </ul>
+      <p class="sidebar-group">AI</p>
+      <ul>
+        <li><a href="/ai">AI in ohm</a></li>
+        <li><a href="/connect-ai">Add to your AI app</a></li>
+        <li><a href="/ai-in-browser" aria-current="page">AI in your browser</a></li>
+      </ul>
+      <p class="sidebar-group">Your data</p>
+      <ul>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/export">Export and delete</a></li>
+      </ul>
+      <p class="sidebar-group">For developers</p>
+      <ul>
+        <li><a href="/architecture">How ohm is built</a></li>
+        <li><a href="/mcp">MCP server</a></li>
+        <li><a href="/api">HTTP API</a></li>
+        <li><a href="/data-model">Data and records</a></li>
+      </ul>
+      <p class="sidebar-group">Reference</p>
+      <ul>
+        <li><a href="/limits">Limits</a></li>
+        <li><a href="/words">Words</a></li>
+        <li><a href="/coming">What's coming</a></li>
+      </ul>
+      <p class="sidebar-group">Elsewhere</p>
+      <ul>
+        <li><a href="https://app.ohmmmm.com">Open ohm</a></li>
+        <li><a href="https://ohmmmm.com">ohmmmm.com</a></li>
+        <li><a href="https://github.com/haeinej/ohm-plugin">The ohm plugin</a></li>
+      </ul>
+    </nav>
+
+    <main id="content">
+      <article aria-labelledby="title">
+        <header>
+          <p class="group">AI</p>
+          <h1 id="title">AI in your browser</h1>
+          <p class="introduction">An AI that works inside your browser can use ohm's tools straight from ohm's page, without connecting as an app. It's off until you turn it on.</p>
+          <p class="alert" role="note">ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.</p>
+        </header>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What it is</h2>
+          <p>Some AIs work inside the browser itself: Gemini in Chrome, or an agent extension. Rather than reading the screen and clicking buttons, such an AI can use the tools ohm's page offers (find, add a block, put it in a space) through a new browser feature called WebMCP.</p>
+        </section>
+
+        <section aria-labelledby="on">
+          <h2 id="on">Turn it on</h2>
+          <ol>
+            <li>In ohm, open Settings → <strong>AI in your browser</strong> and switch it on.</li>
+            <li>Choose what it may do: the same choices as for an AI app (see <a href="/ai#permissions">What you choose</a>).</li>
+          </ol>
+          <p>Every AI in your browser shares this one set of choices, because the page can't tell one browser AI from another.</p>
+        </section>
+
+        <section aria-labelledby="browsers">
+          <h2 id="browsers">Which browsers</h2>
+          <p>Browsers are only starting to offer this. Chrome is trying WebMCP out, and Google has said Gemini in Chrome will use it. Until then, an agent extension that supports WebMCP can use ohm's tools, and the Model Context Tool Inspector extension shows them and lets you call them yourself.</p>
+        </section>
+
+        <section aria-labelledby="limits">
+          <h2 id="limits">What it can't stop</h2>
+          <p>These tools are a better way in than clicking, not a lock. An AI that drives your browser acts as you: it could still press ohm's own buttons, Delete included, outside the tools. Only let an AI drive your browser if you trust it there.</p>
+          <p>For an AI that must never go beyond its tools, connect it as an app instead (<a href="/connect-ai">Add ohm to your AI app</a>). An app's sign-in reaches the tools and nothing else.</p>
+        </section>
+
+        <nav class="page-pager" aria-label="Docs pages">
+          <a rel="prev" href="/connect-ai"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Add ohm to your AI app</a>
+          <a rel="next" href="/privacy">Privacy<svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </nav>
+      </article>
+    </main>
+
+    <nav class="site-toc" aria-labelledby="toc-title">
+      <p id="toc-title">On this page</p>
+      <ul>
+        <li><a href="#what">What it is</a></li>
+        <li><a href="#on">Turn it on</a></li>
+        <li><a href="#browsers">Which browsers</a></li>
+        <li><a href="#limits">What it can't stop</a></li>
+      </ul>
+    </nav>
+  </body>
+</html>

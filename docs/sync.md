@@ -1,94 +1,65 @@
-# Sync with a folder
+# Sync to your desktop
 
-The command-line sync brings your posts and a local folder of Markdown files into line. Browser and direct cloud-storage sync are planned.
+ohm can keep a folder on your computer, named after your handle, in step with your spaces, both ways. On a Mac, the ohm app does it from the menu bar, with nothing to type.
 
 <a id="why"></a>
 
-## Why connect a folder
+## Why a folder
 
-Your workspace is a working copy. With a folder connected, the originals of your private and friends-only posts are files you hold, on your own machine or in the cloud storage you already use.
+Your spaces become ordinary files: each space a folder, each block a Markdown file, pictures and video beside them. Open them with any app you like (Finder, a text editor, Obsidian), back them up with everything else, and keep them even without ohm.
 
-- You can open and edit them in any Markdown editor, such as Obsidian.
-- Deleting ohm's copy loses nothing: syncing from the folder brings every post back.
+The folder stays in step both ways. Change a block in ohm and its file changes a moment later. Edit or add a file, and ohm catches up.
 
-Until you connect a folder, ohm holds the only copy of your private and friends-only posts, and the workspace says so.
+<a id="mac"></a>
 
-<a id="connect"></a>
+## Set it up on a Mac
 
-## Connect one
+1. Download the ohm app: ohm offers it when you join, and in Settings → **Sync to your desktop**.
+2. Open it. It appears in the menu bar, shows a short code, and opens ohm in your browser.
+3. ohm asks **Connect this computer?** Check the code matches, and press **Approve**.
+4. Your folder appears in your home folder as `ohm.<handle>`, for example `ohm.mira`.
 
-Use the ohm command-line sync with a folder on your computer. It writes posts as Markdown files under their labels: each post in the folder of its home channel. Run it again to exchange edits. [How posts look as files](https://docs.ohmmmm.com/files.md)
+From then on the app keeps the folder in step on its own.
 
-A locally synced cloud-storage folder is still a local folder to this command. Choosing a folder and pressing Sync in the workspace is a planned flow.
+<a id="menu-bar"></a>
 
-<a id="does"></a>
+## The menu bar
 
-## What Sync does
+| | |
+| --- | --- |
+| Open ohm | ohm in your browser. |
+| Open your folder | Your ohm folder in Finder. |
+| Sync now | Bring the folder and ohm into step right away. |
+| Open at login | Start the app when you log in to your Mac. |
+| Sign this Mac out | End this Mac's sign-in. The folder and its files stay. |
+| Quit | Stop the app. The folder catches up next time it runs. |
 
-Sync compares each post in your workspace with its file, and with what was there at the last sync.
+<a id="safety"></a>
 
-| In your folder | In your workspace | Sync does |
-| --- | --- | --- |
-| A new or changed file | Unchanged since the last sync | Updates your workspace |
-| Unchanged since the last sync | A new or changed post | Writes it to your folder |
-| Changed | Changed differently | Overwrites neither. See below |
-| A file removed | The post is still there | Asks you before removing the post |
+## What ohm can ask your Mac to do
 
-<a id="conflict"></a>
+ohm's page can ask the app for two things only: to sync, and to show a space or a block in Finder. It can't ask it to run anything else.
+
+Nothing on your Mac waits for connections. The app connects out to ohm, and ohm joins it only with your own pages, signed in to your own account.
+
+<a id="conflicts"></a>
 
 ## When both sides changed
 
-If you edited a post in your folder and in your workspace since the last sync, neither version is overwritten. Sync puts ohm's version beside your file under a name that says so, reports it, and you choose which one stands.
+If a block changed in ohm and in the folder before they caught up, ohm's version is written to the file, and your folder's version is kept beside it as `… (conflict <date>).md`. That copy then becomes a block of its own. Nothing is lost either way; keep whichever you want, and delete the other.
 
-<a id="never"></a>
+<a id="guard"></a>
 
-## Sync never publishes
+## When lots of files disappear
 
-An edit you make to a public post's file arrives in your workspace as a change that is not published yet. Readers see it after you publish.
+If more than 10 blocks, and more than a third of them, vanish from the folder at once, ohm deletes none of them and says so. The folder may have been moved or emptied by mistake. If you did mean it, delete them in ohm instead.
 
-Writing `visibility: public` in a file only marks the post. It becomes public when you press Publish.
+<a id="other"></a>
 
-<a id="obsidian"></a>
+## Other computers
 
-## What you do in the folder, and what Sync makes of it
-
-| In your folder | Sync reads it as |
-| --- | --- |
-| A new file | A new post. Its slug is the file name, and it is private unless the file says otherwise |
-| A file moved to another folder | The post refiled under another label. For a published post this changes its address, which Publish shows first |
-| A file renamed | The same post with a new slug. For a published post, the old address sends readers on |
-| A file deleted | A post to ask you about |
-| `[[another note]]` and `![[image.png]]` | A link to that post, and a picture. They are kept in the file as you wrote them |
-| Properties edited in Obsidian's own panel | The post's properties |
-
-<a id="leaves"></a>
-
-## What Sync leaves alone
-
-- **Files that are not posts.** Your editor's own settings and anything else in the folder stay yours and are not sent.
-- **How you formatted a file.** Sync compares posts, not characters. A file you laid out differently is the same post, and it is rewritten only when the post itself changed in your workspace.
-- **A file that cannot be read as a post.** It is reported to you by name, and nothing is sent.
-
-<a id="interrupted"></a>
-
-## If a sync is interrupted
-
-Run it again. A sync can be repeated safely, and it picks up where things stand.
-
-<a id="blocks"></a>
-
-## Sync knows posts, not other blocks
-
-Sync was built for posts, and it has not learned blocks of other kinds yet.
-
-- **Every Markdown file is read as a post.** Outside folders whose names start with `_` or `.`, sync reads each `.md` file as a post, private unless it says otherwise. A block you wrote as a query or a passage would arrive in your workspace as a private post.
-- **A file more than two folders deep is reported,** because a post sits under a label and at most one sublabel.
-- **`_channel.md`, `_entities/` and `_sources/` are left alone,** as is `.vault/`.
-
-Until sync knows blocks, keep the folder you sync for posts apart from a vault folder that holds other blocks, or expect every Markdown file in it to become a post. The `vault index` command reads both kinds and never sends anything. [Other folders and the index](https://docs.ohmmmm.com/roots-and-index.md)
-
-Two-way sync with a folder the vault reads, such as an Obsidian vault, is planned and not built.
+The ohm app is for Mac only today. **Planned:** Windows and Linux. A folder on each computer you use is fine: each one connects separately.
 
 ---
-ohm is in development. These docs cover the implementation and the work still planned. Built does not mean verified on the live service; see Status and limits.
+ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
 All pages: https://docs.ohmmmm.com/llms.txt

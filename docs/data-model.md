@@ -1,168 +1,79 @@
-# Data model
+# Data and records
 
-A post maps to a vault row, a public repository record and a Markdown file. The service stores posts and account links, and nothing else; a vault folder holds blocks, channels, sources and entities, and a cortex keeps its journal.
+What ohm stores, how it names things, and the record formats used by export and kept ready for public pages and AT Protocol later.
 
-<a id="post"></a>
+<a id="principles"></a>
 
-## A post in the vault
+## Principles
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `id` | String, 13 characters | Permanent identifier, generated once by whichever client creates the post |
-| `slug` | String | The last segment of the post's address. Mutable. Unique within a vault |
-| `label`, `sublabel` | String | Where the post is filed, in the author's own words |
-| `visibility` | `public`, `friends` or `private` | Who the post is for. A new post is `private` |
-| `title`, `subtitle` | String, optional | |
-| `date` | Timestamp, optional | When the post is from. A mirrored post keeps its original date |
-| `body` | Markdown | As the author wrote it |
-| `connect` | List, up to 32 | Other posts or web pages this post follows from |
-| `address` | URL, optional | The post's address on the author's site, when it is not the one its label and slug give |
-| `source` | Object, optional | Where the post first appeared, if elsewhere: platform, address, and the platform's own ID |
-| `site` | Object, optional | Fields of the author's own site, outside the shared schema |
-| `properties` | Object | Anything else the author gave it. Stored, and never published |
+- **One account, its own rows.** Every row an account owns carries its account id.
+- **Ids are TIDs:** 13 characters, sortable by time, as AT Protocol record keys are.
+- **Files are named by content:** a CID (CIDv1, raw, SHA-256), the same one an AT Protocol server would give the same bytes. Each file is kept once, at `<account>/<cid>` in R2.
+- **Times** are ISO 8601 in UTC.
+- **Typed records** for everything a person keeps, so export, later public pages, and a later move to AT Protocol all start from the same shape.
 
-<a id="identifiers"></a>
+<a id="tables"></a>
 
-## Identifiers and versions
+## What's stored
 
-| | Form | Purpose |
-| --- | --- | --- |
-| Post ID | 13 characters that sort by creation time, in the form the AT Protocol uses for record keys | Identity. Renaming or refiling a post does not change it. It is also the record key when the post is published |
-| Version | `v` followed by a SHA-256 digest of the post's content | Concurrency control. Every write names the version it replaces. A mismatch is refused with `Changed` and the current version |
-| Sequence | A counter per vault, advanced by every change | Incremental sync. `listPosts` with `since` returns only what changed after a cursor, removals included |
-
-A removed post keeps its row with no version, so a client that asks what changed is told that it went.
-
-<a id="record"></a>
-
-## The published record
-
-A public post is one record of type `com.ohmmmm.post` in the member's repository, stored under the post's ID. The schema is fixed and the same on every site.
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `body` | String, required | CommonMark with footnotes. `media:ID` as an image destination places an attachment |
-| `publishedAt` | Datetime, required | |
-| `canonicalUrl` | URI, required | The post's address on the author's website |
-| `title`, `subtitle` | String | |
-| `updatedAt` | Datetime | When the post last changed after it was published |
-| `slug` | String | The last segment of the address |
-| `label`, `sublabel` | String | Free-form, as the author named them |
-| `form` | String | The kind of object, derived from the content: `writing`, `note`, `image`, `gallery`, `video`, `audio`, `file`, `media`, `link`, `embed`, `quote`, `list`, `code` or `other` |
-| `connect` | List of URIs | AT URIs or web addresses of what the post follows from |
-| `link` | Object | For a link or embed: the page as it described itself |
-| `source` | Object | Where the post first appeared, if not on the author's site |
-| `media` | List | Attachments, each with an ID unique within the post |
-| `site` | Object | Site-specific data, namespaced by its own `$type` |
-
-`visibility` and `properties` are not part of the record. A post that is not public has no record.
-
-<a id="attachments"></a>
-
-## Attachments
-
-An entry in `media` is an image, a video, an audio recording or a file. Each carries a `file`, which is a blob stored in the member's repository, and may carry `sourceUrl`, the address the original came from.
-
-| Kind | Accepts | Additional fields |
-| --- | --- | --- |
-| `image` | `image/*` | `alt`, `caption`, `width`, `height` |
-| `video` | `video/*` | `poster`, `caption`, `durationMs` |
-| `audio` | `audio/*` | `caption`, `durationMs` |
-| `file` | `application/*`, `text/*` | `caption` |
-
-In the vault, a post references its attachments by address. The copy in the repository is made when the post is published. [Mirror and publish](https://docs.ohmmmm.com/protocols.md#attachments)
-
-<a id="mapping"></a>
-
-## From vault to record
-
-| In the vault | In the record |
+| Table | What it holds |
 | --- | --- |
-| `id` | The record key |
-| `label`, `sublabel`, `slug` | The same fields, and `canonicalUrl`: `/posts/<label>/<sublabel>/<slug>` on the member's site, lowercased and hyphenated |
-| `date` | `publishedAt`. A post with no date is dated when it is first published and keeps that date |
-| The content of `body` | `form`, derived |
-| A link to another post | An entry in `connect`, as that post's address. Only a public post can be linked from a published one |
-| `visibility`, `properties` | Not published |
+| `auth_*` | People, sessions, linked Google and Apple accounts, codes, passkeys, device codes, and AI apps' OAuth clients, tokens and consents. |
+| `card` | The card: colour, photo, picture, onboarding step, default space. |
+| `handle` | Handles in use, and given-up ones held for 30 days. |
+| `channel` | Spaces: title, description, colour, order. |
+| `channel_in` | Which spaces sit inside which. |
+| `block` | Posts, pictures, videos, articles and links; who added each (`added_by`). |
+| `block_channel` | Which spaces a block is in. |
+| `block_media` | A block's pictures and video, in order. |
+| `blob` | Every stored file once: CID, type, size. |
+| `link_preview` | What a linked page says about itself, shared by every block pointing at it. |
+| `canvas_card`, `canvas_arrow` | Where things sit on each board; notes; arrows. |
+| `block_fts` | Full-text search over blocks and their link previews (SQLite FTS5). |
+| `change_log` | What changed, in order, for folder sync. Written by triggers. |
+| `ai_access`, `ai_access_space`, `ai_request`, `ai_activity` | Each AI connection's choices, its waiting requests, and what it did. |
+| `email_delivery` | Sign-in mail sent, by a keyed hash of the address, to cap sends. |
 
-<a id="storage"></a>
+<a id="records"></a>
 
-## Storage
+## Records
 
-The service stores posts and account links in two tables.
-
-| Table | Key | Holds |
+| Record | Key | What it is |
 | --- | --- | --- |
-| `posts` | Account DID and post ID | The post as JSON, its version and sequence, and indexed copies of the fields the repository tree is drawn from |
-| `links` | ohm user ID, with the DID unique | Which AT Protocol account an ohm account works in, and when its published posts were first mirrored |
+| `com.ohmmmm.card` | `self` | The card: `handle`, `color`, `photo`, `image`. |
+| `com.ohmmmm.channel` | TID | A space: `title`, `description`, `color`, `position`. |
+| `com.ohmmmm.block` | TID | A block: `title`, `channels`, `content`, `createdAt`, `updatedAt`. |
 
-The database enforces unique keys and conditional updates.
+A block's `content` is an open union, one member per kind. Where they overlap, the members follow Bluesky's own shapes, so a bridge is mostly a rename:
 
-<a id="nodes"></a>
-
-## Vault folder nodes
-
-A vault folder is read as four kinds of node by [vault/vault/node.mjs](https://github.com/haeinej/ohmmmm/blob/main/vault/vault/node.mjs), which is pure: callers pass `{ path, text }` and write what they get back. The lexicons in `lexicons/com/ohmmmm/vault/` (`block`, `channel`, `entity`, `source`, all keyed by TID) describe file contents; none is written to a PDS.
-
-| Node | Path | Fields |
+| Kind | Member | Follows |
 | --- | --- | --- |
-| Block | `<folders>/<name>.md` | `kind`, `title`, `slug`, `channels`, `origin`, `from`, `excerpt`, `tags`, `by`, `status`, `intent`, `created`, `updated`; the body |
-| Channel | `<folders>/_channel.md`, or any folder holding a block | `title`, `kind`, `order`, `site`; the body is the description |
-| Entity | `_entities/<kind>/<name>.md` | `name`, `aliases`, `uri`; `kind` from the folder |
-| Source | `_sources/<id>/source.json` | `kind`, `uri`, `platform`, `platformId`, `title`, `author`, `publishedAt`, `capturedAt`, `retain`, `meta` |
+| post | `#post`: `text`, `media` | `app.bsky.feed.post` |
+| image | `#image`: `images`, `caption` | `app.bsky.embed.images` |
+| video | `#video`: `video`, `poster`, `alt`, `aspectRatio`, `durationMs`, `caption` | `app.bsky.embed.video` |
+| article | `#article`: `body` (Markdown), `description`, `coverImage` | `site.standard.document` |
+| link | `#link`: `url`, `preview`, `embed`, `note` | `app.bsky.embed.external` |
 
-The values each kind of field allows:
+Files appear as ordinary blobs: `{ "$type": "blob", "ref": { "$link": "<cid>" }, "mimeType": "...", "size": 0 }`.
 
-| Values | Allowed |
-| --- | --- |
-| Block `kind` | `text`, `excerpt`, `link`, `media`, `file`, `code`, `post` |
-| Channel `kind` | `collection`, `concept`, `inbox`, `import` |
-| Entity kind | `person`, `work`, `place`, `org` |
-| Source `kind` | `page`, `post`, `file`, `image`, `video`, `audio`, `thread`, `book`, `other` |
-| `retain` | `reference`, `text`, `full` |
-| `status` | `proposed`, `kept`, `archived` |
-| `intent` | `private`, `friends`, `public` |
+<a id="addresses"></a>
 
-A block's folder is its home channel. A file with `kind: post`, or with no `kind` and a `visibility`, is read and written by the unchanged post code, so it keeps its version and syncs as before; `channels` is stored as an ordinary post property. Unknown properties are kept. IDs are 13-character TIDs, given once; a node without one is keyed by its path until it has one. `readNode(nodeFile(n))` gives back `n` for any node that was read, and problems come back as sentences rather than errors.
+## Addresses
 
-<a id="edges"></a>
+Records are addressed `ohm://<account>/<collection>/<key>`, the shape of `at://`. A block names its spaces this way. Moving to AT Protocol swaps only the first part, the account id for a DID.
 
-## Evidence edges
+<a id="standard-site"></a>
 
-`evidence(vault)` returns `{ kind, from, to, at }` for each edge, from content alone.
+## Public pages, later
 
-| Kind | From |
-| --- | --- |
-| `contains` | A block's folder or `channels` list; a folder inside a folder |
-| `links` | A double-bracket link, a web or `at://` link, a post's `connect` |
-| `embeds` | `![[file]]` or `![[block]]` |
-| `mentions` | `@handle`, matched to an entity's slug, name or aliases |
-| `from`, `quotes` | A block's `from` and `excerpt` |
+**Planned:** when public pages arrive, a person's card maps onto a `site.standard.publication` at `https://ohmmmm.com/@handle`, and each public block onto a `site.standard.document`, with the full block kept in its `content`. Visibility isn't part of a record: it decides where the record lives.
 
-`at` is a body line number, or the property the edge came from. A target is a node key, `url:`, `at:`, `file:<name>`, or `missing:<as written>`. Fenced code, inline code and e-mail addresses are skipped. Inference has no edge kind here: it is a cortex node that cites a block as `{node, version}`.
+<a id="export"></a>
 
-<a id="index"></a>
+## Export format
 
-## The index
-
-`.vault/index.sqlite`, written only by `scan` in [vault/vault/indexer.mjs](https://github.com/haeinej/ohmmmm/blob/main/vault/vault/indexer.mjs), holds the tables `meta`, `files`, `nodes`, `edges`, `terms` and `problems`. It is derived data: a different index version drops and recreates it, a damaged file is set aside and recreated, and nothing in it is the only copy of anything. A file is reread only when its inode, size, modified time or changed time moves, and addressed by a CIDv1 of its bytes; a `reference` root is never opened and has no address. Search uses its own word table with character bigrams for Korean, Japanese and Chinese. [The agent reference](https://github.com/haeinej/ohmmmm/blob/main/vault/docs/agents/vault-format.md) has the full contract.
-
-<a id="journal"></a>
-
-## The cortex journal
-
-The cortex keeps one append-only file, `.cortex/journal.jsonl`. Every line has `seq`, a unique `id`, `at`, `actor` (`{kind: "human" or "agent", name}`), sometimes `session`, and a `type`.
-
-| `type` | Holds |
-| --- | --- |
-| `change` | `node`, `op` (create, update, remove, restore), `before` and `after` versions, `reason`, `evidence`; `proposedBy` for a confirmed identity fact or an approved skill |
-| `observation` | One observation, with `evidence`. Changes no file |
-| `settled` | What became of an observation: kept, dropped, or a memory's name |
-| `session` | `summary`, `outcome`, `made` (change IDs), `project`, `deadEnds` (`tried`, `why`, `check`), `resolved` |
-| `save` | A name and a note. Changes nothing |
-
-Nodes are named `identity`, `playbook`, `memory/<name>`, `working/<agent>`, `skill/<name>`, `tool/<name>` and `channel/<path>`. Earlier versions are kept in `.cortex/history/` by version hash. Evidence pointers are `{node, version}` or `{session}`. Lines are ordered by time, then ID, so two machines' journals join by union. Older `note` lines read as observations, `stamp` lines as saves, and `proposal` and `decision` lines are read and change nothing. No line records what an agent read.
+`GET /api/export` returns a zip: `ohm.json` (format `ohm-export-v2`: the account and how it signs in), `card.json` (the card record), `profile/` (the card's pictures), and `collections/`, laid out exactly as a synced folder. See [The folder](https://docs.ohmmmm.com/folder.md).
 
 ---
-ohm is in development. These docs cover the implementation and the work still planned. Built does not mean verified on the live service; see Status and limits.
+ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
 All pages: https://docs.ohmmmm.com/llms.txt

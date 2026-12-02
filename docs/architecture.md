@@ -1,118 +1,85 @@
-# System overview
+# How ohm is built
 
-ohm has three parts. The vault holds what a member knows and makes, the cortex holds what agents know about the member, and the member's PDS owns public records. The vault service stores the working copy of posts; clients on the member's device perform approved publication.
+ohm runs as one Cloudflare Worker at app.ohmmmm.com, with D1 for data, R2 for files, and a Durable Object that joins your pages to the ohm app on your Mac.
+
+<a id="picture"></a>
+
+## The picture
+
+Diagram: the parts of ohm and what passes between them.
+- Where you are: the browser (the web app, and WebMCP tools for an AI in the browser), AI apps (Claude, ChatGPT, Codex and others), and the ohm app on your Mac with its folder.
+- At Cloudflare: one Worker, "ohm", at app.ohmmmm.com, serving the web app's files, /api, /api/auth and /mcp.
+- Browser → Worker: requests with the session cookie.
+- AI apps → Worker: requests to /mcp with an OAuth token.
+- ohm app → Worker: it connects out; nothing on the computer listens.
+- Worker → D1 (data and search), R2 (files), the Runner Durable Object (joins your pages and your Mac), and Email (sign-in codes).
+
+<a id="one-origin"></a>
+
+## One address
+
+One Worker, named `ohm`, serves everything at `app.ohmmmm.com`: the web app's files, the API under `/api`, sign-in under `/api/auth`, and the MCP server at `/mcp`. Being one site keeps sign-in simple: one cookie, no cross-site requests.
 
 <a id="parts"></a>
 
-## Vault, cortex and PDS
+## The parts
 
-| | Vault | Cortex | The member's PDS |
-| --- | --- | --- | --- |
-| Holds | Blocks, channels, sources, entities; posts among them | Identity, memories, working memory, observations, skills, tools, the journal | Public `com.ohmmmm.post` records, identity, files |
-| Edges | Evidence only: what the content shows | Inference: cortex nodes pointing at vault blocks (`grounds`, `observes`, `learned`, `acts`) | None of ohm's |
-| Kept as | A folder on the member's machine, and for posts, the vault service's working copy | A folder on the member's machine | A repository at the member's host |
-| Repository | `vault/` in [haeinej/ohmmmm](https://github.com/haeinej/ohmmmm/tree/main/vault) | `cortex/` in [haeinej/ohmmmm](https://github.com/haeinej/ohmmmm/tree/main/cortex), formerly ohm-cortex | External |
-
-The two share one repository and still never import each other. Cortex refers to blocks by ID and version only, through a small read-only vault contract, [contract/vault-reader.mjs](https://github.com/haeinej/ohmmmm/blob/main/contract/vault-reader.mjs): in a home, the vault's own reader of its folder; elsewhere, cortex's own folder reader; planned, a reader over the vault's index. The cortex is not synced with ohm or stored by the vault service.
-
-<a id="how"></a>
-
-## How it works
-
-The vault service holds what a member makes for the web: posts filed under labels and sublabels, private, for friends or public. A post's label and sublabel are its home channel. The service is member-scoped, and only public posts can become repository records. A vault folder on the member's machine holds every kind of block, and is read and indexed locally. [Data model](https://docs.ohmmmm.com/data-model.md#nodes)
-
-1. **Sign in.** A person signs in to ohm, and once connects the AT Protocol account that owns their posts. That account lives on a Personal Data Server (PDS) they host themselves or at Bluesky. It is theirs whether or not they use ohm.
-2. **Mirror.** What the account has already published is read from its repository into the vault. From then on the vault holds everything: public posts, and private and friends-only ones that exist nowhere else on the network.
-3. **Work.** Posts are read, written and filed in the vault, through any of three clients: the workspace in a browser, an agent's tools, or a synced folder of Markdown files. A new post is private. Saving changes the vault and nothing else.
-4. **Mark.** Setting a post to public or friends marks it. Nothing is shared by marking.
-5. **Publish.** The vault service works out what would have to change in the member's repository for what is published to match the vault. The member reviews that plan and approves it, and their own device, signed in at their own PDS, makes the changes. Public posts become `com.ohmmmm.post` records.
-6. **Read.** The member's website and any other AT Protocol application read those records from the repository. ohm is not in that path.
-7. **Keep.** The vault can be synced to a folder the member holds, or exported, as Markdown files. With a folder connected, nothing depends on ohm keeping its copy.
-
-Three rules hold everywhere and are worth knowing before anything else.
-
-- **Saving never publishes.** Only Publish changes what other people see, and it always shows the change first.
-- **ohm never writes to a member's repository.** It has no credential that could. Every write comes from the member's own device.
-- **Private stays in the vault.** A private post is never written to the repository, where everything is public.
-
-<a id="components"></a>
-
-## Components
-
-Diagram: the parts of ohm and what passes between them.
-- On the member's device: the workspace (browser), the agent tools (MCP server) and folder sync (command line).
-- Run by ohm: the vault service (posts and account links) and ohm sign-in (accounts and sessions).
-- The member's own account, on the AT Protocol: a Personal Data Server holding their identity and public repository.
-- Device → vault service: API requests.
-- Device → Personal Data Server: sign-in, service tokens, and the writes of a publish.
-- Vault service → Personal Data Server: reads only.
-- Vault service → ohm sign-in: session check.
-- Personal Data Server → the member's website and other applications: public records.
-
-| Component | Runs on | Responsibility | Status |
-| --- | --- | --- | --- |
-| Workspace | The member's browser, served from `app.ohmmmm.com/vault` | Editor, repository tree, publish review | Implemented |
-| Agent tools | An MCP server, `ohm-vault`, on the member's machine | Vault tools composed from service requests. [Agent integration](https://docs.ohmmmm.com/mcp.md) | Implemented |
-| Folder sync | A command-line client on the member's machine | Two-way sync between the vault and a folder of Markdown files, for posts | Implemented |
-| Vault folder and index | The `ohm vault` command on the member's machine | Reads blocks, channels, sources and entities, and read-only roots; keeps `.vault/index.sqlite`. No network calls | Implemented |
-| Cortex | The member's machine: MCP over stdio or HTTP, CLI, hooks | Agent memory, the journal, history. Separate from the vault | Implemented, in `cortex/` |
-| Vault service | Cloudflare Workers and D1 | Stores posts; checks versions; computes mirror and publish plans | Implemented |
-| ohm sign-in | Cloudflare Workers and D1 | ohm accounts and sessions, with Google, Microsoft and Bluesky as identity providers | Implemented |
-| Personal Data Server (PDS) | The member's host: self-hosted, or Bluesky | The account's DID, signing key, and repository of public records and files | External |
-| Website and other applications | Their own hosts | Read public records from the repository | External |
-| Network service | | Friends-only delivery, the follow graph, and matching | Planned |
-
-<a id="ownership"></a>
-
-## Ownership
-
-Public records remain at the member's PDS. Posts have a portable folder format.
-
-| Data | System of record | What ohm holds |
-| --- | --- | --- |
-| Identity: DID, handle, signing key | The member's PDS | A reference to the DID |
-| Public posts | The member's repository, as `com.ohmmmm.post` records | A working copy |
-| Private and friends-only posts | The member's folder, once connected | A working copy. Until a folder is connected, the only copy |
-| ohm account and session | ohm sign-in | The account itself |
-| The link between an ohm account and a DID | Vault service | One row, unique in both directions |
-
-<a id="principles"></a>
-
-## Design principles
-
-1. **The service never writes to a member's repository.** It holds no credential that could. Publishing is planned by the service and carried out from the member's device. [Mirror and publish](https://docs.ohmmmm.com/protocols.md)
-2. **Authentication is delegated to the member's PDS.** The PDS signs a short-lived token for each request, and the service verifies it against the account's own DID document. ohm stores no PDS password or token. [Identity and access](https://docs.ohmmmm.com/identity.md)
-3. **Versioned changes are conditional.** A post is replaced against the version read. A stale write is refused rather than silently overwriting newer work.
-4. **Capabilities are isolated.** Requests are grouped by responsibility. Agent tools compose those requests and add no service privileges. [Service API](https://docs.ohmmmm.com/api.md)
-5. **Requests are idempotent.** A request sent twice ends in the same state as one sent once. A post's ID is generated by the client, so creating it twice creates one post.
-6. **One portable post format.** Post sync and export produce the same Markdown files. [Posts as files](https://docs.ohmmmm.com/files.md)
-7. **The service makes no model calls.** Judgement belongs to the member and their own agent.
-8. **Evidence and inference are kept apart.** The vault derives edges from content alone. What an agent concludes is a cortex node that points at blocks; it never becomes an edge between two blocks. [The graph](https://docs.ohmmmm.com/graph.md)
-9. **Derived data stays rebuildable.** The vault index holds only what can be read again from files, and never writes cache data into them.
-
-<a id="deployment"></a>
-
-## Deployment
-
-| Address | Serves |
+| Part | What it does |
 | --- | --- |
-| `app.ohmmmm.com/vault/` | The workspace, and the service API under `/vault/xrpc/`, where the ohm session cookie is in scope |
-| `vault.ohmmmm.com` | The service API under `/xrpc/`. The service identifies itself as `did:web:vault.ohmmmm.com` |
-| `app.ohmmmm.com/api/auth/` | ohm sign-in |
-| `docs.ohmmmm.com` | This documentation |
+| Web app | React and Vite, served as static files. Onboarding, Home and its boards, spaces, blocks, Find and Settings. |
+| API | Plain JSON under `/api`. See [HTTP API](https://docs.ohmmmm.com/api.md). |
+| D1 | Cloudflare's SQLite database: accounts, cards, spaces, blocks, boards, search, the change log, AI permissions. See [Data and records](https://docs.ohmmmm.com/data-model.md). |
+| R2 | Files: photos, card pictures, block pictures and video, link preview pictures. Each file is kept once, named by its content hash. |
+| Runner | A Durable Object per account that joins the person's open pages to the ohm app on their Mac. It stores nothing. |
+| Rate limiter | Limits requests per person, per app and per address. |
+| Email | Cloudflare Email Service sends sign-in codes from ohmmmm.com. |
 
-The vault service and ohm sign-in are separate Workers with separate databases. The vault service asks ohm sign-in whose session a request carries; ohm sign-in asks the vault service which account a PDS token names. Neither reads the other's database.
+<a id="auth"></a>
 
-<a id="section"></a>
+## Sign-in
 
-## In this section
+Sign-in is [Better Auth](https://www.better-auth.com) on D1, its tables prefixed `auth_`: email codes, Google, Apple, passkeys on the web, and device codes for computers. A computer signed in with a device code calls the API with its session as a bearer token. AI apps sign in with OAuth and get tokens that only `/mcp` accepts (see [MCP server](https://docs.ohmmmm.com/mcp.md)).
 
-- [Identity and access](https://docs.ohmmmm.com/identity.md): the two identities, and how every request is authenticated.
-- [Data model](https://docs.ohmmmm.com/data-model.md): a post in the vault, the published record, identifiers and versions; vault folder nodes, evidence edges, and the cortex journal.
-- [Mirror and publish](https://docs.ohmmmm.com/protocols.md): the two exchanges with a member's repository.
-- [Agent integration](https://docs.ohmmmm.com/mcp.md): the MCP server, its tools, and how changes are confirmed.
-- [Service API](https://docs.ohmmmm.com/api.md): every request, error and agent tool.
+Changes to sign-in, exports, account deletion and AI consent need a sign-in from the last ten minutes.
+
+<a id="requests"></a>
+
+## Every request
+
+- The session decides the account. Every row an account owns carries its account id, and every query filters by it.
+- A request that uses the cookie must come from ohm's own site.
+- Every body is checked against the same schemas the apps use (zod, in a shared package).
+- Anything not found, or owned by someone else, is simply "not found".
+
+<a id="sync"></a>
+
+## Sync to your desktop
+
+The folder sync reads the change feed (`GET /api/sync/changes?since=`), a numbered log of what changed, kept by database triggers. It pulls first, then pushes the folder's own changes through the ordinary API.
+
+On a Mac, the ohm app carries the sync engine. It connects out to the account's Runner over a WebSocket; the person's open ohm pages connect to the same Runner. Pages may send two messages, `sync` and `reveal`, and nothing else reaches the computer.
+
+Diagram: how a page reaches the ohm app on your Mac.
+1. ohm app → Runner: Connect out (WebSocket)
+2. Your ohm page → Runner: Connect (WebSocket)
+3. Your ohm page → Runner: sync
+4. Runner → ohm app: sync
+5. ohm app: Pull, then push
+6. ohm app → Runner: Done (response)
+7. Runner → Your ohm page: Done (response)
+
+<a id="records"></a>
+
+## Records
+
+Rows are turned into typed records (`com.ohmmmm.card`, `com.ohmmmm.channel`, `com.ohmmmm.block`) for export, and mapped onto standard.site for public pages later. They are shaped so a later move to AT Protocol is a translation, not a redesign. See [Data and records](https://docs.ohmmmm.com/data-model.md).
+
+<a id="not"></a>
+
+## Not part of ohm today
+
+ohm doesn't run AT Protocol accounts or a Personal Data Server, and there is no end-to-end encryption or public page yet. The earlier version of ohm did some of these; it has been retired.
 
 ---
-ohm is in development. These docs cover the implementation and the work still planned. Built does not mean verified on the live service; see Status and limits.
+ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
 All pages: https://docs.ohmmmm.com/llms.txt

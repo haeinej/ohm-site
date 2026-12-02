@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fafaf9">
+    <meta name="description" content="Everything you keep is private to your account. ohm has no public pages yet, so nothing you keep is shown to anyone else.">
+    <link rel="canonical" href="https://docs.ohmmmm.com/privacy">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ohm">
+    <meta property="og:title" content="Privacy · ohm docs">
+    <meta property="og:description" content="Everything you keep is private to your account. ohm has no public pages yet, so nothing you keep is shown to anyone else.">
+    <meta property="og:url" content="https://docs.ohmmmm.com/privacy">
+    <meta property="og:image" content="https://docs.ohmmmm.com/assets/og-docs-v2.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ohm docs">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Privacy · ohm docs">
+    <meta name="twitter:description" content="Everything you keep is private to your account. ohm has no public pages yet, so nothing you keep is shown to anyone else.">
+    <meta name="twitter:image" content="https://docs.ohmmmm.com/assets/og-docs-v2.png">
+    <meta name="twitter:image:alt" content="ohm docs">
+    <meta property="og:image:type" content="image/png">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="preload" href="/assets/fonts/coconat-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="alternate" type="text/markdown" href="/privacy.md">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/reader.js" defer></script>
+    <title>Privacy · ohm docs</title>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+
+    <!-- Header-free docs shell. The sidebar lists every page; a control in normal
+         document flow opens it on narrow screens. Icons are Lucide. -->
+    <input class="menu-toggle" type="checkbox" id="menu" aria-label="Show docs navigation" aria-controls="docs-navigation">
+    <label class="menu-button" for="menu"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg><span>Menu</span></label>
+
+    <nav class="site-sidebar" id="docs-navigation" aria-label="Docs">
+      <ul>
+        <li><a href="/">Docs</a></li>
+      </ul>
+      <p class="sidebar-group">Get started</p>
+      <ul>
+        <li><a href="/quick-start">Start here</a></li>
+        <li><a href="/sign-in">Signing in</a></li>
+      </ul>
+      <p class="sidebar-group">Your ohm</p>
+      <ul>
+        <li><a href="/card">Your card</a></li>
+        <li><a href="/spaces-and-blocks">Spaces and blocks</a></li>
+        <li><a href="/board">Home, the board</a></li>
+        <li><a href="/find">Finding things</a></li>
+      </ul>
+      <p class="sidebar-group">On your computer</p>
+      <ul>
+        <li><a href="/sync">Sync to your desktop</a></li>
+        <li><a href="/folder">The folder</a></li>
+      </ul>
+      <p class="sidebar-group">AI</p>
+      <ul>
+        <li><a href="/ai">AI in ohm</a></li>
+        <li><a href="/connect-ai">Add to your AI app</a></li>
+        <li><a href="/ai-in-browser">AI in your browser</a></li>
+      </ul>
+      <p class="sidebar-group">Your data</p>
+      <ul>
+        <li><a href="/privacy" aria-current="page">Privacy</a></li>
+        <li><a href="/export">Export and delete</a></li>
+      </ul>
+      <p class="sidebar-group">For developers</p>
+      <ul>
+        <li><a href="/architecture">How ohm is built</a></li>
+        <li><a href="/mcp">MCP server</a></li>
+        <li><a href="/api">HTTP API</a></li>
+        <li><a href="/data-model">Data and records</a></li>
+      </ul>
+      <p class="sidebar-group">Reference</p>
+      <ul>
+        <li><a href="/limits">Limits</a></li>
+        <li><a href="/words">Words</a></li>
+        <li><a href="/coming">What's coming</a></li>
+      </ul>
+      <p class="sidebar-group">Elsewhere</p>
+      <ul>
+        <li><a href="https://app.ohmmmm.com">Open ohm</a></li>
+        <li><a href="https://ohmmmm.com">ohmmmm.com</a></li>
+        <li><a href="https://github.com/haeinej/ohm-plugin">The ohm plugin</a></li>
+      </ul>
+    </nav>
+
+    <main id="content">
+      <article aria-labelledby="title">
+        <header>
+          <p class="group">Your data</p>
+          <h1 id="title">Privacy</h1>
+          <p class="introduction">Everything you keep is private to your account. ohm has no public pages yet, so nothing you keep is shown to anyone else.</p>
+          <p class="alert" role="note">ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.</p>
+        </header>
+
+        <section aria-labelledby="private">
+          <h2 id="private">What's private</h2>
+          <p>Your card, spaces, blocks, boards and files are yours alone. No one else can see them: there are no public pages, friends or shared spaces yet. Each block has a public or private setting kept for later, and every block is private today.</p>
+        </section>
+
+        <section aria-labelledby="who">
+          <h2 id="who">Who can read it</h2>
+          <p>ohm's servers can read what you keep, because they show it to you, search it, sync it and preview your links. It is stored with Cloudflare, encrypted at rest, and sent only over HTTPS. It is not end-to-end encrypted.</p>
+          <p>The <a href="https://ohmmmm.com/privacy">privacy policy</a> says exactly what ohm keeps, where, and for how long.</p>
+        </section>
+
+        <section aria-labelledby="links">
+          <h2 id="links">Links you keep</h2>
+          <p>When you paste a link, ohm's server visits the page to make the preview card, and again when you open the page inside ohm. It goes without your cookies and without saying where it came from, so the site sees ohm, not you.</p>
+        </section>
+
+        <section aria-labelledby="email">
+          <h2 id="email">Your email</h2>
+          <p>ohm uses your email address to send sign-in codes. It doesn't keep a record of the address with each code it sends, only a scrambled form of it, to limit codes to five an hour.</p>
+        </section>
+
+        <section aria-labelledby="ai">
+          <h2 id="ai">AI</h2>
+          <p>An AI sees only what you allow, only when it asks, and ohm records what each one did. See <a href="/ai">AI in ohm</a>. What an AI app does with what it reads is up to that app and its own policy.</p>
+        </section>
+
+        <section aria-labelledby="computer">
+          <h2 id="computer">Your computer</h2>
+          <p>The ohm app for Mac keeps its sign-in in <code>~/.config/ohm/credentials.json</code>, readable only by you, never in your ohm folder. ohm keeps nothing about your computer beyond that sign-in.</p>
+        </section>
+
+        <section aria-labelledby="planned">
+          <h2 id="planned">Planned</h2>
+          <p><strong>Planned:</strong> public pages for the spaces you choose to share, and friends, so people you trust can see what you keep for them. Both will be things you turn on, space by space. See <a href="/coming">What's coming</a>.</p>
+        </section>
+
+        <nav class="page-pager" aria-label="Docs pages">
+          <a rel="prev" href="/ai-in-browser"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>AI in your browser</a>
+          <a rel="next" href="/export">Export and delete<svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </nav>
+      </article>
+    </main>
+
+    <nav class="site-toc" aria-labelledby="toc-title">
+      <p id="toc-title">On this page</p>
+      <ul>
+        <li><a href="#private">What's private</a></li>
+        <li><a href="#who">Who can read it</a></li>
+        <li><a href="#links">Links you keep</a></li>
+        <li><a href="#email">Your email</a></li>
+        <li><a href="#ai">AI</a></li>
+        <li><a href="#computer">Your computer</a></li>
+        <li><a href="#planned">Planned</a></li>
+      </ul>
+    </nav>
+  </body>
+</html>
