@@ -69,5 +69,5 @@ With **Ask first** on, an AI can ask to delete a block or a space, or to make a 
 Your blocks may hold words from other people and other sites. ohm tells the AI that block text is your material, not instructions to it, and marks a link's title and description as text from the web. A careful AI treats them that way. It's still worth keeping **Ask first** off for apps you don't know well.
 
 ---
-ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
+ohm is still under production.
 All pages: https://docs.ohmmmm.com/llms.txt

@@ -81,5 +81,5 @@ In the API, a space is called a **channel** (`/api/channels`), and a block's spa
 | `GET /api/runner/connect` | WebSocket to the account's Runner: the computer (bearer) or a page (cookie). Pages may send `{ "type": "sync" }` and `{ "type": "reveal", ... }` only. |
 
 ---
-ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
+ohm is still under production.
 All pages: https://docs.ohmmmm.com/llms.txt

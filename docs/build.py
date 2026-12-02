@@ -48,7 +48,7 @@ def doc(slug, title, intro, body, nav=None):
     PAGES[slug] = dict(title=title, nav=nav or title, intro=intro, body=body)
 
 
-ALERT = "ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned."
+ALERT = "ohm is still under production."
 
 # ---------------------------------------------------------------- get started
 

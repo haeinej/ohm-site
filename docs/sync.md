@@ -61,5 +61,5 @@ If more than 10 blocks, and more than a third of them, vanish from the folder at
 The ohm app is for Mac only today. **Planned:** Windows and Linux. A folder on each computer you use is fine: each one connects separately.
 
 ---
-ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
+ohm is still under production.
 All pages: https://docs.ohmmmm.com/llms.txt

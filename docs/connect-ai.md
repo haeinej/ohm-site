@@ -89,5 +89,5 @@ ohm signs in only Claude, ChatGPT, Gemini, and apps running on your own computer
 Settings → **AI apps** lists every app you let in, what it may do, and when it was last used. **Change** its choices, or **Disconnect** it to end its access at once.
 
 ---
-ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
+ohm is still under production.
 All pages: https://docs.ohmmmm.com/llms.txt

@@ -2,7 +2,7 @@
 
 > ohm is a personal home on the web at https://app.ohmmmm.com: an identity card (handle, photo, colour), and spaces holding blocks (posts, pictures, videos, articles, links), arranged on boards. Everything is private to the account. Spaces sync both ways to a folder on the person's Mac, and AI apps reach a small set of tools through ohm's MCP server at https://app.ohmmmm.com/mcp, with the person choosing what each may do; no AI can delete or publish.
 
-ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
+ohm is still under production.
 
 ## How ohm is built
 

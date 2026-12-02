@@ -58,5 +58,5 @@ Open a block to change its words, title, pictures or spaces.
 Every block and every space is private to you. ohm has no public pages yet. See [Privacy](https://docs.ohmmmm.com/privacy.md).
 
 ---
-ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
+ohm is still under production.
 All pages: https://docs.ohmmmm.com/llms.txt

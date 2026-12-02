@@ -88,5 +88,5 @@ In the browser, ohm's page registers the same tools with `document.modelContext.
 The ohm plugin for Claude Code and Codex is this server plus five skills: `ohm`, `find-in-ohm`, `keep-in-ohm`, `document-work` and `organize-ohm`. Source: [haeinej/ohm-plugin](https://github.com/haeinej/ohm-plugin). Install steps: [Add ohm to your AI app](https://docs.ohmmmm.com/connect-ai.md#claude-code).
 
 ---
-ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
+ohm is still under production.
 All pages: https://docs.ohmmmm.com/llms.txt

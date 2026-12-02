@@ -80,5 +80,5 @@ Pictures: JPEG, PNG, WebP, GIF, AVIF. Video: MP4, WebM, QuickTime.
 | Words in one search | the first 12 |
 
 ---
-ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
+ohm is still under production.
 All pages: https://docs.ohmmmm.com/llms.txt

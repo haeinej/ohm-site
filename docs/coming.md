@@ -28,5 +28,5 @@ What ohm does today, and what is planned but not built yet.
 Planned means not built: dates aren't promised. Follow along on [ohm's blog](https://ohmmmm.com/blog).
 
 ---
-ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
+ohm is still under production.
 All pages: https://docs.ohmmmm.com/llms.txt

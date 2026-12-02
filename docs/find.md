@@ -33,5 +33,5 @@ It doesn't look inside pictures or videos, or at notes on your boards.
 An AI you've let in can search the same way, with its `find` tool. Ask it "what did I keep about…?". See [AI in ohm](https://docs.ohmmmm.com/ai.md).
 
 ---
-ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
+ohm is still under production.
 All pages: https://docs.ohmmmm.com/llms.txt

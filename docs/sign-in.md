@@ -57,5 +57,5 @@ Settings → **Where you're signed in** lists every browser and computer signed 
 Some changes need a sign-in from the last ten minutes: changing your email, adding or removing a way to sign in, connecting a computer, downloading everything, deleting your account, and letting an AI app in. If your sign-in is older, ohm asks you to sign in again first. This keeps someone who finds your unlocked laptop from making those changes.
 
 ---
-ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
+ohm is still under production.
 All pages: https://docs.ohmmmm.com/llms.txt

@@ -61,5 +61,5 @@ Your wallet holds your card and all your spaces. Open a space from it, or fold i
 Your boards are saved to your account as you go, so they look the same on every computer. Changed your mind? Undo takes it back.
 
 ---
-ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
+ohm is still under production.
 All pages: https://docs.ohmmmm.com/llms.txt

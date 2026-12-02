@@ -81,5 +81,5 @@ Rows are turned into typed records (`com.ohmmmm.card`, `com.ohmmmm.channel`, `co
 ohm doesn't run AT Protocol accounts or a Personal Data Server, and there is no end-to-end encryption or public page yet. The earlier version of ohm did some of these; it has been retired.
 
 ---
-ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
+ohm is still under production.
 All pages: https://docs.ohmmmm.com/llms.txt

@@ -42,5 +42,5 @@ If you skipped **Build your home** when you joined, your card has a plain look u
 **Planned:** a public page at your handle, showing the spaces you choose to share. Today nothing on your card is shown to anyone else. See [What's coming](https://docs.ohmmmm.com/coming.md).
 
 ---
-ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
+ohm is still under production.
 All pages: https://docs.ohmmmm.com/llms.txt

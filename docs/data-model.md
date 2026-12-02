@@ -75,5 +75,5 @@ Records are addressed `ohm://<account>/<collection>/<key>`, the shape of `at://`
 `GET /api/export` returns a zip: `ohm.json` (format `ohm-export-v2`: the account and how it signs in), `card.json` (the card record), `profile/` (the card's pictures), and `collections/`, laid out exactly as a synced folder. See [The folder](https://docs.ohmmmm.com/folder.md).
 
 ---
-ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
+ohm is still under production.
 All pages: https://docs.ohmmmm.com/llms.txt

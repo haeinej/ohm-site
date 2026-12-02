@@ -41,5 +41,5 @@ Your handle is freed at once. Deleting can't be undone, so download everything f
 Folders synced to your computers stay where they are: they're your files. Sign the ohm app out, or delete it. ohm's database keeps backups for 30 days to recover from mistakes; deleted accounts leave those backups as they age out.
 
 ---
-ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
+ohm is still under production.
 All pages: https://docs.ohmmmm.com/llms.txt

@@ -47,5 +47,5 @@ The ohm app for Mac keeps its sign-in in `~/.config/ohm/credentials.json`, reada
 **Planned:** public pages for the spaces you choose to share, and friends, so people you trust can see what you keep for them. Both will be things you turn on, space by space. See [What's coming](https://docs.ohmmmm.com/coming.md).
 
 ---
-ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
+ohm is still under production.
 All pages: https://docs.ohmmmm.com/llms.txt

@@ -69,5 +69,5 @@ It goes into your default space and appears on your board. Open it to read it, c
 - Take everything with you at any time: [Export and delete](https://docs.ohmmmm.com/export.md).
 
 ---
-ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
+ohm is still under production.
 All pages: https://docs.ohmmmm.com/llms.txt

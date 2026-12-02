@@ -32,5 +32,5 @@ These tools are a better way in than clicking, not a lock. An AI that drives you
 For an AI that must never go beyond its tools, connect it as an app instead ([Add ohm to your AI app](https://docs.ohmmmm.com/connect-ai.md)). An app's sign-in reaches the tools and nothing else.
 
 ---
-ohm is new and changes often. These docs describe ohm as it runs today at app.ohmmmm.com. Anything not built yet is marked Planned.
+ohm is still under production.
 All pages: https://docs.ohmmmm.com/llms.txt
