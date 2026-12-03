@@ -9,9 +9,9 @@ For the cross-site contract, see [the agent reference](../../agents/public-sites
 - Canonical origin: https://ohmmmm.com
 - Cloudflare Worker: `ohm-web`
 - Historical deployed version: `e0a76368-153d-42ce-9d5b-de0b2b836b87` (November 10, 2026: font preload, cache headers, web app manifest and offline service worker; `check:seo` passed)
-- Homepage search title: `ohm — Your home on the web, connected`
+- Homepage search title: `ohm — Everything is a block`
 - Six public HTML pages (`/`, `/about`, `/support`, `/privacy`, `/terms`, `/delete-account`) have unique titles/descriptions, canonical links and social metadata. The homepage has `WebSite` and `Organization` JSON-LD reflecting its published copy and contact details.
-- Social image: `/assets/og-home-v2.png`, 1200 × 630, using the site's existing Coconat typeface and colours.
+- Social image: `/assets/og-home-v3.png`, 1200 × 630, using the site's existing Coconat typeface and colours.
 - HTTP, www and known HTML/trailing-slash page aliases permanently redirect to canonical HTTPS URLs. Missing pages, including direct requests for the error template, return a real 404 with `noindex`.
 - Existing `robots.txt` allows crawling; `/sitemap.xml` lists all six public canonical pages. The deployment and Search Console observations below are dated evidence, not verification of the current checkout or live version.
 
