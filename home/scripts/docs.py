@@ -394,9 +394,9 @@ Free plans allow one custom connector. On Team and Enterprise, an owner adds it 
 The ohm plugin adds the server and five skills that teach the agent when to look in ohm, how to keep things, and how to write up work:
 ```
 /plugin marketplace add haeinej/ohm-plugin
-/plugin install ohm@ohm
+/plugin install ohm-spaces@ohm
 ```
-The first time the agent uses ohm, your browser opens ohm's sign-in. To reconnect later: `/mcp` → ohm → Authenticate. Without the plugin, add only the server:
+In Claude Code the plugin is named `ohm-spaces`; it shows as ohm. The first time the agent uses ohm, your browser opens ohm's sign-in. To reconnect later: `/mcp` → ohm → Authenticate. Without the plugin, add only the server:
 ```
 claude mcp add --transport http ohm {APP_ORIGIN}/mcp
 ```
