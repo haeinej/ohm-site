@@ -1036,15 +1036,15 @@ def head(address, title, description):
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{description}">
     <meta property="og:url" content="{ORIGIN}{address}">
-    <meta property="og:image" content="{ORIGIN}/assets/og-home-v2.png">
+    <meta property="og:image" content="{ORIGIN}/assets/og-home-v3.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="ohm — Your home on the web, connected">
+    <meta property="og:image:alt" content="ohm — Your creative home on the web">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{title}">
     <meta name="twitter:description" content="{description}">
-    <meta name="twitter:image" content="{ORIGIN}/assets/og-home-v2.png">
-    <meta name="twitter:image:alt" content="ohm — Your home on the web, connected">
+    <meta name="twitter:image" content="{ORIGIN}/assets/og-home-v3.png">
+    <meta name="twitter:image:alt" content="ohm — Your creative home on the web">
     <meta property="og:image:type" content="image/png">
     <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
     <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">

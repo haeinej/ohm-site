@@ -15,5 +15,5 @@ def card(path,kicker,lines,footer):
  for i,line in enumerate(lines):d.text((72,197+i*80),line,font=f(66),fill='#242424')
  d.line((72,523,1128,523),fill='#e5e5e5',width=2);d.text((72,548),footer,font=f(24),fill='#6b6b6b')
  path.parent.mkdir(parents=True,exist_ok=True);im.save(path)
-card(root/'home/public/assets/og-home-v2.png','ohm',['Your home on the web,','connected.'],'Your website, your work, your people.  ·  ohmmmm.com')
+card(root/'home/public/assets/og-home-v3.png','ohm',['Your creative home','on the web.'],'Everything is a block. Make with your agent, share with friends.  ·  ohmmmm.com')
 if ui: card(ui/'public/og-design-v1.png','ohm design system',['Foundations, components','and agent interface.'],'Built for ohm. Yours to use.  ·  design.ohmmmm.com')
