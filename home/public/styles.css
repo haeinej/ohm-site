@@ -19,17 +19,23 @@
 }
 
 :root {
-  color-scheme: light;
+  /* Light or dark, as the device is set (owner, 2026-12-04: "make it system dark / light mode"). */
+  color-scheme: light dark;
   --ohm-font-serif: "Coconat", Georgia, "Times New Roman", serif;
   --ohm-font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-  /* One ink, like a printed page: the Fatale forest green on warm paper. */
-  --ohm-forest: #013220;
-  --ohm-paper-editorial: #fafaf9;
-  --ohm-ink-quiet: #4c6e61; /* forest at 70% on paper, 5.4:1 */
-  --ohm-selection: rgb(161 214 174 / 0.42);
-  /* The phone menu is the one place the green fills: paper type on forest. */
-  --ohm-on-forest: var(--ohm-paper-editorial);
+  /* One ink, like a printed page: the Fatale forest green on warm paper. In dark the page is near
+     black and the ink a pale green, so forest is still the one colour, turned to light. */
+  --ohm-forest: light-dark(#013220, #dfe9e2);
+  --ohm-forest-hover: light-dark(#00261a, #fff);
+  --ohm-paper-editorial: light-dark(#fafaf9, #0c0d0c);
+  --ohm-ink-quiet: light-dark(#4c6e61, #9fb5a8); /* 5.4:1 on paper; 8:1 on the dark page */
+  --ohm-ink-link: light-dark(#2e5444, #b9cbbf);
+  --ohm-problem: light-dark(#a13535, #f08a8a);
+  --ohm-selection: light-dark(rgb(161 214 174 / 0.42), rgb(161 214 174 / 0.28));
+  /* The phone menu is the one place the green fills: paper type on forest, in both schemes. */
+  --ohm-menu-fill: light-dark(#013220, #0f2219);
+  --ohm-on-forest: #fafaf9;
   --ohm-on-forest-rule: rgb(250 250 249 / 0.14);
   --ohm-menu-size: 400 34px/1.15 var(--ohm-font-serif);
   --ohm-menu-motion: 320ms cubic-bezier(.23, 1, .32, 1);
@@ -64,8 +70,8 @@
   /* The reader (blog posts): a third column for "On this page", as on the docs. */
   --ohm-reader: 200px;
   --ohm-reader-small: 14px;
-  --ohm-pill: rgb(1 50 32 / 0.06);
-  --ohm-pill-hover: rgb(1 50 32 / 0.1);
+  --ohm-pill: color-mix(in srgb, var(--ohm-forest) 6%, transparent);
+  --ohm-pill-hover: color-mix(in srgb, var(--ohm-forest) 10%, transparent);
   --ohm-avatar: 24px;
   --ohm-subsection-gap: 1.75em;
 
@@ -423,7 +429,7 @@ section ol { margin: 0; padding-left: 1.2em; }
     z-index: 3;
     margin: 0;
     padding: 24px var(--ohm-pad-right) max(32px, env(safe-area-inset-bottom)) var(--ohm-pad-left);
-    background: var(--ohm-forest);
+    background: var(--ohm-menu-fill);
     overflow-y: auto;
   }
 
@@ -436,7 +442,7 @@ section ol { margin: 0; padding-left: 1.2em; }
     position: absolute;
     z-index: -1;
     inset: calc(env(safe-area-inset-top) * -1) calc(var(--ohm-pad-right) * -1) 0 calc(var(--ohm-pad-left) * -1);
-    background: var(--ohm-forest);
+    background: var(--ohm-menu-fill);
   }
 
   .menu-toggle:checked ~ .site-header .site-mark img { filter: brightness(0) invert(0.98); }
@@ -487,7 +493,7 @@ section ol { margin: 0; padding-left: 1.2em; }
 /* ---------- Landing ---------- */
 
 .landing {
-  --ohm-line: rgb(1 50 32 / 0.12);
+  --ohm-line: color-mix(in srgb, var(--ohm-forest) 12%, transparent);
   --ohm-statement: 400 clamp(32px, 3.6vw, 48px)/1.12 var(--ohm-font-serif);
   overflow-x: clip; /* the field runs to the window's edges */
   grid-template-columns: var(--ohm-rail) minmax(0, 1fr);
@@ -566,7 +572,7 @@ section ol { margin: 0; padding-left: 1.2em; }
   transition: background-color 0.16s, color 0.16s;
 }
 
-.landing .button:hover { background: #00261a; }
+.landing .button:hover { background: var(--ohm-forest-hover); }
 
 /* Joining the plan: the hero's button opens a small popup with one field. The browser places it
    in the middle of the window, over everything, and dims what is behind it. */
@@ -579,12 +585,12 @@ section ol { margin: 0; padding-left: 1.2em; }
   border-radius: 24px;
   background: var(--ohm-paper-editorial);
   color: var(--ohm-forest);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
+  box-shadow: 0 12px 32px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.5));
 }
 
 /* What is behind the popup is blurred, under a thin veil of the page's own paper. */
 .join-popup::backdrop {
-  background: rgb(250 250 249 / 0.35);
+  background: color-mix(in srgb, var(--ohm-paper-editorial) 35%, transparent);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
@@ -610,7 +616,7 @@ section ol { margin: 0; padding-left: 1.2em; }
   cursor: pointer;
 }
 
-.join-close:hover { background: rgb(1 50 32 / 0.06); color: var(--ohm-forest); }
+.join-close:hover { background: color-mix(in srgb, var(--ohm-forest) 6%, transparent); color: var(--ohm-forest); }
 
 .join {
   display: flex;
@@ -635,7 +641,7 @@ section ol { margin: 0; padding-left: 1.2em; }
   padding: 8px 16px;
   border: 1px solid var(--ohm-line);
   border-radius: 999px;
-  background: rgb(1 50 32 / 0.04);
+  background: color-mix(in srgb, var(--ohm-forest) 4%, transparent);
   color: var(--ohm-forest);
   font: inherit;
   font-size: 16px; /* at this size a phone does not zoom in on the field */
@@ -654,7 +660,7 @@ section ol { margin: 0; padding-left: 1.2em; }
   font-size: 14px;
 }
 
-.join-problem { color: #a13535; }
+.join-problem { color: var(--ohm-problem); }
 
 /* After joining, the popup says thank you, and under it what happens next. */
 .join-thanks { padding: 4px 28px 4px 0; }
@@ -678,7 +684,7 @@ section ol { margin: 0; padding-left: 1.2em; }
   border-color: var(--ohm-line);
 }
 
-.landing .button-quiet:hover { background: rgb(1 50 32 / 0.05); }
+.landing .button-quiet:hover { background: color-mix(in srgb, var(--ohm-forest) 5%, transparent); }
 
 /* The opening section's background: a slow field of the Fatale greens, drawn by landing.js with
    WebGL. It runs from the window's top and sides and fades into the page by the section's end, so it
@@ -773,9 +779,9 @@ section ol { margin: 0; padding-left: 1.2em; }
   line-height: 1.5;
 }
 
-/* Links a step lighter than the column names, still well above contrast (#2e5444 on paper, 8:1). */
+/* Links a step lighter than the column names, still well above contrast (8:1 in both schemes). */
 .landing .site-footer a {
-  color: #2e5444;
+  color: var(--ohm-ink-link);
   text-decoration: none;
 }
 
@@ -816,3 +822,8 @@ section ol { margin: 0; padding-left: 1.2em; }
 
 
 .site-toc[hidden] { display: none !important; }
+
+/* The ohm dot on the dark page: the same dot in the pale ink, so it doesn't vanish on black. */
+@media (prefers-color-scheme: dark) {
+  .site-mark img, .footer-name img { content: url("/assets/ohm-dot-dark.svg"); }
+}

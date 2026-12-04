@@ -71,7 +71,7 @@ test('the page still serves, and lets its own form post to it and nothing else',
   // Sign-up is open, so the homepage's button opens ohm instead of the popup. /join and its two
   // small pages stay for links already sent out; the homepage no longer carries the form.
   const page = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
-  assert.match(page, /<a class="button" href="https:\/\/app\.ohmmmm\.com">Open ohm<\/a>/);
+  assert.match(page, /<a class="button" href="https:\/\/app\.ohmmmm\.com">Open your first home<\/a>/);
   assert.doesNotMatch(page, /<form class="join"/);
   const thanks = await readFile(new URL('../public/joined.html', import.meta.url), 'utf8');
   assert.match(thanks, /<h1 id="title">Thank you for your interest<\/h1>/);
