@@ -9,7 +9,7 @@
   --ohm-cover-ratio: 1200 / 630; /* the ohm cover (design.ohmmmm.com/cover) */
   --ohm-avatar: 24px;
   --ohm-pill: var(--ohm-wash);
-  --ohm-pill-hover: #ebebeb;
+  --ohm-pill-hover: var(--ohm-wash-strong);
 }
 
 /* ---------- The site's sidebar ---------- */
@@ -17,9 +17,10 @@
    dot, then About, Blog and Docs under it; on phones, the dot and two lines that open the list
    full screen in forest. Copied rules, scoped to the blog, beside the docs' column. */
 body.blog {
-  --ohm-ink-quiet: #4c6e61;
-  --ohm-paper-editorial: #fafaf9;
-  --ohm-on-forest: var(--ohm-paper-editorial);
+  --ohm-ink-quiet: light-dark(#4c6e61, #9fb5a8);
+  --ohm-paper-editorial: light-dark(#fafaf9, #0c0d0c);
+  --ohm-menu-fill: light-dark(#013220, #0f2219); /* the phone menu stays deep green in both schemes */
+  --ohm-on-forest: #fafaf9;
   --ohm-on-forest-rule: rgb(250 250 249 / 0.14);
   --ohm-menu-size: 400 34px/1.15 var(--ohm-font-serif);
   --ohm-menu-motion: 320ms cubic-bezier(.23, 1, .32, 1);
@@ -126,7 +127,7 @@ html:has(body.blog) { background: var(--ohm-paper-editorial); }
     z-index: 3;
     margin: 0;
     padding: 24px 20px max(32px, env(safe-area-inset-bottom));
-    background: var(--ohm-forest);
+    background: var(--ohm-menu-fill);
     overflow-y: auto;
   }
   .blog .menu-toggle:checked ~ .site-header .site-sections { display: block; }
@@ -135,7 +136,7 @@ html:has(body.blog) { background: var(--ohm-paper-editorial); }
     position: absolute;
     z-index: -1;
     inset: calc(env(safe-area-inset-top) * -1) -20px 0 -20px;
-    background: var(--ohm-forest);
+    background: var(--ohm-menu-fill);
   }
   .blog .menu-toggle:checked ~ .site-header .site-mark img { filter: brightness(0) invert(0.98); }
   body.blog:has(.menu-toggle:checked) { overflow: hidden; }
@@ -221,3 +222,8 @@ article > header > .post-kicker + h1 { margin-top: 8px; }
 .reader section img { display: block; width: 100%; height: auto; border-radius: var(--ohm-radius-item); }
 .reader blockquote { margin: var(--ohm-paragraph) 0 0; padding-left: 1.2em; color: var(--ohm-muted); }
 .reader blockquote p { color: inherit; }
+
+/* The ohm dot on the dark page: the same dot in the pale ink (styles.css). */
+@media (prefers-color-scheme: dark) {
+  .blog .site-mark img { content: url("/assets/ohm-dot-dark.svg"); }
+}
