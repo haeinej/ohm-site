@@ -99,7 +99,7 @@
       float fade = smoothstep(0.0, 0.45, uv.y);
       float alpha = gather * side * fade * 0.55 + pull * 0.18 * fade;
       alpha = clamp(alpha, 0.0, 0.62);
-      alpha *= 0.85 + 0.15 * hash(gl_FragCoord.xy + floor(u_time * 24.0));  // grain
+      alpha *= 0.925;  // no grain: a steady weight, the grain's own average
       gl_FragColor = vec4(color * alpha, alpha);
     }`;
 
