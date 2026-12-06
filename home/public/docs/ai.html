@@ -84,7 +84,7 @@
               </tbody>
             </table>
           </div>
-          <p>Both get the same tools, and ohm checks your choices on every single call.</p>
+          <p>Both get the same tools, except that only AI apps can look at a page as a picture. ohm checks your choices on every single call.</p>
         </section>
 
         <section aria-labelledby="permissions">
@@ -96,9 +96,9 @@
                 <tr><th>Choice</th><th>Lets the AI</th><th>Starts</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">See</th><td>find, list and read your spaces and blocks</td><td>always on</td></tr>
-                <tr><th scope="row">Add</th><td>add blocks, which stay private; fix the blocks it added</td><td>on</td></tr>
-                <tr><th scope="row">Organize</th><td>put blocks in spaces, make spaces, place things on boards</td><td>off</td></tr>
+                <tr><th scope="row">See</th><td>find, list and read your spaces and blocks; read a web page, or look at one</td><td>always on</td></tr>
+                <tr><th scope="row">Add</th><td>add blocks, which stay private; keep parts of a web page, or whole articles; fix the blocks it added</td><td>on</td></tr>
+                <tr><th scope="row">Organize</th><td>put blocks in spaces, make spaces, place things on boards, join cards, write notes, turn a post into an article or back</td><td>off</td></tr>
                 <tr><th scope="row">Ask first</th><td>ask you to delete something or make it public</td><td>off</td></tr>
                 <tr><th scope="row">Which spaces</th><td>all of them, or only the ones you pick</td><td>all</td></tr>
               </tbody>
@@ -144,11 +144,18 @@
                 <tr><th scope="row"><code>list_spaces</code></th><td>Your spaces, with how many blocks each holds.</td></tr>
                 <tr><th scope="row"><code>list_blocks</code></th><td>A space's blocks, or your newest ones.</td></tr>
                 <tr><th scope="row"><code>read_block</code></th><td>One block in full, with its spaces, dates, and who added it.</td></tr>
+                <tr><th scope="row"><code>read_page</code></th><td>A web page as its parts: headings, writing, pictures, links.</td></tr>
+                <tr><th scope="row"><code>look_at</code></th><td>A picture of a page as it looks. AI apps only.</td></tr>
                 <tr><th scope="row"><code>add_block</code></th><td>A new private post, article or link. A link gets its preview just as when you paste it.</td></tr>
+                <tr><th scope="row"><code>keep_parts</code></th><td>Pull parts of a web page out as new private blocks.</td></tr>
+                <tr><th scope="row"><code>keep_articles</code></th><td>Keep whole pieces of writing from the web as articles.</td></tr>
                 <tr><th scope="row"><code>edit_own_block</code></th><td>Fix the words of a block this AI added.</td></tr>
                 <tr><th scope="row"><code>put_in_space</code></th><td>Put a block into a space, or take it out. The block stays.</td></tr>
                 <tr><th scope="row"><code>create_space</code></th><td>A new space with a title, description and colour.</td></tr>
                 <tr><th scope="row"><code>place_on_board</code></th><td>Put a block or a space on Home's board, or on a space's board.</td></tr>
+                <tr><th scope="row"><code>join_cards</code></th><td>Draw a line between two cards on a board.</td></tr>
+                <tr><th scope="row"><code>write_note</code></th><td>Put a note of its own on a board.</td></tr>
+                <tr><th scope="row"><code>change_format</code></th><td>Turn a post into an article, or an article into a post. The words stay.</td></tr>
                 <tr><th scope="row"><code>ask_first</code></th><td>Ask you to delete something or make it public.</td></tr>
               </tbody>
             </table>
