@@ -37,7 +37,7 @@ Every page in one file: [https://ohmmmm.com/llms-full.txt](https://ohmmmm.com/ll
 ## For developers
 
 - [How ohm is built](https://ohmmmm.com/docs/architecture): ohm runs as one Cloudflare Worker at app.ohmmmm.com, with D1 for data, R2 for files, and a Durable Object that joins your pages to the ohm app on your Mac.
-- [MCP server](https://ohmmmm.com/docs/mcp): ohm's MCP server at https://app.ohmmmm.com/mcp gives AI apps ten small tools over Streamable HTTP, signed in with OAuth.
+- [MCP server](https://ohmmmm.com/docs/mcp): ohm's MCP server at https://app.ohmmmm.com/mcp gives AI apps seventeen small tools over Streamable HTTP, signed in with OAuth.
 - [HTTP API](https://ohmmmm.com/docs/api): The plain JSON API under /api that ohm's own web app and Mac app use.
 - [Data and records](https://ohmmmm.com/docs/data-model): What ohm stores, how it names things, and the record formats used by export and kept ready for public pages and AT Protocol later.
 

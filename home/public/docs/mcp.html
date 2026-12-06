@@ -9,12 +9,12 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="ohm">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="description" content="ohm&#x27;s MCP server at https://app.ohmmmm.com/mcp gives AI apps ten small tools over Streamable HTTP, signed in with OAuth. The same tools are offered to AI in the browser through WebMCP.">
+    <meta name="description" content="ohm&#x27;s MCP server at https://app.ohmmmm.com/mcp gives AI apps seventeen small tools over Streamable HTTP, signed in with OAuth. All but one are also offered to AI in the browser through WebMCP.">
     <link rel="canonical" href="https://ohmmmm.com/docs/mcp">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ohm">
     <meta property="og:title" content="MCP server · ohm">
-    <meta property="og:description" content="ohm&#x27;s MCP server at https://app.ohmmmm.com/mcp gives AI apps ten small tools over Streamable HTTP, signed in with OAuth. The same tools are offered to AI in the browser through WebMCP.">
+    <meta property="og:description" content="ohm&#x27;s MCP server at https://app.ohmmmm.com/mcp gives AI apps seventeen small tools over Streamable HTTP, signed in with OAuth. All but one are also offered to AI in the browser through WebMCP.">
     <meta property="og:url" content="https://ohmmmm.com/docs/mcp">
     <meta property="og:image" content="https://ohmmmm.com/assets/og-home-v3.png">
     <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
     <meta property="og:image:alt" content="ohm — Your creative home on the web">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="MCP server · ohm">
-    <meta name="twitter:description" content="ohm&#x27;s MCP server at https://app.ohmmmm.com/mcp gives AI apps ten small tools over Streamable HTTP, signed in with OAuth. The same tools are offered to AI in the browser through WebMCP.">
+    <meta name="twitter:description" content="ohm&#x27;s MCP server at https://app.ohmmmm.com/mcp gives AI apps seventeen small tools over Streamable HTTP, signed in with OAuth. All but one are also offered to AI in the browser through WebMCP.">
     <meta name="twitter:image" content="https://ohmmmm.com/assets/og-home-v3.png">
     <meta name="twitter:image:alt" content="ohm — Your creative home on the web">
     <meta property="og:image:type" content="image/png">
@@ -65,7 +65,7 @@
         <header>
           <p class="post-kicker"><a href="/docs">Docs</a><span>For developers</span></p>
           <h1 id="title">MCP server</h1>
-          <p class="introduction">ohm's MCP server at https://app.ohmmmm.com/mcp gives AI apps ten small tools over Streamable HTTP, signed in with OAuth. The same tools are offered to AI in the browser through WebMCP.</p>
+          <p class="introduction">ohm's MCP server at https://app.ohmmmm.com/mcp gives AI apps seventeen small tools over Streamable HTTP, signed in with OAuth. All but one are also offered to AI in the browser through WebMCP.</p>
           <p class="alert" role="note">ohm is still under production.</p>
         </header>
 
@@ -86,7 +86,7 @@
 
         <section aria-labelledby="tools">
           <h2 id="tools">Tools</h2>
-          <p><code>tools/list</code> shows only the tools the connection may use. Each carries a <code>title</code> and hints: <code>readOnlyHint</code> on the read tools, <code>destructiveHint: false</code> on all (nothing here destroys), and <code>openWorldHint</code> on <code>add_block</code> only, which fetches the link it is given.</p>
+          <p><code>tools/list</code> shows only the tools the connection may use. Each carries a <code>title</code> and hints: <code>readOnlyHint</code> on the read tools; <code>destructiveHint</code> on the three that change what is already there (<code>edit_own_block</code>, <code>put_in_space</code>, <code>change_format</code>), though none deletes a block or a space; and <code>openWorldHint</code> on the five that fetch from the web (<code>add_block</code>, <code>read_page</code>, <code>look_at</code>, <code>keep_parts</code>, <code>keep_articles</code>).</p>
           <div class="table">
             <table>
               <thead>
@@ -97,11 +97,18 @@
                 <tr><th scope="row"><code>list_spaces</code></th><td>The person's spaces: title, description, how many blocks.</td><td>See</td></tr>
                 <tr><th scope="row"><code>list_blocks</code></th><td>A space's blocks, or the newest of all, a page at a time.</td><td>See</td></tr>
                 <tr><th scope="row"><code>read_block</code></th><td>One block in full: words, link preview, spaces, dates, who added it.</td><td>See</td></tr>
+                <tr><th scope="row"><code>read_page</code></th><td>A web page (an address, or a link block's) as its parts in reading order, each with an id.</td><td>See</td></tr>
+                <tr><th scope="row"><code>look_at</code></th><td>A screenshot of a page: one the AI built, a link block's, or a web address. Not offered through WebMCP.</td><td>See</td></tr>
                 <tr><th scope="row"><code>add_block</code></th><td>A new private block: a post, an article (Markdown) or a link, optionally into spaces.</td><td>Add</td></tr>
+                <tr><th scope="row"><code>keep_parts</code></th><td>Pull parts of a web page (ids from <code>read_page</code>) out as new private blocks.</td><td>Add</td></tr>
+                <tr><th scope="row"><code>keep_articles</code></th><td>Keep whole pieces of writing, one article per address, pictures copied into ohm.</td><td>Add</td></tr>
                 <tr><th scope="row"><code>edit_own_block</code></th><td>Change the words of a block this connection added. Others are refused.</td><td>Add</td></tr>
                 <tr><th scope="row"><code>put_in_space</code></th><td>Put a block into a space, or take it out (the block stays).</td><td>Organize</td></tr>
                 <tr><th scope="row"><code>create_space</code></th><td>A new space with a title, description and colour.</td><td>Organize</td></tr>
                 <tr><th scope="row"><code>place_on_board</code></th><td>Put a block or space on Home's board or a space's board, at a free spot.</td><td>Organize</td></tr>
+                <tr><th scope="row"><code>join_cards</code></th><td>Draw a line from one card on a board to another, with a few words on it if wanted.</td><td>Organize</td></tr>
+                <tr><th scope="row"><code>write_note</code></th><td>Put a note on a board, optionally beside a card and joined to it.</td><td>Organize</td></tr>
+                <tr><th scope="row"><code>change_format</code></th><td>Turn a post into an article or an article into a post. The words stay.</td><td>Organize</td></tr>
                 <tr><th scope="row"><code>ask_first</code></th><td>Ask to delete a block or space, or to make a block public. Changes nothing until the person approves.</td><td>Ask first</td></tr>
               </tbody>
             </table>
@@ -146,7 +153,7 @@
 
         <section aria-labelledby="webmcp">
           <h2 id="webmcp">WebMCP</h2>
-          <p>In the browser, ohm's page registers the same tools with <code>document.modelContext.registerTool</code>, only those allowed and only while someone is signed in with <strong>AI in your browser</strong> on. Each call goes to <code>POST /api/ai/tools/&lt;name&gt;</code> with the session cookie, from ohm's own origin, and the server checks the browser connection's choices again. See <a href="/docs/ai/browser">AI in your browser</a>.</p>
+          <p>In the browser, ohm's page registers the same tools, except <code>look_at</code>, with <code>document.modelContext.registerTool</code>, only those allowed and only while someone is signed in with <strong>AI in your browser</strong> on. Each call goes to <code>POST /api/ai/tools/&lt;name&gt;</code> with the session cookie, from ohm's own origin, and the server checks the browser connection's choices again. See <a href="/docs/ai/browser">AI in your browser</a>.</p>
         </section>
 
         <section aria-labelledby="plugin">
