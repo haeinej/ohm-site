@@ -95,6 +95,29 @@ function cacheControl(pathname) {
   return null;
 }
 
+// ---- A page someone built in ohm and shared: ohmmmm.com/file/<token> (owner, 2026-12-09: "copylink should be inside
+// like ohmmmm.com/docs/-- (randomize)", "file path"). The page lives in ohm (ohm-production, collections/page-link.ts):
+// it is asked for there, through the APP service binding (the Worker `ohm`; without it, over the network), with no
+// cookie, and with the visitor's address so ohm's rate limit counts them, not this Worker. A page open to anyone comes
+// back and is passed on as it is (its own headers: sandboxed, no origin, noindex). Anything else (Only you, Friends, or
+// no such link) needs ohm's sign-in, which lives at app.ohmmmm.com: the visitor is sent there, to the same link.
+const APP_ORIGIN = "https://app.ohmmmm.com";
+const FILE = /^\/file\/([A-Za-z0-9_-]{24})$/;
+async function sharedFile(request, env, token) {
+  const there = `${APP_ORIGIN}/file/${token}`;
+  const headers = new Headers({ Accept: "text/html" });
+  const visitor = request.headers.get("CF-Connecting-IP");
+  if (visitor) headers.set("CF-Connecting-IP", visitor);
+  const asked = new Request(there, { method: request.method === "HEAD" ? "HEAD" : "GET", headers, redirect: "manual" });
+  const answer = await (env.APP ? env.APP.fetch(asked) : fetch(asked)).catch(() => null);
+  if (answer && answer.status === 200) {
+    const response = new Response(answer.body, answer);
+    response.headers.delete("Set-Cookie");
+    return response;
+  }
+  return new Response(null, { status: 302, headers: { Location: there, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -107,6 +130,9 @@ export default {
       redirect = true;
     }
 
+    // A shared page, on the apex (www and http go there first, as every page does).
+    const file = FILE.exec(url.pathname);
+    if (file && !redirect && (request.method === "GET" || request.method === "HEAD")) return sharedFile(request, env, file[1]);
 
     if (url.pathname === "/join" && !redirect) {
       if (request.method === "POST") return join(request, env, url);

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /file/
 
 Sitemap: https://ohmmmm.com/sitemap.xml

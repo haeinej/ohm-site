@@ -134,6 +134,8 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
   if (url.pathname === "/sw.js" || url.pathname.startsWith("/.well-known/")) return;
+  // A page someone shared from ohm (/file/<token>, src/worker.js): never kept, never stood in for.
+  if (url.pathname.startsWith("/file/")) return;
 
   if (request.mode === "navigate") {
     event.respondWith(page(event));
