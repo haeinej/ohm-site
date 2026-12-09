@@ -95,14 +95,24 @@ function cacheControl(pathname) {
   return null;
 }
 
-// ---- A page someone built in ohm and shared: ohmmmm.com/file/<token> (owner, 2026-12-09: "copylink should be inside
-// like ohmmmm.com/docs/-- (randomize)", "file path"). The page lives in ohm (ohm-production, collections/page-link.ts):
-// it is asked for there, through the APP service binding (the Worker `ohm`; without it, over the network), with no
-// cookie, and with the visitor's address so ohm's rate limit counts them, not this Worker. A page open to anyone comes
-// back and is passed on as it is (its own headers: sandboxed, no origin, noindex). Anything else (Only you, Friends, or
-// no such link) needs ohm's sign-in, which lives at app.ohmmmm.com: the visitor is sent there, to the same link.
+// ---- A page someone built in ohm and shared (owner, 2026-12-09: "copylink should be inside like ohmmmm.com/docs/--
+// (randomize)", then "i meant as in actual file path of a person - like ohmmmm.com/name/spaces/file name"):
+// ohmmmm.com/<handle>/<space>/<page name>-<token>. The token, ten letters and digits with at least one digit, is what
+// finds the page; the names before it are for people. The site's own pages come first: only a path the site has
+// nothing at is asked of ohm (handles can't be the site's page names: ohm reserves them). The page lives in ohm
+// (ohm-production, collections/page-link.ts), at /file/<token> there: it is asked for through the APP service binding
+// (the Worker `ohm`; without it, over the network), with no cookie, and with the visitor's address so ohm's rate limit
+// counts them, not this Worker. A page open to anyone comes back and is passed on as it is (its own headers: sandboxed,
+// no origin, noindex). Anything else (Only you, Friends) needs ohm's sign-in, at app.ohmmmm.com: the visitor is sent
+// there, to the same page. A token ohm doesn't know is the site's 404.
 const APP_ORIGIN = "https://app.ohmmmm.com";
-const FILE = /^\/file\/([A-Za-z0-9_-]{24})$/;
+const TOKEN = /^(?=[a-z]*[2-9])[a-hjkmnp-z2-9]{10}$/;
+function sharedToken(pathname) {
+  const parts = pathname.split("/").slice(1);
+  if (parts.length < 2 || parts.length > 3 || !/^[a-z][a-z0-9-]{2,19}$/.test(parts[0])) return null;
+  const token = /(?:^|-)([a-z0-9]{10})$/.exec(parts.at(-1))?.[1];
+  return token && TOKEN.test(token) ? token : null;
+}
 async function sharedFile(request, env, token) {
   const there = `${APP_ORIGIN}/file/${token}`;
   const headers = new Headers({ Accept: "text/html" });
@@ -115,6 +125,8 @@ async function sharedFile(request, env, token) {
     response.headers.delete("Set-Cookie");
     return response;
   }
+  // ohm's guard (sign in, or no access) answers 302 or 403; anything else is no such link, or ohm out of reach.
+  if (!answer || (answer.status !== 302 && answer.status !== 403)) return null;
   return new Response(null, { status: 302, headers: { Location: there, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
 }
 
@@ -130,9 +142,6 @@ export default {
       redirect = true;
     }
 
-    // A shared page, on the apex (www and http go there first, as every page does).
-    const file = FILE.exec(url.pathname);
-    if (file && !redirect && (request.method === "GET" || request.method === "HEAD")) return sharedFile(request, env, file[1]);
 
     if (url.pathname === "/join" && !redirect) {
       if (request.method === "POST") return join(request, env, url);
@@ -149,6 +158,10 @@ export default {
 
     const errorPage = ["/404", "/404.html", "/404/"].includes(url.pathname);
     const asset = await env.ASSETS.fetch(errorPage ? new Request(new URL("/404", url), request) : request);
+    // Nothing of the site's here: a page shared from ohm, if the path is one (see sharedFile).
+    const token = asset.status === 404 && !errorPage && (request.method === "GET" || request.method === "HEAD") ? sharedToken(url.pathname) : null;
+    const shared = token && await sharedFile(request, env, token);
+    if (shared) return shared;
     const response = new Response(asset.body, {
       status: errorPage ? 404 : asset.status,
       statusText: errorPage ? "Not Found" : asset.statusText,
