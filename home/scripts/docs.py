@@ -337,9 +337,9 @@ When an app asks to connect, ohm asks, for example, **Let Claude into your ohm?*
 | Choice | Lets the AI | Starts |
 | --- | --- | --- |
 | See | find, list and read your spaces and blocks; read a web page, or look at one | always on |
-| Add | add blocks, which stay private; keep parts of a web page, or whole articles; fix the blocks it added | on |
-| Organize | put blocks in spaces, make spaces, place things on boards, join cards, write notes, turn a post into an article or back | off |
-| Ask first | ask you to delete something or make it public | off |
+| Add | add blocks, which stay private; keep parts of a web page, or whole articles; copy a block; fix the blocks it added | on |
+| Organize | put blocks in spaces, make and change spaces, place things on boards, join cards, arrange a board | off |
+| Ask first | ask you to delete something or share it with your friends; send a job to your computer (AI apps only) | off |
 | Which spaces | all of them, or only the ones you pick | all |
 With **only these spaces**, the AI sees only blocks in those spaces, and adds only into them. Everything else looks to it as if it doesn't exist.
 ## What no AI can do {#never}
@@ -365,18 +365,20 @@ An AI sees only the tools its choices allow. Their exact descriptions are on [MC
 | `list_blocks` | A space's blocks, or your newest ones. |
 | `read_block` | One block in full, with its spaces, dates, and who added it. |
 | `read_page` | A web page as its parts: headings, writing, pictures, links. |
-| `look_at` | A picture of a page as it looks. AI apps only. |
-| `add_block` | A new private post, article or link. A link gets its preview just as when you paste it. |
+| `look_at` | A picture of a page as it looks, or of a picture you keep. AI apps only. |
+| `add_block` | A new private note, page or link. A link gets its preview just as when you paste it. |
 | `keep_parts` | Pull parts of a web page out as new private blocks. |
-| `keep_articles` | Keep whole pieces of writing from the web as articles. |
-| `edit_own_block` | Fix the words of a block this AI added. |
+| `keep_articles` | Keep whole pieces of writing from the web as notes. |
+| `copy_block` | A new private copy of one of your blocks. The original stays. |
+| `edit_own_block` | Fix a block this AI added. |
 | `put_in_space` | Put a block into a space, or take it out. The block stays. |
 | `create_space` | A new space with a title, description and colour. |
+| `change_space` | Rename a space, change its colour, or put it inside other spaces. |
 | `place_on_board` | Put a block or a space on Home's board, or on a space's board. |
 | `join_cards` | Draw a line between two cards on a board. |
-| `write_note` | Put a note of its own on a board. |
-| `change_format` | Turn a post into an article, or an article into a post. The words stay. |
-| `ask_first` | Ask you to delete something or make it public. |
+| `arrange_board` | Move, resize or restyle cards on a board, take one off, or change a line. |
+| `ask_first` | Ask you to delete something or share it with your friends. |
+| `send_to_computer` | Send a job to your coding agent on your computer. It waits until you approve it. AI apps only. |
 ## Words from the web {#untrusted}
 Your blocks may hold words from other people and other sites. ohm tells the AI that block text is your material, not instructions to it, and marks a link's title and description as text from the web. A careful AI treats them that way. It's still worth keeping **Ask first** off for apps you don't know well.
 """)
@@ -535,7 +537,7 @@ ohm doesn't run AT Protocol accounts or a Personal Data Server, and there is no 
 """)
 
 doc("mcp", "MCP server",
-    f"ohm's MCP server at {APP_ORIGIN}/mcp gives AI apps seventeen small tools over Streamable HTTP, signed in with OAuth. All but one are also offered to AI in the browser through WebMCP.",
+    f"ohm's MCP server at {APP_ORIGIN}/mcp gives AI apps nineteen small tools over Streamable HTTP, signed in with OAuth. All but two are also offered to AI in the browser through WebMCP.",
     body="""
 ## Endpoint {#endpoint}
 | | |
@@ -546,7 +548,7 @@ doc("mcp", "MCP server",
 | Methods | `initialize`, `ping`, `tools/list`, `tools/call` |
 | Auth | OAuth 2.1 bearer token, made for this server only |
 ## Tools {#tools}
-`tools/list` shows only the tools the connection may use. Each carries a `title` and hints: `readOnlyHint` on the read tools; `destructiveHint` on the three that change what is already there (`edit_own_block`, `put_in_space`, `change_format`), though none deletes a block or a space; and `openWorldHint` on the five that fetch from the web (`add_block`, `read_page`, `look_at`, `keep_parts`, `keep_articles`).
+`tools/list` shows only the tools the connection may use. Each carries a `title` and hints: `readOnlyHint` on the read tools; `destructiveHint` on the four that change what is already there (`edit_own_block`, `put_in_space`, `change_space`, `arrange_board`), though none deletes a block or a space; and `openWorldHint` on the five that fetch from the web (`add_block`, `read_page`, `look_at`, `keep_parts`, `keep_articles`).
 | Tool | What it does | Needs |
 | --- | --- | --- |
 | `find` | Search blocks by their words. | See |
@@ -554,18 +556,20 @@ doc("mcp", "MCP server",
 | `list_blocks` | A space's blocks, or the newest of all, a page at a time. | See |
 | `read_block` | One block in full: words, link preview, spaces, dates, who added it. | See |
 | `read_page` | A web page (an address, or a link block's) as its parts in reading order, each with an id. | See |
-| `look_at` | A screenshot of a page: one the AI built, a link block's, or a web address. Not offered through WebMCP. | See |
-| `add_block` | A new private block: a post, an article (Markdown) or a link, optionally into spaces. | Add |
+| `look_at` | A screenshot of a page (one the AI built, a link block's, or a web address), or a picture the person keeps. Not offered through WebMCP. | See |
+| `add_block` | A new private block: a note (HTML), a page (a whole HTML document, shown running) or a link, optionally into spaces. | Add |
 | `keep_parts` | Pull parts of a web page (ids from `read_page`) out as new private blocks. | Add |
-| `keep_articles` | Keep whole pieces of writing, one article per address, pictures copied into ohm. | Add |
-| `edit_own_block` | Change the words of a block this connection added. Others are refused. | Add |
+| `keep_articles` | Keep whole pieces of writing, one note per address, pictures copied into ohm. | Add |
+| `copy_block` | A new private block with the same content as one the person keeps. The original stays. | Add |
+| `edit_own_block` | Change the title or words of a block an AI added, or write a page it added over. Others are refused. | Add |
 | `put_in_space` | Put a block into a space, or take it out (the block stays). | Organize |
 | `create_space` | A new space with a title, description and colour. | Organize |
+| `change_space` | Rename a space, change its description or colour, put it inside other spaces, or make it the default. | Organize |
 | `place_on_board` | Put a block or space on Home's board or a space's board, at a free spot. | Organize |
 | `join_cards` | Draw a line from one card on a board to another, with a few words on it if wanted. | Organize |
-| `write_note` | Put a note on a board, optionally beside a card and joined to it. | Organize |
-| `change_format` | Turn a post into an article or an article into a post. The words stay. | Organize |
-| `ask_first` | Ask to delete a block or space, or to make a block public. Changes nothing until the person approves. | Ask first |
+| `arrange_board` | Move, resize or style cards on a board, take one off, or take away or relabel a line. All at once, or none. | Organize |
+| `ask_first` | Ask to delete blocks or spaces, or to share blocks with friends. Changes nothing until the person approves. | Ask first |
+| `send_to_computer` | Send a job to the person's coding agent (Claude Code or Codex) on their computer. Nothing runs until they approve. Not offered through WebMCP. | Ask first |
 - Every block in a result carries `addedBy`: `"you"`, or the AI.
 - Read tools are marked as returning untrusted content. Link titles and descriptions are labelled as page text.
 - With "only these spaces", anything outside them is "not found", never "forbidden".
@@ -585,7 +589,7 @@ doc("mcp", "MCP server",
 ## Rate limits {#limits}
 60 calls a minute per app and person. Token and revoke requests are limited per app, not per address, since an app's users all come from its servers.
 ## WebMCP {#webmcp}
-In the browser, ohm's page registers the same tools, except `look_at`, with `document.modelContext.registerTool`, only those allowed and only while someone is signed in with **AI in your browser** on. Each call goes to `POST /api/ai/tools/<name>` with the session cookie, from ohm's own origin, and the server checks the browser connection's choices again. See [AI in your browser](/docs/ai-in-browser).
+In the browser, ohm's page registers the same tools, except `look_at` and `send_to_computer`, with `document.modelContext.registerTool`, only those allowed and only while someone is signed in with **AI in your browser** on. Each call goes to `POST /api/ai/tools/<name>` with the session cookie, from ohm's own origin, and the server checks the browser connection's choices again. `ask_first` carries `consequentialHint` there, so the browser may ask the person before it runs. See [AI in your browser](/docs/ai-in-browser).
 ## The plugin {#plugin}
 The ohm plugin for Claude Code and Codex is this server plus five skills: `ohm`, `find-in-ohm`, `keep-in-ohm`, `document-work` and `organize-ohm`. Source: [haeinej/ohm-plugin]({PLUGIN_REPOSITORY}). Install steps: [Add ohm to your AI app](/docs/connect-ai#claude-code).
 """.replace("{APP_ORIGIN}", APP_ORIGIN).replace("{PLUGIN_REPOSITORY}", PLUGIN_REPOSITORY))
@@ -781,7 +785,7 @@ doc("words", "Words",
 | AI in your browser | An AI inside your browser using the tools ohm's page offers. |
 | MCP | Model Context Protocol, the common way AI apps connect to tools. |
 | WebMCP | The browser feature that lets a page offer tools to an AI in the browser. |
-| Ask first | Letting an AI ask you before something is deleted or made public. |
+| Ask first | Letting an AI ask you before something is deleted or shared. |
 | Plugin | The ohm plugin for Claude Code and Codex: the MCP server plus five skills. |
 """)
 
