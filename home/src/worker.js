@@ -104,7 +104,7 @@ function cacheControl(pathname) {
 // (the Worker `ohm`; without it, over the network), with no cookie, and with the visitor's address so ohm's rate limit
 // counts them, not this Worker. A page open to anyone comes back and is passed on as it is (its own headers: sandboxed,
 // no origin, noindex). Anything else (Only you, Friends) needs ohm's sign-in, at app.ohmmmm.com: the visitor is sent
-// there, to the same page. A token ohm doesn't know is the site's 404.
+// there, to the same page. A token ohm doesn't know gets the same answer (ohm won't say which links exist).
 const APP_ORIGIN = "https://app.ohmmmm.com";
 const TOKEN = /^(?=[a-z]*[2-9])[a-hjkmnp-z2-9]{10}$/;
 function sharedToken(pathname) {
@@ -120,12 +120,15 @@ async function sharedFile(request, env, token) {
   if (visitor) headers.set("CF-Connecting-IP", visitor);
   const asked = new Request(there, { method: request.method === "HEAD" ? "HEAD" : "GET", headers, redirect: "manual" });
   const answer = await (env.APP ? env.APP.fetch(asked) : fetch(asked)).catch(() => null);
-  if (answer && answer.status === 200) {
+  // Only a shared page itself, which ohm always fences (page.ts serveArtifact: `Content-Security-Policy: sandbox …`);
+  // a 200 without it is ohm's own app (its fallback when a link fails), never passed on here.
+  if (answer && answer.status === 200 && /^\s*sandbox\b/i.test(answer.headers.get("Content-Security-Policy") ?? "")) {
     const response = new Response(answer.body, answer);
     response.headers.delete("Set-Cookie");
     return response;
   }
-  // ohm's guard (sign in, or no access) answers 302 or 403; anything else is no such link, or ohm out of reach.
+  // ohm's guard (sign in, or no access) answers 302 or 403, and answers a token it doesn't know the same way, so no one
+  // can tell which links exist: those go to ohm's sign-in too. Anything else (ohm out of reach, its app) is the 404.
   if (!answer || (answer.status !== 302 && answer.status !== 403)) return null;
   return new Response(null, { status: 302, headers: { Location: there, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
 }
