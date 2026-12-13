@@ -21,6 +21,10 @@
   "ratelimits": [
     { "name": "JOIN_LIMITER", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }
   ],
+  // ohm itself (ohm-production, Worker `ohm`), for pages shared from it at /file/<token> (src/worker.js sharedFile).
+  "services": [
+    { "binding": "APP", "service": "ohm" }
+  ],
   "routes": [
     { "pattern": "ohmmmm.com", "custom_domain": true },
     { "pattern": "www.ohmmmm.com", "custom_domain": true }
